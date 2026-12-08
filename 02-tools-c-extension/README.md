@@ -49,7 +49,7 @@ docker compose build
 docker run --rm -it korra-phase-01
 docker run --rm korra-phase-01 python tools/file_stats_tool.py tools/test.txt
 ```
-Note: per the supplied `.dockerignore`, `.env` is copied into the image so it runs without `--env-file`. The image is for local use only and must not be pushed to a registry. `.env` is not included in this submission.
+Note: per the supplied `.dockerignore`, `.env` is copied into the image so it runs without `--env-file`. The image is for local use only and must not be pushed to a registry. `.env` is not included in this repo.
 
 ## Graph
 `START → chatbot →(tools_condition)→ tools → chatbot → … → END`

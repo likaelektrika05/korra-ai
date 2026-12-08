@@ -1,0 +1,4 @@
+Korra Project 14 notes
+The database path models memory references.
+The code path models arithmetic and logic.
+The decision path models branch and control selection.

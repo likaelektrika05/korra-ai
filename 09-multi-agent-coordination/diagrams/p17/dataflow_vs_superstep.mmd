@@ -1,0 +1,15 @@
+gantt
+    title Same 4 tasks, 2 workers: dataflow vs LangGraph super-steps
+    dateFormat x
+    axisFormat %L ms
+    section Dataflow coordinator
+    q02.s0 extract (producer)   :a1, 0, 90
+    q01.s0 analyze              :a2, 0, 100
+    q02.s1 verify (consumer, starts when ITS producer commits) :a3, 90, 190
+    q00.s0 roster               :a4, 100, 200
+    section LangGraph super-steps
+    q02.s0 extract              :b1, 0, 90
+    q01.s0 analyze              :b2, 0, 100
+    q00.s0 roster (still step 1):b4, 90, 190
+    barrier: q02.s1 waits for ALL of step 1 :milestone, 190, 190
+    q02.s1 verify (step 2)      :b3, 190, 290

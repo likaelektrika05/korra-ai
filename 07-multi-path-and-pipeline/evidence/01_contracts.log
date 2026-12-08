@@ -1,0 +1,21 @@
+﻿
+==============================================================================
+  S1: STAGE CONTRACTS (JSON Schemas of every interstage record)
+  2026-11-16 02:37:34  (Docker)
+==============================================================================
+PS> korra-pipe export-schemas --out contracts/pipeline
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-566fc9f65512 Creating 
+ Container surguladze_lia_project15-korra-run-566fc9f65512 Created 
+wrote contracts/pipeline/IntakeRecord.schema.json
+wrote contracts/pipeline/ClassifyRecord.schema.json
+wrote contracts/pipeline/DispatchRecord.schema.json
+wrote contracts/pipeline/ProcessRecord.schema.json
+wrote contracts/pipeline/PipelineResponse.schema.json
+wrote contracts/pipeline/StageFailure.schema.json
+wrote contracts/pipeline/StageEvent.schema.json
+wrote contracts/pipeline/ResourceWait.schema.json
+wrote contracts/pipeline/WorkItem.schema.json
+(exit 0)

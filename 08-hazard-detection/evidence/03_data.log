@@ -1,0 +1,17 @@
+﻿
+==============================================================================
+  S2: DATA HAZARDS (scoreboard, stall, forwarding, producer failure / timeout)
+  2026-11-19 19:34:58  (Docker)
+==============================================================================
+PS> korra-pipe hazards --only System.Object[] --repeat 1 --verbose
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-829cb34da31b Creating 
+ Container surguladze_lia_project16-korra-run-829cb34da31b Created 
+usage: korra-pipe [-h]
+                  {ask,hazards,hazard-eval,batch,compare,validate,coordination,export-schemas,mp,legacy}
+                  ...
+korra-pipe: error: unrecognized arguments: H07 H08 H09 H10
+System.Management.Automation.RemoteException
+(exit 2)

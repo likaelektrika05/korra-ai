@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+korra/tools/*.o
+korra/tools/file_stats
+korra/tools/file_stats.exe
+korra/tools/test_file_stats
+korra/tools/test_file_stats.exe

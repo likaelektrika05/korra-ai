@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as Coordinator
+    participant W as Worker W0
+    participant A as Arbiter (P16)
+    participant B as Blackboard (mutex)
+    C->>W: TaskMessage q02.s0 attempt 1 (deadline +0.3 s)
+    W->>A: claim samples_store
+    A-->>W: granted
+    Note over W: tool hangs (700 ms)
+    C->>B: revoke(token q02.s0 attempt 1, timeout) under the mutex
+    B-->>C: True (token was live)
+    C->>C: q02.s0 -> timed_out, q02.s1 -> skipped (dependency_failed)
+    Note over C: other branches keep running, join when all terminal
+    W->>A: release samples_store
+    W->>B: try_commit(token q02.s0 attempt 1) under the mutex
+    B-->>W: refused: task already timed out
+    W->>C: ResultMessage outcome=rejected_late
+    C->>C: late_discarded (control hazard stale_result -> discard)
+    C->>C: credit returned (worker really free now)

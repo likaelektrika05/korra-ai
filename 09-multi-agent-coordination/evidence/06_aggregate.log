@@ -1,0 +1,95 @@
+﻿
+==============================================================================
+  S4: DETERMINISTIC AGGREGATION (every N, backend and completion order gives one digest)
+  2026-12-03 22:51:52  (Docker)
+==============================================================================
+PS> korra-coord scenarios --only M19,M20 --verbose
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-08eee0f42379 Creating 
+ Container surguladze_lia_project17-korra-run-08eee0f42379 Created 
+Project 17 coordination scenarios (1 run(s) each)
+------------------------------------------------------------------------------
+M19 [S4] PASS  deterministic aggregate (N, backend, order)  (1 run(s), 5413 ms)
+      ok   completion order really changed between runs: 7 different completion orders
+      ok   one digest for every run: inline N=1: b2a3db2aea; dataflow N=1: b2a3db2aea; dataflow N=2: b2a3db2aea; dataflow N=4: b2a3db2aea; dataflow N=8: b2a3db2aea; N=4 jitter seed 1: b2a3db2aea; N=4 jitter seed 2: b2a3db2aea; N=4 jitter seed 3: b2a3db2aea; langgraph N=4: b2a3db2aea
+M20 [S4] PASS  partial failure + timeout in the aggregate  (1 run(s), 1707 ms)
+      ok   partial result reported, not hidden: failed ['q12.s0'], timed_out ['q02.s0'], skipped ['q02.s1']
+      ok   failed task explained in its answer: Not every step finished: q12.s0 failed (syntax_error).
+      ok   timed-out task and its skipped dependent explained in the answer: Not every step finished: q02.s0 timed_out (task_timeout); q02.s1 skipped (dependency_failed).
+      ok   every other question answered
+      ok   same digest with N=4 and N=2 + shuffled order: a3498929dc37 / a3498929dc37
+------------------------------------------------------------------------------
+RESULT: 2/2 scenarios passed
+(exit 0)
+# -> the LangGraph backend (fan-out / fan-in StateGraph) on the same job
+PS> korra-coord run --workers 4 --backend langgraph --no-trace --job-id J-STD --gantt gantt_run_langgraph.png
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-bec7672392bc Creating 
+ Container surguladze_lia_project17-korra-run-bec7672392bc Created 
+JOB J-STD  backend langgraph  workers 4  policy isolate  timeout 10.0 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   succeeded  -       1      0.0      5.1     77.7    0.0      v2  pending > ready > running > succeeded
+  q01.s0   succeeded  -       1      0.0      5.6    108.2    0.0      v3  pending > ready > running > succeeded
+  q02.s0   succeeded  -       1      0.0      6.1     61.5    0.0      v1  pending > ready > running > succeeded
+  q03.s0   succeeded  -       1      0.0      6.6    151.7   72.3      v5  pending > ready > running > succeeded
+  q04.s0   succeeded  -       1      0.0     62.4    126.6    0.0      v4  pending > ready > running > succeeded
+  q05.s0   succeeded  -       1      0.0     78.4    178.1   17.1      v6  pending > ready > running > succeeded
+  q06.s0   succeeded  -       1      0.0    108.9    206.6   39.0      v7  pending > ready > running > succeeded
+  q08.s0   succeeded  -       1      0.0    127.5    236.0   49.6      v9  pending > ready > running > succeeded
+  q08.s1   succeeded  -       1      0.0    152.2    221.5    0.0      v8  pending > ready > running > succeeded
+  q09.s0   succeeded  -       1      0.0    179.0    295.7   26.9     v10  pending > ready > running > succeeded
+  q10.s0   succeeded  -       1      0.0    207.4    324.5    0.0     v11  pending > ready > running > succeeded
+  q11.s0   succeeded  -       1      0.0    222.4    327.7   43.5     v12  pending > ready > running > succeeded
+  q02.s1   succeeded  -       1      0.0    329.3    399.9    0.0     v13  pending > ready > running > succeeded
+
+HAZARDS (Project 16 hazard unit, 7):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> forward           400.0 ms  q02.s1 needs q02.s0's result; producer committed i
+  H-002 structural resource_busy        q03.s0@1     file_stats_tool -> stall              72.3 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-003 structural resource_busy        q05.s0@1     student_db     -> stall              17.1 ms  student_db at capacity 1 (1 in use, held by q04.s0
+  H-004 structural resource_busy        q06.s0@1     student_db     -> stall              39.0 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-005 structural resource_busy        q08.s0@1     student_db     -> stall              49.6 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-006 structural resource_busy        q09.s0@1     student_db     -> stall              26.9 ms  student_db at capacity 1 (1 in use, held by q08.s0
+  H-007 structural resource_busy        q11.s0@1     student_db     -> stall              43.5 ms  student_db at capacity 1 (1 in use, held by q09.s0
+
+FINAL JOINED STATE: status complete
+  q00 answered             COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade 
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 answered             samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found C
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra
+  q05 answered             CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)
+  q06 answered             MATH150 Calculus I, 4 credits, Prof. Johnson
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra || samples/n
+  q09 answered             MATH210 Linear Algebra: 2 enrolled: David Wilson (david@sdsu.edu, grade B+); Eve Martinez (eve@sdsu.edu, grade A)
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 answered             5 student(s): Alice Johnson (alice@sdsu.edu, GPA 3.8); Bob Smith (bob@sdsu.edu, GPA 3.5); Carol Davis (carol@sdsu.edu, GPA 3.9); David Wilson (david@s
+  shared state counters: {'files_analyzed': 5, 'records_read': 29, 'references_found': 6, 'tasks_committed': 13}
+  facts: 13 keys, e.g. course:COMPE475={'enrolled': 3, 'exists': True, 'name': 'Microprocessors', 'referenced_by': ['enrollment_check.py']}; course:CS101={'enrolled': 2, 'exists': True, 'name': 'Introduction to Programming', 'referenced_by': ['enrollment_check.py']}; course:CS201={'exists': True, 'name': 'Data Structures'}
+  reducer decisions: 7 conflicting updates, e.g. {'key': 'course:COMPE475', 'field': 'exists', 'values': [('q00.s0', 'True'), ('q02.s0', 'None')], 'winner': 'q00.s0'}
+
+METRICS: makespan 403.8 ms, throughput 32.19 tasks/s, max running 4/4, utilization 0.758, resource wait 248.3 ms, blackboard lock wait 0.027 ms
+  per worker busy ms: {'lg': 1224.9}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'succeeded': 13})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 4 running, bound 4
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 4/4 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST b2a3db2aea02a18bdf762a95d9a24c2d9cea1363d02cd16c8309fcd7392ce653
+Wrote diagrams/p17/gantt_run_langgraph.png
+(exit 0)

@@ -1,0 +1,150 @@
+{
+  "description": "One detected hazard: the condition, when it was seen, and how it was resolved.",
+  "properties": {
+    "hazard_id": {
+      "title": "Hazard Id",
+      "type": "string"
+    },
+    "hazard_class": {
+      "enum": [
+        "structural",
+        "data",
+        "control"
+      ],
+      "title": "Hazard Class",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "resource_busy",
+        "raw_pending_producer",
+        "producer_failed",
+        "route_unresolved",
+        "decision_failed",
+        "route_changed",
+        "request_cancelled",
+        "stale_result"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "priority": {
+      "title": "Priority",
+      "type": "integer"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "classify",
+        "dispatch",
+        "process",
+        "synthesize"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "epoch": {
+      "default": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "work_item": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Work Item"
+    },
+    "resource": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resource"
+    },
+    "other": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Other"
+    },
+    "detected_ms": {
+      "title": "Detected Ms",
+      "type": "number"
+    },
+    "resolved_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resolved Ms"
+    },
+    "resolution": {
+      "default": "pending",
+      "enum": [
+        "stall",
+        "forward",
+        "stall_then_forward",
+        "stall_until_commit",
+        "squash_consumer",
+        "no_dispatch",
+        "retry",
+        "retry_exhausted",
+        "reroute",
+        "flush_reroute",
+        "flush_cancel",
+        "discard",
+        "timeout_release",
+        "pending"
+      ],
+      "title": "Resolution",
+      "type": "string"
+    },
+    "cost_ms": {
+      "default": 0.0,
+      "title": "Cost Ms",
+      "type": "number"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "hazard_id",
+    "hazard_class",
+    "kind",
+    "priority",
+    "request_id",
+    "stage",
+    "detected_ms"
+  ],
+  "title": "HazardEvent",
+  "type": "object"
+}

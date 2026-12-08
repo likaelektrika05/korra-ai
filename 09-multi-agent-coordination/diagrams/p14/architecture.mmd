@@ -1,0 +1,30 @@
+flowchart LR
+  U([User request + caller context]) --> V["Input validation<br/>(Project 12 RuntimeContext,<br/>clean_user_request)"]
+  V -->|invalid| ERR[["MultiPathResponse<br/>status=error"]]
+  V --> DEC
+  subgraph KORRA["korra14-multipath container"]
+    direction LR
+    DEC{{"Decision / Routing agent<br/>decode -> RouteDecision<br/>(control unit)"}}
+    subgraph PATHS["Specialized paths (same AgentRequest -> AgentResult contract)"]
+      DB["Database Search agent<br/>(memory-reference path)<br/>list/get/find students,<br/>courses, rosters, verify refs"]
+      CODE["Code Analysis agent<br/>(arithmetic-logical path)<br/>Python AST metrics,<br/>file_stats, extract refs"]
+    end
+    SEL["select_next<br/>(pc -> next plan step)"]
+    REJ["reject<br/>unsupported / ambiguous"]
+    ASM["assemble<br/>(write-back)<br/>MultiPathResponse"]
+    LOG[("evidence/routing_log.jsonl<br/>redacted")]
+    DEC -->|database / combined| DB
+    DEC -->|code / combined| CODE
+    DEC -->|unsupported / ambiguous| REJ
+    DB --> SEL
+    CODE --> SEL
+    SEL -->|more steps| DB
+    SEL -->|more steps| CODE
+    SEL -->|plan done| ASM
+    REJ --> ASM
+    ASM -.-> LOG
+  end
+  DB -->|"korra_react.tools<br/>(Project 12, read-only)"| PG[("PostgreSQL 17<br/>Project 10 schema<br/>korra14-db")]
+  CODE -->|"file_stats_tool.py<br/>(Project 08 wrapper)"| FS["file_stats C binary<br/>(Project 07)"]
+  CODE -->|read-only mount| SM[/"samples/ only"/]
+  ASM --> OUT[["MultiPathResponse<br/>route, status, answer,<br/>results[], routing"]]

@@ -1,0 +1,99 @@
+﻿
+==============================================================================
+  REAL FAILURE (database stopped): database tasks fail after a retry, code tasks finish, partial result
+  2026-12-03 22:54:59  (Docker)
+==============================================================================
+PS> docker compose stop db
+ Container korra17-db Stopping 
+ Container korra17-db Stopped 
+PS> docker compose run --rm -T --no-deps korra run --workers 4 --no-trace --job-id J-DBDOWN
+ Container surguladze_lia_project17-korra-run-cd04fab7c711 Creating 
+ Container surguladze_lia_project17-korra-run-cd04fab7c711 Created 
+JOB J-DBDOWN  backend dataflow  workers 4  policy isolate  timeout 10.0 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   timed_out  W1      2      2.0   7988.3   4145.6    0.0       -  pending > ready > running > ready > running > timed_out  [task_timeout]
+  q01.s0   succeeded  W1      1      2.0      3.1    184.4   68.2      v3  pending > ready > running > succeeded
+  q02.s0   succeeded  W3      1      2.1      2.8     72.7    0.0      v1  pending > ready > running > succeeded
+  q03.s0   succeeded  W2      1      2.1      3.2    101.1    0.0      v2  pending > ready > running > succeeded
+  q04.s0   timed_out  W0      1      2.1    221.5        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q05.s0   timed_out  W3      1      2.1    302.5        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q06.s0   timed_out  W2      1      2.2   4146.5        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q08.s0   timed_out  W0      1      2.2  11838.3        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q08.s1   succeeded  W0      1      2.2      3.4    220.7  151.4      v4  pending > ready > running > succeeded
+  q09.s0   timed_out  W2      1      2.2  15706.4        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q10.s0   succeeded  W3      1      2.2     73.9    301.8  116.4      v5  pending > ready > running > succeeded
+  q11.s0   timed_out  W1      1      2.2  19552.8        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q02.s1   timed_out  W3      2     73.4  10316.8   7986.9 3931.6       -  pending > ready > running > ready > running > timed_out  [task_timeout]
+
+HAZARDS (Project 16 hazard unit, 29):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> forward            73.5 ms  q02.s1 needs q02.s0's result; operands forwarded f
+  H-002 structural resource_busy        q08.s1@1     file_stats_tool -> stall             151.4 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-003 structural resource_busy        q01.s0@1     file_stats_tool -> stall              68.2 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-004 structural resource_busy        q10.s0@1     file_stats_tool -> stall             116.4 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-005 structural resource_busy        q02.s1@1     student_db     -> stall            3931.6 ms  student_db at capacity 1 (1 in use, held by q00.s0
+  H-006 structural resource_busy        q04.s0@1     student_db     -> stall            7735.4 ms  student_db at capacity 1 (1 in use, held by q00.s0
+  H-007 structural resource_busy        q05.s0@1     student_db     -> stall            9981.8 ms  student_db at capacity 1 (1 in use, held by q00.s0
+  H-008 structural resource_busy        q06.s0@1     student_db     -> stall            7660.5 ms  student_db at capacity 1 (1 in use, held by q02.s1
+  H-009 structural resource_busy        q00.s0@2     student_db     -> stall            7686.7 ms  student_db at capacity 1 (1 in use, held by q04.s0
+  H-010 control    task_timeout         q04.s0@1                    -> timeout_release 10000.5 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-011 control    task_timeout         q05.s0@1                    -> timeout_release 10000.5 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-012 control    stale_result         q05.s0@1                    -> discard         10013.1 ms  result arrived after the task was timed_out; never
+  H-013 structural resource_busy        q02.s1@2     student_db     -> stall            9205.8 ms  student_db at capacity 1 (1 in use, held by q04.s0
+  H-014 control    stale_result         q04.s0@1                    -> discard         11615.4 ms  result arrived after the task was timed_out; never
+  H-015 structural resource_busy        q08.s0@1     student_db     -> stall            9971.2 ms  student_db at capacity 1 (1 in use, held by q06.s0
+  H-016 control    task_timeout         q06.s0@1                    -> timeout_release 10000.4 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-017 control    stale_result         q06.s0@1                    -> discard         11558.6 ms  result arrived after the task was timed_out; never
+  H-018 structural resource_busy        q09.s0@1     student_db     -> stall            7681.1 ms  student_db at capacity 1 (1 in use, held by q00.s0
+  H-019 control    task_timeout         q00.s0@2                    -> timeout_release 10000.3 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-020 control    stale_result         q00.s0@2                    -> discard         11563.2 ms  result arrived after the task was timed_out; never
+  H-021 structural resource_busy        q11.s0@1     student_db     -> stall            7704.2 ms  student_db at capacity 1 (1 in use, held by q02.s1
+  H-022 control    task_timeout         q02.s1@2                    -> timeout_release 10000.5 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-023 control    task_timeout         q08.s0@1                    -> timeout_release 10000.3 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-024 control    stale_result         q08.s0@1                    -> discard         10002.2 ms  result arrived after the task was timed_out; never
+  H-025 control    stale_result         q02.s1@2                    -> discard         13100.8 ms  result arrived after the task was timed_out; never
+  H-026 control    task_timeout         q09.s0@1                    -> timeout_release 10000.3 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-027 control    stale_result         q09.s0@1                    -> discard         11581.1 ms  result arrived after the task was timed_out; never
+  H-028 control    task_timeout         q11.s0@1                    -> timeout_release 10000.4 ms  no commit within 10.0 s; revoked; dependents skipp
+  H-029 control    stale_result         q11.s0@1                    -> discard         11575.1 ms  result arrived after the task was timed_out; never
+
+FINAL JOINED STATE: status partial
+  q00 incomplete           Not every step finished: q00.s0 timed_out (task_timeout).
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 incomplete           Not every step finished: q02.s1 timed_out (task_timeout). Finished steps: samples/enrollment_check.py references courses COMPE475, CS101, EE330 and em
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 incomplete           Not every step finished: q04.s0 timed_out (task_timeout).
+  q05 incomplete           Not every step finished: q05.s0 timed_out (task_timeout).
+  q06 incomplete           Not every step finished: q06.s0 timed_out (task_timeout).
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 incomplete           Not every step finished: q08.s0 timed_out (task_timeout). Finished steps: samples/notes.txt: 4 lines, 25 words, 165 characters, 165 bytes (counted by 
+  q09 incomplete           Not every step finished: q09.s0 timed_out (task_timeout).
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 incomplete           Not every step finished: q11.s0 timed_out (task_timeout).
+  shared state counters: {'files_analyzed': 5, 'records_read': 0, 'references_found': 6, 'tasks_committed': 5}
+  facts: 10 keys, e.g. course:COMPE475={'exists': None, 'referenced_by': ['enrollment_check.py']}; course:CS101={'exists': None, 'referenced_by': ['enrollment_check.py']}; course:EE330={'exists': None, 'referenced_by': ['enrollment_check.py']}
+  reducer decisions: 1 conflicting updates, e.g. {'key': 'file:enrollment_check.py', 'field': 'analyzed_by', 'values': [('q02.s0', "'q02.s0'"), ('q10.s0', "'q10.s0'")], 'winner': 'q02.s0'}
+
+METRICS: makespan 29553.0 ms, throughput 0.44 tasks/s, max running 4/4, utilization 0.877, resource wait 4267.6 ms, blackboard lock wait 0.044 ms
+  per worker busy ms: {'W0': 21834.9, 'W1': 31121.2, 'W2': 27281.4, 'W3': 23411.4}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'timed_out': 8, 'succeeded': 5})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 4 running, bound 4
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 4/4 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST 284aaa5168cd734befee881ca25a1f6c5ee30e893b46148fdd56f9c286a938dc
+PS> docker compose up -d --wait db
+ Container korra17-db Starting 
+ Container korra17-db Started 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 

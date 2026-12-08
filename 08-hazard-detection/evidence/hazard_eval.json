@@ -1,0 +1,110 @@
+{
+  "E1_structural": {
+    "student_db capacity 1 (Project 15/16 default)": {
+      "throughput req/s": 12.5,
+      "mean latency ms": 488.4,
+      "structural hazards": 4,
+      "stall ms total": 163.7
+    },
+    "student_db capacity 2 (what-if: 2nd connection)": {
+      "throughput req/s": 12.9,
+      "mean latency ms": 485.9,
+      "structural hazards": 1,
+      "stall ms total": 31.7
+    },
+    "capacity 1, one S4 worker (no overlap in S4)": {
+      "throughput req/s": 9.6,
+      "mean latency ms": 646.3,
+      "structural hazards": 0,
+      "stall ms total": 0
+    }
+  },
+  "E2_data": {
+    "dependent C1: single-issue (Project 15)": {
+      "throughput req/s": 8.7,
+      "mean latency ms": 443.7,
+      "data hazards": 0,
+      "data stall ms total": 0
+    },
+    "dependent C1: multi-issue, forwarding OFF": {
+      "throughput req/s": 8.9,
+      "mean latency ms": 429.2,
+      "data hazards": 6,
+      "data stall ms total": 527.6
+    },
+    "dependent C1: multi-issue, forwarding ON": {
+      "throughput req/s": 11.5,
+      "mean latency ms": 337.2,
+      "data hazards": 6,
+      "data stall ms total": 302.1
+    },
+    "independent C2: single-issue (Project 15)": {
+      "throughput req/s": 9.2,
+      "mean latency ms": 420.2,
+      "data hazards": 0,
+      "data stall ms total": 0
+    },
+    "independent C2: multi-issue": {
+      "throughput req/s": 12.7,
+      "mean latency ms": 297.9,
+      "data hazards": 0,
+      "data stall ms total": 0
+    }
+  },
+  "E3_control": {
+    "no hazard (reference: analyze file)": {
+      "latency ms": 196.7,
+      "stages run": 5,
+      "wasted work ms": 0,
+      "squashed items": 0
+    },
+    "decision fails once -> retry": {
+      "latency ms": 238.4,
+      "stages run": 5,
+      "wasted work ms": 0,
+      "squashed items": 0
+    },
+    "amend during S2 -> reroute at S3 entry": {
+      "latency ms": 236.4,
+      "stages run": 6,
+      "wasted work ms": 30.9,
+      "squashed items": 0
+    },
+    "amend during S4 -> flush + reroute": {
+      "latency ms": 338.0,
+      "stages run": 7,
+      "wasted work ms": 124.8,
+      "squashed items": 1
+    },
+    "amend at S5 entry -> flush + replay S2-S4": {
+      "latency ms": 328.9,
+      "stages run": 8,
+      "wasted work ms": 131.1,
+      "squashed items": 0
+    },
+    "cancel during S4 -> flush": {
+      "latency ms": 178.4,
+      "stages run": 5,
+      "wasted work ms": 114.7,
+      "squashed items": 1
+    }
+  },
+  "E4_integrated": {
+    "10-request workload (Project 15)": {
+      "requests": 10,
+      "throughput req/s": 20.2,
+      "mean latency ms": 288.8,
+      "hazards": 5,
+      "hazard cost ms": 213.1,
+      "invariants ok": 1
+    },
+    "H22 integrated batch (15 requests, all classes)": {
+      "requests": 15,
+      "throughput req/s": 20.4,
+      "mean latency ms": 382.7,
+      "hazards": 13.7,
+      "hazard cost ms": 630.6,
+      "invariants ok": 1
+    }
+  }
+}

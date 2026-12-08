@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "AgentError": {
+      "description": "ERROR contract: identical for every path. Never contains secrets or stack traces.",
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "AgentError",
+      "type": "object"
+    },
+    "AgentResult": {
+      "description": "OUTPUT contract: identical for every path.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "path": {
+          "enum": [
+            "database",
+            "code",
+            "decision"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "not_found",
+            "refused",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "elapsed_ms": {
+          "default": 0.0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "reused_component": {
+          "default": "",
+          "description": "Earlier Korra component this step called",
+          "title": "Reused Component",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "step",
+        "path",
+        "operation",
+        "status"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "attempt": {
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "worker": {
+      "title": "Worker",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "result",
+        "cancelled",
+        "resource_timeout",
+        "rejected_late"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "result": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AgentResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "started_ms": {
+      "default": 0.0,
+      "title": "Started Ms",
+      "type": "number"
+    },
+    "claimed_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Claimed Ms"
+    },
+    "released_ms": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Released Ms"
+    },
+    "finished_ms": {
+      "default": 0.0,
+      "title": "Finished Ms",
+      "type": "number"
+    },
+    "waited_ms": {
+      "default": 0.0,
+      "title": "Waited Ms",
+      "type": "number"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    },
+    "dispatch_seq": {
+      "default": 0,
+      "title": "Dispatch Seq",
+      "type": "integer"
+    },
+    "commit_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Commit Version"
+    }
+  },
+  "required": [
+    "task_id",
+    "attempt",
+    "worker",
+    "outcome"
+  ],
+  "title": "ResultMessage",
+  "type": "object"
+}

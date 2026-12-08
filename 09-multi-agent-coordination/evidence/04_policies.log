@@ -1,0 +1,288 @@
+﻿
+==============================================================================
+  S2: FAILURE, RETRY, TIMEOUT AND CANCELLATION POLICIES
+  2026-12-03 22:51:17  (Docker)
+==============================================================================
+# -> timeout: q02.s0's tool hangs 700 ms, task timeout 0.3 s (its dependent is skipped, the late result refused)
+PS> korra-coord run --workers 3 --fault q02.s0:hold_ms=700 --timeout 0.3 --job-id J-TIMEOUT
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-892481003676 Creating 
+ Container surguladze_lia_project17-korra-run-892481003676 Created 
+JOB J-TIMEOUT  backend dataflow  workers 3  policy isolate  timeout 0.3 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+COORDINATION TRACE (t ms, event, task, worker, attempt, detail):
+       1.1  job_start                           13 tasks, 3 worker(s), backend dataflow
+       1.2  ready              q00.s0           
+       1.2  ready              q01.s0           
+       1.2  ready              q02.s0           
+       1.2  ready              q03.s0           
+       1.2  ready              q04.s0           
+       1.2  ready              q05.s0           
+       1.2  ready              q06.s0           
+       1.2  ready              q08.s0           
+       1.2  ready              q08.s1           
+       1.2  ready              q09.s0           
+       1.2  ready              q10.s0           
+       1.2  ready              q11.s0           
+       1.3  running            q02.s0        1  dispatch #0, 1/3 credits in use
+       1.4  running            q01.s0        1  dispatch #1, 2/3 credits in use
+       1.4  running            q03.s0        1  dispatch #2, 3/3 credits in use
+       1.8  started            q02.s0   W0   1  dispatch #0
+       1.8  started            q01.s0   W1   1  dispatch #1
+       1.9  started            q03.s0   W2   1  dispatch #2
+      87.3  succeeded          q03.s0   W2   1  success; committed v1
+      87.4  running            q08.s1        1  dispatch #3, 3/3 credits in use
+      87.8  started            q08.s1   W2   1  dispatch #3
+     162.6  succeeded          q01.s0   W1   1  success; committed v2, waited 54 ms for resources
+     162.6  running            q10.s0        1  dispatch #4, 3/3 credits in use
+     163.2  started            q10.s0   W1   1  dispatch #4
+     200.1  succeeded          q08.s1   W2   1  success; committed v3, waited 44 ms for resources
+     200.1  running            q00.s0        1  dispatch #5, 3/3 credits in use
+     200.4  started            q00.s0   W2   1  dispatch #5
+     274.7  succeeded          q10.s0   W1   1  success; committed v4, waited 6 ms for resources
+     274.8  running            q04.s0        1  dispatch #6, 3/3 credits in use
+     275.3  started            q04.s0   W1   1  dispatch #6
+     284.6  succeeded          q00.s0   W2   1  success; committed v5
+     284.7  running            q05.s0        1  dispatch #7, 3/3 credits in use
+     285.2  started            q05.s0   W2   1  dispatch #7
+     302.0  timed_out          q02.s0   W0   1  no result within 0.3 s
+     302.0  skipped            q02.s1           dependency_failed: q02.s0 timed_out
+     331.9  succeeded          q04.s0   W1   1  success; committed v6
+     332.0  running            q06.s0        1  dispatch #8, 3/3 credits in use
+     332.6  started            q06.s0   W1   1  dispatch #8
+     378.3  succeeded          q05.s0   W2   1  success; committed v7, waited 15 ms for resources
+     378.4  running            q08.s0        1  dispatch #9, 3/3 credits in use
+     378.8  started            q08.s0   W2   1  dispatch #9
+     408.4  succeeded          q06.s0   W1   1  success; committed v8, waited 15 ms for resources
+     408.5  running            q09.s0        1  dispatch #10, 3/3 credits in use
+     409.2  started            q09.s0   W1   1  dispatch #10
+     439.7  succeeded          q08.s0   W2   1  success; committed v9
+     439.8  running            q11.s0        1  dispatch #11, 3/3 credits in use
+     440.6  started            q11.s0   W2   1  dispatch #11
+     491.5  succeeded          q09.s0   W1   1  success; committed v10
+     520.3  succeeded          q11.s0   W2   1  success; committed v11, waited 21 ms for resources
+     520.3  join                                every task terminal; aggregating
+     757.4  late_discarded     q02.s0   W0   1  task is timed_out (attempt 1); rejected_late: late: task already timed out / cancelled
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   succeeded  W2      1      1.1    200.3    284.3    0.0      v5  pending > ready > running > succeeded
+  q01.s0   succeeded  W1      1      1.2      1.6    162.0   54.4      v2  pending > ready > running > succeeded
+  q02.s0   timed_out  W0      1      1.2      1.5        -    0.0       -  pending > ready > running > timed_out  [task_timeout]
+  q03.s0   succeeded  W2      1      1.2      1.7     86.5    0.0      v1  pending > ready > running > succeeded
+  q04.s0   succeeded  W1      1      1.2    275.0    331.3    0.0      v6  pending > ready > running > succeeded
+  q05.s0   succeeded  W2      1      1.2    285.0    377.8   15.3      v7  pending > ready > running > succeeded
+  q06.s0   succeeded  W1      1      1.2    332.3    408.0   15.2      v8  pending > ready > running > succeeded
+  q08.s0   succeeded  W2      1      1.2    378.6    439.2    0.0      v9  pending > ready > running > succeeded
+  q08.s1   succeeded  W2      1      1.2     87.6    199.6   44.1      v3  pending > ready > running > succeeded
+  q09.s0   succeeded  W1      1      1.2    408.7    491.1    0.0     v10  pending > ready > running > succeeded
+  q10.s0   succeeded  W1      1      1.2    162.8    274.3    6.4      v4  pending > ready > running > succeeded
+  q11.s0   succeeded  W2      1      1.2    440.0    520.0   20.8     v11  pending > ready > running > succeeded
+  q02.s1   skipped    -       0        -        -        -    0.0       -  pending > skipped  [dependency_failed]
+
+HAZARDS (Project 16 hazard unit, 9):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> squash_consumer   300.9 ms  q02.s1 needs q02.s0's result; dependency_failed: q
+  H-002 structural resource_busy        q01.s0@1     file_stats_tool -> stall              54.4 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-003 structural resource_busy        q08.s1@1     file_stats_tool -> stall              44.1 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-004 structural resource_busy        q10.s0@1     file_stats_tool -> stall               6.4 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-005 control    task_timeout         q02.s0@1                    -> timeout_release   300.4 ms  no commit within 0.3 s; revoked; dependents skippe
+  H-006 structural resource_busy        q05.s0@1     student_db     -> stall              15.3 ms  student_db at capacity 1 (1 in use, held by q04.s0
+  H-007 structural resource_busy        q06.s0@1     student_db     -> stall              15.2 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-008 structural resource_busy        q11.s0@1     student_db     -> stall              20.8 ms  student_db at capacity 1 (1 in use, held by q09.s0
+  H-009 control    stale_result         q02.s0@1                    -> discard           755.6 ms  result arrived after the task was timed_out; never
+
+FINAL JOINED STATE: status partial
+  q00 answered             COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade 
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 incomplete           Not every step finished: q02.s0 timed_out (task_timeout); q02.s1 skipped (dependency_failed).
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra
+  q05 answered             CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)
+  q06 answered             MATH150 Calculus I, 4 credits, Prof. Johnson
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra || samples/n
+  q09 answered             MATH210 Linear Algebra: 2 enrolled: David Wilson (david@sdsu.edu, grade B+); Eve Martinez (eve@sdsu.edu, grade A)
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 answered             5 student(s): Alice Johnson (alice@sdsu.edu, GPA 3.8); Bob Smith (bob@sdsu.edu, GPA 3.5); Carol Davis (carol@sdsu.edu, GPA 3.9); David Wilson (david@s
+  shared state counters: {'files_analyzed': 4, 'records_read': 23, 'references_found': 0, 'tasks_committed': 11}
+  facts: 9 keys, e.g. course:COMPE475={'enrolled': 3, 'exists': True, 'name': 'Microprocessors'}; course:CS101={'enrolled': 2, 'exists': True, 'name': 'Introduction to Programming'}; course:CS201={'exists': True, 'name': 'Data Structures'}
+
+METRICS: makespan 520.3 ms, throughput 24.98 tasks/s, max running 3/3, utilization 1.124, resource wait 156.1 ms, blackboard lock wait 0.021 ms
+  per worker busy ms: {'W0': 755.7, 'W1': 485.8, 'W2': 513.6}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'succeeded': 11, 'timed_out': 1, 'skipped': 1})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 3 running, bound 3
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 3/3 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST 0215b8e68745c19727cba597b69b9ea2bd471ebed87dab5804e7e0ffd913a6b5
+(exit 0)
+# -> cancellation: the job is cancelled when q04.s0 starts
+PS> korra-coord run --workers 2 --cancel-at started:q04.s0 --job-id J-CANCEL
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-573e1dba8c6c Creating 
+ Container surguladze_lia_project17-korra-run-573e1dba8c6c Created 
+JOB J-CANCEL  backend dataflow  workers 2  policy isolate  timeout 10.0 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+COORDINATION TRACE (t ms, event, task, worker, attempt, detail):
+       1.4  job_start                           13 tasks, 2 worker(s), backend dataflow
+       2.0  ready              q00.s0           
+       2.0  ready              q01.s0           
+       2.0  ready              q02.s0           
+       2.0  ready              q03.s0           
+       2.1  ready              q04.s0           
+       2.1  ready              q05.s0           
+       2.1  ready              q06.s0           
+       2.1  ready              q08.s0           
+       2.1  ready              q08.s1           
+       2.1  ready              q09.s0           
+       2.1  ready              q10.s0           
+       2.1  ready              q11.s0           
+       2.3  running            q02.s0        1  dispatch #0, 1/2 credits in use
+       2.4  running            q01.s0        1  dispatch #1, 2/2 credits in use
+       3.0  started            q02.s0   W1   1  dispatch #0
+       3.1  started            q01.s0   W0   1  dispatch #1
+      60.9  succeeded          q02.s0   W1   1  success; committed v1
+      61.0  ready              q02.s1           
+      61.1  running            q03.s0        1  dispatch #2, 2/2 credits in use
+      61.7  started            q03.s0   W1   1  dispatch #2
+     134.2  succeeded          q01.s0   W0   1  success; committed v2
+     134.3  running            q08.s1        1  dispatch #3, 2/2 credits in use
+     134.6  started            q08.s1   W0   1  dispatch #3
+     170.5  succeeded          q03.s0   W1   1  success; committed v3, waited 42 ms for resources
+     170.6  running            q10.s0        1  dispatch #4, 2/2 credits in use
+     170.9  started            q10.s0   W1   1  dispatch #4
+     217.0  succeeded          q08.s1   W0   1  success; committed v4, waited 5 ms for resources
+     217.1  running            q00.s0        1  dispatch #5, 2/2 credits in use
+     217.4  started            q00.s0   W0   1  dispatch #5
+     293.7  succeeded          q10.s0   W1   1  success; committed v5, waited 15 ms for resources
+     293.8  forward            q02.s1           reads q02.s0 result committed at v1
+     293.9  running            q02.s1        1  dispatch #6, 2/2 credits in use
+     294.1  started            q02.s1   W1   1  dispatch #6
+     302.4  succeeded          q00.s0   W0   1  success; committed v6
+     302.5  running            q04.s0        1  dispatch #7, 2/2 credits in use
+     302.9  started            q04.s0   W0   1  dispatch #7
+     303.1  job_cancel                          scripted cancel when q04.s0 started
+     303.2  cancelled          q04.s0   W0   1  revoked while running (job cancelled)
+     303.2  cancelled          q05.s0           job cancelled before start
+     303.2  cancelled          q06.s0           job cancelled before start
+     303.2  cancelled          q08.s0           job cancelled before start
+     303.3  cancelled          q09.s0           job cancelled before start
+     303.3  cancelled          q11.s0           job cancelled before start
+     303.3  cancelled          q02.s1   W1   1  revoked while running (job cancelled)
+     303.4  join                                every task terminal; aggregating
+     303.9  late_discarded     q04.s0   W0   1  task is cancelled (attempt 1); cancelled: stopped while thinking: job cancelled
+     304.1  late_discarded     q02.s1   W1   1  task is cancelled (attempt 1); cancelled: stopped while thinking: job cancelled
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   succeeded  W0      1      1.9    217.3    302.1    0.0      v6  pending > ready > running > succeeded
+  q01.s0   succeeded  W0      1      2.0      2.8    133.6    0.0      v2  pending > ready > running > succeeded
+  q02.s0   succeeded  W1      1      2.0      2.6     60.2    0.0      v1  pending > ready > running > succeeded
+  q03.s0   succeeded  W1      1      2.0     61.5    169.9   41.7      v3  pending > ready > running > succeeded
+  q04.s0   cancelled  W0      1      2.1    302.7        -    0.0       -  pending > ready > running > cancelled
+  q05.s0   cancelled  -       0      2.1        -        -    0.0       -  pending > ready > cancelled
+  q06.s0   cancelled  -       0      2.1        -        -    0.0       -  pending > ready > cancelled
+  q08.s0   cancelled  -       0      2.1        -        -    0.0       -  pending > ready > cancelled
+  q08.s1   succeeded  W0      1      2.1    134.5    216.4    5.1      v4  pending > ready > running > succeeded
+  q09.s0   cancelled  -       0      2.1        -        -    0.0       -  pending > ready > cancelled
+  q10.s0   succeeded  W1      1      2.1    170.7    293.4   15.3      v5  pending > ready > running > succeeded
+  q11.s0   cancelled  -       0      2.1        -        -    0.0       -  pending > ready > cancelled
+  q02.s1   cancelled  W1      1     60.9    294.0        -    0.0       -  pending > ready > running > cancelled
+
+HAZARDS (Project 16 hazard unit, 7):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> forward            60.9 ms  q02.s1 needs q02.s0's result; operands forwarded f
+  H-002 structural resource_busy        q03.s0@1     file_stats_tool -> stall              41.7 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-003 structural resource_busy        q08.s1@1     file_stats_tool -> stall               5.1 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-004 structural resource_busy        q10.s0@1     file_stats_tool -> stall              15.3 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-005 control    request_cancelled                                -> flush_cancel        0.4 ms  scripted cancel when q04.s0 started; flushed 7 tas
+  H-006 control    stale_result         q04.s0@1                    -> discard             0.7 ms  result arrived after the task was cancelled; never
+  H-007 control    stale_result         q02.s1@1                    -> discard             9.7 ms  result arrived after the task was cancelled; never
+
+FINAL JOINED STATE: status cancelled
+  q00 answered             COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade 
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 incomplete           Not every step finished: q02.s1 cancelled. Finished steps: samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 incomplete           Not every step finished: q04.s0 cancelled.
+  q05 incomplete           Not every step finished: q05.s0 cancelled.
+  q06 incomplete           Not every step finished: q06.s0 cancelled.
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 incomplete           Not every step finished: q08.s0 cancelled. Finished steps: samples/notes.txt: 4 lines, 25 words, 165 characters, 165 bytes (counted by the C tool)
+  q09 incomplete           Not every step finished: q09.s0 cancelled.
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 incomplete           Not every step finished: q11.s0 cancelled.
+  shared state counters: {'files_analyzed': 5, 'records_read': 3, 'references_found': 6, 'tasks_committed': 6}
+  facts: 10 keys, e.g. course:COMPE475={'enrolled': 3, 'exists': True, 'name': 'Microprocessors', 'referenced_by': ['enrollment_check.py']}; course:CS101={'exists': None, 'referenced_by': ['enrollment_check.py']}; course:EE330={'exists': None, 'referenced_by': ['enrollment_check.py']}
+  reducer decisions: 2 conflicting updates, e.g. {'key': 'file:enrollment_check.py', 'field': 'analyzed_by', 'values': [('q02.s0', "'q02.s0'"), ('q10.s0', "'q10.s0'")], 'winner': 'q02.s0'}
+
+METRICS: makespan 303.4 ms, throughput 42.84 tasks/s, max running 2/2, utilization 0.983, resource wait 62.1 ms, blackboard lock wait 0.018 ms
+  per worker busy ms: {'W0': 298.2, 'W1': 298.2}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'cancelled': 7, 'succeeded': 6})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 2 running, bound 2
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 2/2 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST 0b313d79af52d8a8290c902976520f776a3707a0d06b033ffd511a2af9ee4066
+(exit 0)
+PS> korra-coord scenarios --only M07,M08,M09,M10,M11 --verbose
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-1e10bcde40d5 Creating 
+ Container surguladze_lia_project17-korra-run-1e10bcde40d5 Created 
+Project 17 coordination scenarios (1 run(s) each)
+------------------------------------------------------------------------------
+M07 [S2] PASS  failure isolation (policy isolate)  (1 run(s), 439 ms)
+      ok   producer failed: tool_unavailable
+      ok   its dependent was skipped, never run: dependency_failed: q02.s0 failed
+      ok   every unrelated branch still succeeded: 11 other tasks succeeded
+      ok   aggregate is partial; q02 marked incomplete, others answered: Not every step finished: q02.s0 failed (tool_unavailable); q02.s1 skipped (dependency_failed).
+      ok   invariants: 10/10 invariants
+M08 [S2] PASS  failure propagation (policy fail_fast)  (1 run(s), 95 ms)
+      ok   first failure cancelled the job: fail_fast: q01.s0 failed (tool_unavailable)
+      ok   tasks not yet started were cancelled: cancelled ['q00.s0', 'q02.s0', 'q02.s1', 'q03.s0', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q08.s1', 'q09.s0', 'q10.s0', 'q11.s0']
+      ok   nothing committed after the cancel: none
+      ok   invariants: 10/10 invariants
+M09 [S2] PASS  transient failure retried  (1 run(s), 545 ms)
+      ok   transient failure retried and succeeded on attempt 2: pending -> ready -> running -> ready -> running -> succeeded
+      ok   retry recorded in the trace
+      ok   invariants: 10/10 invariants
+M10 [S2] PASS  timeout: revoke, skip dependents, refuse late result  (1 run(s), 787 ms)
+      ok   hung task timed out: no result within 0.25 s
+      ok   its late result was refused at the commit point: task is timed_out (attempt 1); rejected_late: late: task already timed out / cancelled
+      ok   dependent skipped at the timeout, before the hung tool returned: skipped at 253 ms, hung result arrived 765 ms
+      ok   other tasks unaffected
+      ok   worker credit returned after the hung tool finished: 3/3 free, outstanding none
+      ok   invariants: 10/10 invariants
+M11 [S2] PASS  job cancellation in flight  (1 run(s), 325 ms)
+      ok   job cancelled in flight: scripted cancel when q04.s0 started
+      ok   running tasks revoked (cooperative stop): revoked ['q04.s0', 'q02.s1']
+      ok   queued tasks never started
+      ok   nothing committed after the cancel: none
+      ok   resources and credits released
+      ok   invariants: 10/10 invariants
+------------------------------------------------------------------------------
+RESULT: 5/5 scenarios passed
+(exit 0)

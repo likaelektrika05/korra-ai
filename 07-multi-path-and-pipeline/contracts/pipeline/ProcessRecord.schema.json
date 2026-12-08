@@ -1,0 +1,579 @@
+{
+  "$defs": {
+    "AgentError": {
+      "description": "ERROR contract: identical for every path. Never contains secrets or stack traces.",
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "AgentError",
+      "type": "object"
+    },
+    "AgentRequest": {
+      "additionalProperties": false,
+      "description": "INPUT contract: identical for every path.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "step": {
+          "description": "Position of this step in the route plan",
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "path": {
+          "enum": [
+            "database",
+            "code",
+            "decision"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Step whose result supplies this step's input",
+          "title": "Depends On"
+        },
+        "caller": {
+          "$ref": "#/$defs/CallerContext"
+        }
+      },
+      "required": [
+        "request_id",
+        "step",
+        "path",
+        "operation",
+        "caller"
+      ],
+      "title": "AgentRequest",
+      "type": "object"
+    },
+    "AgentResult": {
+      "description": "OUTPUT contract: identical for every path.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "path": {
+          "enum": [
+            "database",
+            "code",
+            "decision"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "not_found",
+            "refused",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "elapsed_ms": {
+          "default": 0.0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "reused_component": {
+          "default": "",
+          "description": "Earlier Korra component this step called",
+          "title": "Reused Component",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "step",
+        "path",
+        "operation",
+        "status"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    },
+    "CallerContext": {
+      "additionalProperties": false,
+      "description": "Who is asking. Validated by Project 12's RuntimeContext before routing.",
+      "properties": {
+        "user_name": {
+          "default": "Guest",
+          "title": "User Name",
+          "type": "string"
+        },
+        "user_role": {
+          "enum": [
+            "student",
+            "instructor"
+          ],
+          "title": "User Role",
+          "type": "string"
+        },
+        "user_email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Email"
+        }
+      },
+      "required": [
+        "user_role"
+      ],
+      "title": "CallerContext",
+      "type": "object"
+    },
+    "PlanStep": {
+      "properties": {
+        "path": {
+          "enum": [
+            "database",
+            "code"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depends On"
+        }
+      },
+      "required": [
+        "path",
+        "operation"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    },
+    "ResourceWait": {
+      "description": "A structural conflict: a work item had to wait for a shared resource.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "work_item": {
+          "title": "Work Item",
+          "type": "string"
+        },
+        "resource": {
+          "enum": [
+            "student_db",
+            "file_stats_tool",
+            "samples_store",
+            "routing_log"
+          ],
+          "title": "Resource",
+          "type": "string"
+        },
+        "waited_ms": {
+          "title": "Waited Ms",
+          "type": "number"
+        },
+        "holder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Holder"
+        }
+      },
+      "required": [
+        "request_id",
+        "work_item",
+        "resource",
+        "waited_ms"
+      ],
+      "title": "ResourceWait",
+      "type": "object"
+    },
+    "RouteDecision": {
+      "description": "What the Decision/Routing agent selected (the 'control signals').",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "database",
+            "code",
+            "combined",
+            "unsupported",
+            "ambiguous"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Name of the routing rule that fired",
+          "title": "Rule",
+          "type": "string"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "operands": {
+          "additionalProperties": true,
+          "description": "Values decoded from the request",
+          "title": "Operands",
+          "type": "object"
+        },
+        "plan": {
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          },
+          "title": "Plan",
+          "type": "array"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "invalid_context",
+                "invalid_input",
+                "invalid_operation",
+                "missing_parameter",
+                "tool_failure",
+                "not_found",
+                "privacy",
+                "file_not_found",
+                "path_not_allowed",
+                "unsupported_file_type",
+                "file_too_large",
+                "syntax_error",
+                "tool_unavailable",
+                "write_not_permitted",
+                "out_of_scope",
+                "prompt_injection",
+                "credentials",
+                "missing_detail",
+                "dependency_failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "clarification": {
+          "default": "",
+          "title": "Clarification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "route",
+        "rule"
+      ],
+      "title": "RouteDecision",
+      "type": "object"
+    },
+    "StageFailure": {
+      "properties": {
+        "stage": {
+          "enum": [
+            "intake",
+            "classify",
+            "dispatch",
+            "process",
+            "synthesize"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed",
+            "stage_failure",
+            "stage_timeout",
+            "invalid_stage_input",
+            "duplicate_dispatch",
+            "duplicate_request",
+            "pipeline_busy"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "code",
+        "message"
+      ],
+      "title": "StageFailure",
+      "type": "object"
+    },
+    "WorkItem": {
+      "description": "One unit of agent work issued by the supervisor.",
+      "properties": {
+        "work_item_id": {
+          "title": "Work Item Id",
+          "type": "string"
+        },
+        "agent_request": {
+          "$ref": "#/$defs/AgentRequest"
+        },
+        "resources": {
+          "items": {
+            "enum": [
+              "student_db",
+              "file_stats_tool",
+              "samples_store",
+              "routing_log"
+            ],
+            "type": "string"
+          },
+          "title": "Resources",
+          "type": "array"
+        },
+        "depends_on_item": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depends On Item"
+        }
+      },
+      "required": [
+        "work_item_id",
+        "agent_request",
+        "resources"
+      ],
+      "title": "WorkItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "S4 -> S5. One AgentResult per work item, in plan-step order.",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "seq": {
+      "description": "admission order (in-order output buffer key)",
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "caller": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CallerContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "failed_stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StageFailure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rejected": {
+      "default": false,
+      "title": "Rejected",
+      "type": "boolean"
+    },
+    "text": {
+      "default": "",
+      "title": "Text",
+      "type": "string"
+    },
+    "request_preview": {
+      "default": "",
+      "title": "Request Preview",
+      "type": "string"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteDecision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "work_items": {
+      "items": {
+        "$ref": "#/$defs/WorkItem"
+      },
+      "title": "Work Items",
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/AgentResult"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "resource_waits": {
+      "items": {
+        "$ref": "#/$defs/ResourceWait"
+      },
+      "title": "Resource Waits",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "seq"
+  ],
+  "title": "ProcessRecord",
+  "type": "object"
+}

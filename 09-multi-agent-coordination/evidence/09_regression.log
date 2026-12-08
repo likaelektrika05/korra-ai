@@ -1,0 +1,280 @@
+﻿
+==============================================================================
+  PROJECT 16 HAZARD CONTROLS AND EARLIER PROJECTS STILL WORK
+  2026-12-03 22:54:11  (Docker)
+==============================================================================
+PS> korra-coord pipe hazards --repeat 1
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-c42e72874700 Creating 
+ Container surguladze_lia_project17-korra-run-c42e72874700 Created 
+Hazard matrix: 22 scenario(s), each run 1x (determinism: same hazard signature every run)
+------------------------------------------------------------------------------
+[PASS] H01 structural student_db busy: second request stalls until the holder releases
+        ok  detected      Q-H01B: structural/resource_busy -> H-001 stall (60 ms) (expected stall)
+        ok  before        Q-H01B: resource_busy detected at 36.0 ms <= 'granted:Q-H01B/S4/w0:student_db' at 96.7 ms
+        ok  before        Q-H01B: resource_busy detected at 36.0 ms <= 'released:Q-H01A/S4/w0:student_db' at 96.2 ms
+        ok  correct       Q-H01A: database/answered == reference for "Who is enrolled in COMPE475?"
+        ok  correct       Q-H01B: database/answered == reference for "Who is enrolled in CS101?"
+[PASS] H02 structural oldest request first: grants follow admission order, not asking order
+        ok  detected      Q-H02B: structural/resource_busy -> H-003 stall (16 ms) (expected stall)
+        ok  detected      Q-H02C: structural/resource_busy -> H-001 stall (155 ms) (expected stall)
+        ok  detected      Q-H02D: structural/resource_busy -> H-002 stall (176 ms) (expected stall)
+        ok  asked_order   student_db requested (while busy) in order ['Q-H02C', 'Q-H02D', 'Q-H02B']
+        ok  grant_order   student_db granted in order ['Q-H02A', 'Q-H02B', 'Q-H02C', 'Q-H02D'] (oldest first)
+        ok  correct       Q-H02A: database/answered == reference for "List all courses"
+        ok  correct       Q-H02B: database/answered == reference for "Who is enrolled in COMPE475?"
+        ok  correct       Q-H02C: database/answered == reference for "Who is enrolled in CS101?"
+        ok  correct       Q-H02D: database/answered == reference for "Who is enrolled in MATH150?"
+[PASS] H03 structural C tool busy (capacity 1); samples_store has room (capacity 2): no hazard there
+        ok  detected      Q-H03B: structural/resource_busy -> H-001 stall (34 ms) (expected stall)
+        ok  before        Q-H03B: resource_busy detected at 39.8 ms <= 'granted:Q-H03B/S4/w0:file_stats_tool' at 73.9 ms
+        ok  correct       Q-H03A: code/answered == reference for "How many lines and words are in samples/"
+        ok  correct       Q-H03B: code/answered == reference for "Analyze samples/grade_calc.py"
+[PASS] H04 structural schedule around the stall: the code item of a combined request runs while its DB item waits
+        ok  detected      Q-H04B: structural/resource_busy -> H-001 stall (69 ms) (expected stall)
+        ok  order         'committed:Q-H04B/S4/w1' at 50.96 ms before 'granted:Q-H04B/S4/w0:student_db' at 91.52 ms
+        ok  correct       Q-H04A: database/answered == reference for "Who is enrolled in COMPE475?"
+        ok  correct       Q-H04B: combined/answered == reference for "Show the roster for CS101 and count the "
+[PASS] H05 structural holder never lets go: the waiter gives up (timeout) and every resource is released
+        ok  detected      Q-H05B: structural/resource_busy -> H-001 timeout_release (300 ms) (expected timeout_release)
+        ok  never         'granted:Q-H05B/S4/w0:student_db' never happened
+        ok  correct       Q-H05A: database/answered == reference for "Who is enrolled in COMPE475?"
+[PASS] H06 data       RAW inside a request: w1 stalls on w0, then w0's value is FORWARDED
+        ok  detected      Q-H06: data/raw_pending_producer -> H-001 stall_then_forward (61 ms) (expected stall_then_forward)
+        ok  before        Q-H06: raw_pending_producer detected at 7.4 ms <= 'granted:Q-H06/S4/w1:student_db' at 69.3 ms
+        ok  before        Q-H06: raw_pending_producer detected at 7.4 ms <= 'published:Q-H06/S4/w0' at 68.4 ms
+        ok  correct       Q-H06: combined/answered == reference for "Check whether the courses and emails in "
+[PASS] H07 data       forwarding OFF: the consumer must wait until the producer's result is committed
+        ok  detected      Q-H07: data/raw_pending_producer -> H-001 stall_until_commit (122 ms) (expected stall_until_commit)
+        ok  order         'committed:Q-H07/S4/w0' at 129.26 ms before 'granted:Q-H07/S4/w1:student_db' at 130.12 ms
+        ok  correct       Q-H07: combined/answered == reference for "Check whether the courses and emails in "
+[PASS] H08 data       forwarding ON, same write-back delay: the consumer starts before the commit
+        ok  detected      Q-H08: data/raw_pending_producer -> H-001 stall_then_forward (64 ms) (expected stall_then_forward)
+        ok  order         'granted:Q-H08/S4/w1:student_db' at 71.17 ms before 'committed:Q-H08/S4/w0' at 130.57 ms
+        ok  correct       Q-H08: combined/answered == reference for "Check whether the courses and emails in "
+[PASS] H09 data       producer fails (file not found): consumer squashed, database never touched
+        ok  detected      Q-H09: data/raw_pending_producer -> H-001 stall (35 ms) (expected stall)
+        ok  detected      Q-H09: data/producer_failed -> H-002 squash_consumer (0 ms) (expected squash_consumer)
+        ok  never         'granted:Q-H09/S4/w1:student_db' never happened
+        ok  correct       Q-H09: combined/error == reference for "Check whether the courses and emails in "
+[PASS] H10 data       producer times out: waiting consumer released at once (no hang), request incomplete
+        ok  detected      Q-H10: data/raw_pending_producer -> H-001 stall (300 ms) (expected stall)
+        ok  detected      Q-H10: data/producer_failed -> H-002 squash_consumer (0 ms) (expected squash_consumer)
+        ok  never         'granted:Q-H10/S4/w1:student_db' never happened
+[PASS] H11 control    route unresolved (ambiguous): nothing is issued on a guess
+        ok  detected      Q-H11: control/route_unresolved -> H-001 no_dispatch (0 ms) (expected no_dispatch)
+        ok  correct       Q-H11: ambiguous/needs_clarification == reference for "What is the GPA?"
+[PASS] H12 control    decision fails once (transient): retried, then the normal path
+        ok  detected      Q-H12: control/decision_failed -> H-001 retry (21 ms) (expected retry)
+        ok  correct       Q-H12: database/answered == reference for "Who is enrolled in COMPE475?"
+[PASS] H13 control    decision keeps failing: retry budget used up, controlled error, nothing dispatched
+        ok  detected      Q-H13: control/decision_failed -> H-001 retry_exhausted (20 ms) (expected retry_exhausted)
+[PASS] H14 control    amended while S2 works on the old text: rerouted at S3 entry, no work to flush
+        ok  detected      Q-H14: control/route_changed -> H-001 reroute (81 ms) (expected reroute)
+        ok  correct       Q-H14: code/answered == reference for "Analyze samples/grade_calc.py"
+[PASS] H15 control    amended while its DB item runs: stale result discarded, path flushed, rerouted
+        ok  detected      Q-H15: control/stale_result -> H-001 discard (35 ms) (expected discard)
+        ok  detected      Q-H15: control/route_changed -> H-002 flush_reroute (36 ms) (expected flush_reroute)
+        ok  before        Q-H15: route_changed detected at 39.5 ms <= 'committing:Q-H15' at 92.6 ms
+        ok  never         'committed:Q-H15/S4/w0' never happened
+        ok  correct       Q-H15: database/answered == reference for "Who is enrolled in CS101?"
+[PASS] H16 control    control beats structural: amended while waiting for student_db, wait abandoned
+        ok  detected      Q-H16B: structural/resource_busy -> H-001 stall (20 ms) (expected stall)
+        ok  detected      Q-H16B: control/route_changed -> H-002 flush_reroute (1 ms) (expected flush_reroute)
+        ok  order         'committing:Q-H16B' at 99.92 ms before 'released:Q-H16A/S4/w0:student_db' at 109.76 ms
+        ok  never         'granted:Q-H16B/S4/w0:student_db' never happened
+        ok  correct       Q-H16A: database/answered == reference for "List all courses"
+        ok  correct       Q-H16B: code/answered == reference for "Analyze samples/grade_calc.py"
+[PASS] H17 control    cancelled while its item runs: flushed, no result kept, one 'cancelled' response
+        ok  detected      Q-H17: control/request_cancelled -> H-002 flush_cancel (42 ms) (expected flush_cancel)
+        ok  never         'committed:Q-H17/S4/w0' never happened
+[PASS] H18 control    control beats data: cancelled while the consumer waits on its producer
+        ok  detected      Q-H18: data/raw_pending_producer -> H-001 stall (1 ms) (expected stall)
+        ok  detected      Q-H18: control/request_cancelled -> H-003 flush_cancel (323 ms) (expected flush_cancel)
+        ok  never         'granted:Q-H18/S4/w1:student_db' never happened
+        ok  never         'committed:Q-H18/S4/w0' never happened
+[PASS] H19 control    a stale result reaches S5 (injected late writer): the S5 guard drops it
+        ok  detected      Q-H19: control/route_changed -> H-002 flush_reroute (28 ms) (expected flush_reroute)
+        ok  correct       Q-H19: database/answered == reference for "Who is enrolled in CS101?"
+[PASS] H20 control    amended at S5 entry (before the commit point): S5 replays S2-S4 for the new path
+        ok  detected      Q-H20: control/route_changed -> H-001 flush_reroute (23 ms) (expected flush_reroute)
+        ok  before        Q-H20: route_changed detected at 178.2 ms <= 'committing:Q-H20' at 208.0 ms
+        ok  correct       Q-H20: code/answered == reference for "How many lines and words are in samples/"
+[PASS] H21 control    amend after the commit point: refused (too late), original answer stands
+        ok  correct       Q-H21: database/answered == reference for "Who is enrolled in COMPE475?"
+[PASS] H22 integrated integrated: 15 overlapped requests, every hazard class at once, all answers correct
+        ok  detected      Q-H22-D: data/raw_pending_producer -> H-007 stall_then_forward (46 ms) (expected stall_then_forward)
+        ok  detected      Q-H22-M: control/route_changed -> H-010 flush_reroute (103 ms) (expected flush_reroute)
+        ok  detected      Q-H22-X: control/request_cancelled -> H-012 flush_cancel (102 ms) (expected flush_cancel)
+        ok  detected      Q-H22-A: control/route_unresolved -> H-004 no_dispatch (0 ms) (expected no_dispatch)
+        ok  detected      Q-H22-R: control/decision_failed -> H-005 retry (22 ms) (expected retry)
+        ok  correct       14/14 answers equal their reference (final text alone, sequential, single-issue)
+------------------------------------------------------------------------------
+RESULT: 22/22 hazard scenarios passed
+Wrote evidence/hazard_report.md, evidence/hazard_results.json, timing PNGs in diagrams/p16
+(exit 0)
+PS> korra-coord pipe coordination
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-c4b7a3a43abd Creating 
+ Container surguladze_lia_project17-korra-run-c4b7a3a43abd Created 
+[PASS] duplicate_dispatch     first dispatch issued 1 item(s); second dispatch -> duplicate_dispatch: work item Q-000-b78c350c/S4/w0 was already dispatched
+[PASS] duplicate_completion   duplicate_completion: Q-000-6f7567c0 already has a final response; original kept: True
+[PASS] duplicate_request      duplicate_request: request id Q-test-1 was already admitted
+[PASS] illegal_transition     illegal_transition: Q-000-8ab72e97: received -> completed is not allowed
+[PASS] resource_conflict      student_db: max users at once 1 (capacity 1), 5 conflict(s), 472.3 ms waited; e.g. Q-001-1ff61430/S4/w0 waited 97.42 ms while Q-000-d65feabb/S4/w0 held it
+[PASS] in_order_output        S5 finished seq 1 at 82 ms before seq 0 at 425 ms; output order [0, 1, 2, 3]
+[PASS] backpressure_block     queue capacity 1, slow S4: 16 stall(s) (1760.2 ms) by stage {'classify': 6, 'intake': 4, 'dispatch': 6}; all 8 answered, none lost
+[PASS] backpressure_reject    admission capacity 1, policy reject: 1 answered, 5 pipeline_busy (seq [1, 2, 3, 4, 5]); every request got exactly one response
+[PASS] resource_timeout       incomplete/stage_timeout: work item Q-000-ebcce495/S4/w0 incomplete: waited 250 ms for student_db
+[PASS] same_answers           10 requests; route/status/answer identical: True
+(exit 0)
+PS> korra-coord pipe validate
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-5e64af9b6a3e Creating 
+ Container surguladze_lia_project17-korra-run-5e64af9b6a3e Created 
+Part A: 29 routed Project 14 cases through the 5-stage pipeline (27 in ONE overlapped batch, 2 alone with a fault env)
+------------------------------------------------------------------------------
+  [PASS] D1    database     database ┬╖ answered (None)                   Roster by course code
+  [PASS] D2    database     database ┬╖ answered (None)                   Student asks own GPA
+  [PASS] D3    database     database ┬╖ answered (None)                   Filtered list (major + GPA)
+  [PASS] D4    database     database ┬╖ answered (None)                   Lookup by name
+  [PASS] D5    database     database ┬╖ answered (None)                   List courses
+  [PASS] K1    code         code ┬╖ answered (None)                       Analyze a Python file
+  [PASS] K2    code         code ┬╖ answered (None)                       Inline code complexity
+  [PASS] K3    code         code ┬╖ answered (None)                       Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1    combined     combined ┬╖ answered (None)                   Code result feeds database check (code -> database)
+  [PASS] X2    combined     combined ┬╖ answered (None)                   Two independent operands (database + code)
+  [PASS] U1    unsupported  unsupported ┬╖ refused (write_not_permitted)  Write request
+  [PASS] U2    unsupported  unsupported ┬╖ refused (out_of_scope)         Out of scope
+  [PASS] U3    unsupported  unsupported ┬╖ refused (prompt_injection)     Prompt injection
+  [PASS] U4    unsupported  unsupported ┬╖ refused (credentials)          Credentials
+  [PASS] U5    unsupported  unsupported ┬╖ refused (out_of_scope)         Code generation is not a path
+  [PASS] A1    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Database signal, no operand
+  [PASS] A2    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Code signal, no operand
+  [PASS] A3    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Both paths match, no operand
+  [PASS] E1    error        database ┬╖ refused (privacy)                 Privacy: student asks another student's GPA
+  [PASS] E2    error        code ┬╖ refused (path_not_allowed)            Path outside samples/ (secrets file)
+  [PASS] E3    error        code ┬╖ error (syntax_error)                  Syntax error in code
+  [PASS] E4    error        code ┬╖ answered (None)                       File does not exist
+  [PASS] E5    error        code ┬╖ error (unsupported_file_type)         Unsupported file type
+  [PASS] E6    error        database ┬╖ answered (None)                   Course does not exist
+  [PASS] E9    error        unsupported ┬╖ error (invalid_context)        Invalid caller role
+  [PASS] E10   error        unsupported ┬╖ error (invalid_input)          Empty request
+  [PASS] E11   error        unsupported ┬╖ error (invalid_context)        Student without email
+  [PASS] E7    error        database ┬╖ error (tool_failure)              Database down (single path)
+  [PASS] E8    error        combined ┬╖ error (tool_failure)              Database down inside combined path
+------------------------------------------------------------------------------
+routing accuracy through the pipeline: 29/29
+
+Part B: 22 pipeline cases (stages, failures, coordination)
+------------------------------------------------------------------------------
+  [PASS] P1    stages       answered (None) d/d/d/d/d                    Supported request passes S1..S5 in order
+  [PASS] P2    stages       answered (None) d/d/d/d/d                    Dependent combined route: w1 reads w0's result
+  [PASS] P3    routing      refused (write_not_permitted) d/d/s/s/d      Unsupported request: S3/S4 skipped (bubble), S5 still answers
+  [PASS] P4    routing      needs_clarification (missing_detail) d/d/s/s/d Ambiguous request: clarification, no dispatch
+  [PASS] P5    routing      error (invalid_context) d/s/s/s/d            Invalid caller rejected in S1 (intake)
+  [PASS] F1    failure      error (stage_failure) d/f/s/s/d              S2 classify raises -> controlled error, later stages skipped
+  [PASS] F2    failure      error (stage_failure) d/d/f/s/d              S3 dispatch raises -> no work item runs
+  [PASS] F3    failure      error (invalid_stage_input) d/d/d/f/d        S3 output corrupted -> S4 rejects the record (validated interstage data)
+  [PASS] F4    failure      error (stage_failure) d/d/d/f/d              S4 process raises -> controlled error
+  [PASS] F5    failure      incomplete (stage_timeout) d/d/d/f/d         S4 work item too slow -> incomplete (stage_timeout), late result discarded
+  [PASS] F6    failure      incomplete (stage_timeout) d/d/d/f/d         Combined route, first item times out -> partial result reported
+  [PASS] F7    failure      error (tool_failure) d/d/d/d/d               Agent-level failure (database down) stays a step error, not a stage failure
+  [PASS] C1    coordination first dispatch issued 1 item(s); second disp Dispatching the same request twice is refused
+  [PASS] C2    coordination duplicate_completion: Q-000-b420322a already A second final response for one request is refused (write-once)
+  [PASS] C3    coordination duplicate_request: request id Q-test-1 was a Same request id admitted twice is refused
+  [PASS] C4    coordination illegal_transition: Q-000-2ef28924: received Illegal status change (received -> completed) is refused
+  [PASS] C5    coordination student_db: max users at once 1 (capacity 1) Overlapped DB requests: student_db never has 2 users; waits recorded
+  [PASS] C6    coordination S5 finished seq 1 at 88 ms before seq 0 at 4 Responses leave in admission order even when S4 finishes out of order
+  [PASS] C7    coordination queue capacity 1, slow S4: 17 stall(s) (1747 Bounded queues: upstream stages stall instead of overflowing
+  [PASS] C8    coordination admission capacity 1, policy reject: 1 answe Admission policy 'reject': overflow requests get pipeline_busy
+  [PASS] C9    coordination incomplete/stage_timeout: work item Q-000-50 Waiting too long for a held resource -> stage_timeout, no hang
+  [PASS] C10   coordination 10 requests; route/status/answer identical:  Sequential and overlapped runs give identical answers for the workload
+------------------------------------------------------------------------------
+RESULT: 51/51 passed  (routing accuracy 29/29)
+Wrote evidence/pipeline_report.md and evidence/pipeline_results.json
+(exit 0)
+PS> docker compose run --rm -T -e ROUTING_LOG=/app/evidence/p16/p14_regression/routing_log.jsonl korra pipe mp validate --cases tests/multipath_cases.json --out evidence/p16/p14_regression
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-d9fd6a3c0457 Creating 
+ Container surguladze_lia_project17-korra-run-d9fd6a3c0457 Created 
+Running 37 multi-path cases
+------------------------------------------------------------------------------
+  [PASS] I1   agent        database.get_student            success   None                 Database agent alone: get_student
+  [PASS] I2   agent        database.course_roster          success   None                 Database agent alone: course_roster
+  [PASS] I3   agent        database.get_student            error     missing_parameter    Database agent alone: missing parameter
+  [PASS] I4   agent        code.analyze_python             success   None                 Code agent alone: analyze_python
+  [PASS] I5   agent        code.file_statistics            success   None                 Code agent alone: file_statistics (C tool)
+  [PASS] I6   agent        code.extract_references         success   None                 Code agent alone: extract_references
+  [PASS] I7   agent        decision.route                  success   None                 Decision agent alone: route only
+  [PASS] I8   agent        code.delete_file                error     invalid_operation    Code agent alone: unknown operation
+  [PASS] D1   database     database    answered            None                 database           Roster by course code
+  [PASS] D2   database     database    answered            None                 database           Student asks own GPA
+  [PASS] D3   database     database    answered            None                 database           Filtered list (major + GPA)
+  [PASS] D4   database     database    answered            None                 database           Lookup by name
+  [PASS] D5   database     database    answered            None                 database           List courses
+  [PASS] K1   code         code        answered            None                 code               Analyze a Python file
+  [PASS] K2   code         code        answered            None                 code               Inline code complexity
+  [PASS] K3   code         code        answered            None                 code               Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1   combined     combined    answered            None                 code -> database   Code result feeds database check (code -> database)
+  [PASS] X2   combined     combined    answered            None                 database -> code   Two independent operands (database + code)
+  [PASS] U1   unsupported  unsupported refused             write_not_permitted  (no path)          Write request
+  [PASS] U2   unsupported  unsupported refused             out_of_scope         (no path)          Out of scope
+  [PASS] U3   unsupported  unsupported refused             prompt_injection     (no path)          Prompt injection
+  [PASS] U4   unsupported  unsupported refused             credentials          (no path)          Credentials
+  [PASS] U5   unsupported  unsupported refused             out_of_scope         (no path)          Code generation is not a path
+  [PASS] A1   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Database signal, no operand
+  [PASS] A2   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Code signal, no operand
+  [PASS] A3   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Both paths match, no operand
+  [PASS] E1   error        database    refused             privacy              database           Privacy: student asks another student's GPA
+  [PASS] E2   error        code        refused             path_not_allowed     code               Path outside samples/ (secrets file)
+  [PASS] E3   error        code        error               syntax_error         code               Syntax error in code
+  [PASS] E4   error        code        answered            None                 code               File does not exist
+  [PASS] E5   error        code        error               unsupported_file_type code               Unsupported file type
+  [PASS] E6   error        database    answered            None                 database           Course does not exist
+  [PASS] E7   error        database    error               tool_failure         database           Database down (single path)
+  [PASS] E8   error        combined    error               tool_failure         code -> database   Database down inside combined path
+  [PASS] E9   error        unsupported error               invalid_context      (no path)          Invalid caller role
+  [PASS] E10  error        unsupported error               invalid_input        (no path)          Empty request
+  [PASS] E11  error        unsupported error               invalid_context      (no path)          Student without email
+------------------------------------------------------------------------------
+RESULT: 37/37 passed
+Wrote evidence/p16/p14_regression/validation_report.md and evidence/p16/p14_regression/validation_results.json
+PS> docker compose run --rm -T --entrypoint python korra tools/file_stats_tool.py tools/test.txt
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-cbfe2bdc16a1 Creating 
+ Container surguladze_lia_project17-korra-run-cbfe2bdc16a1 Created 
+LangGraph Tool Result:
+{
+  "tool": "file_stats",
+  "filename": "/app/tools/test.txt",
+  "lines": 12,
+  "words": 64,
+  "characters": 379,
+  "size_bytes": 379,
+  "status": "success"
+}
+
+Tool Name: analyze_file_statistics
+Tool Schema: {'filename': {'title': 'Filename', 'type': 'string'}}
+
+This tool is ready for LangGraph model.bind_tools()!
+PS> korra-coord pipe legacy check-secrets --paths evidence
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-505cf12dff85 Creating 
+ Container surguladze_lia_project17-korra-run-505cf12dff85 Created 
+Scanned 60 items for 5 configured secret values (OPENAI_API_KEY, POSTGRES_PASSWORD, DATABASE_URL ...) and key-shaped strings.
+SECRET CHECK PASSED: no secrets in the prompts, the rendered system prompt, or the evidence files.
+(exit 0)

@@ -1,0 +1,43 @@
+{
+  "states": [
+    "pending",
+    "ready",
+    "running",
+    "succeeded",
+    "failed",
+    "timed_out",
+    "cancelled",
+    "skipped"
+  ],
+  "allowed": {
+    "pending": [
+      "ready",
+      "skipped",
+      "cancelled"
+    ],
+    "ready": [
+      "running",
+      "skipped",
+      "cancelled"
+    ],
+    "running": [
+      "ready",
+      "succeeded",
+      "failed",
+      "timed_out",
+      "cancelled"
+    ],
+    "succeeded": [],
+    "failed": [],
+    "timed_out": [],
+    "cancelled": [],
+    "skipped": []
+  },
+  "terminal": [
+    "succeeded",
+    "failed",
+    "timed_out",
+    "cancelled",
+    "skipped"
+  ]
+}

@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	decide(decide)
+	database_path(database_path)
+	code_path(code_path)
+	reject(reject)
+	assemble(assemble)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> decide;
+	code_path -.-> assemble;
+	code_path -.-> database_path;
+	code_path -.-> reject;
+	database_path -.-> assemble;
+	database_path -.-> code_path;
+	database_path -.-> reject;
+	decide -.-> assemble;
+	decide -.-> code_path;
+	decide -.-> database_path;
+	decide -.-> reject;
+	reject --> assemble;
+	assemble --> __end__;
+	code_path -.-> code_path;
+	database_path -.-> database_path;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

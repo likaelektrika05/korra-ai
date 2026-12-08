@@ -1,0 +1,20 @@
+﻿
+==============================================================================
+  CONTRACTS: coordination messages and records (contracts\coord\*.schema.json)
+  2026-12-03 22:50:44  (Docker)
+==============================================================================
+PS> korra-coord export-schemas --out contracts/coord
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-db5c4b99245e Creating 
+ Container surguladze_lia_project17-korra-run-db5c4b99245e Created 
+wrote contracts/coord/TaskSpec.schema.json
+wrote contracts/coord/TaskMessage.schema.json
+wrote contracts/coord/ResultMessage.schema.json
+wrote contracts/coord/TaskRecord.schema.json
+wrote contracts/coord/CoordEvent.schema.json
+wrote contracts/coord/JobAggregate.schema.json
+wrote contracts/coord/QuestionPlan.schema.json
+wrote contracts/coord/task_states.json
+(exit 0)

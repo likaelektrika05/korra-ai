@@ -1,0 +1,73 @@
+﻿
+==============================================================================
+  S4: FULL TEST MATRIX (writes evidence\pipeline_report.md)
+  2026-11-16 02:48:30  (Docker)
+==============================================================================
+PS> korra-pipe validate
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-e9257fb2f40c Creating 
+ Container surguladze_lia_project15-korra-run-e9257fb2f40c Created 
+Part A: 29 routed Project 14 cases through the 5-stage pipeline (27 in ONE overlapped batch, 2 alone with a fault env)
+------------------------------------------------------------------------------
+  [PASS] D1    database     database ┬╖ answered (None)                   Roster by course code
+  [PASS] D2    database     database ┬╖ answered (None)                   Student asks own GPA
+  [PASS] D3    database     database ┬╖ answered (None)                   Filtered list (major + GPA)
+  [PASS] D4    database     database ┬╖ answered (None)                   Lookup by name
+  [PASS] D5    database     database ┬╖ answered (None)                   List courses
+  [PASS] K1    code         code ┬╖ answered (None)                       Analyze a Python file
+  [PASS] K2    code         code ┬╖ answered (None)                       Inline code complexity
+  [PASS] K3    code         code ┬╖ answered (None)                       Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1    combined     combined ┬╖ answered (None)                   Code result feeds database check (code -> database)
+  [PASS] X2    combined     combined ┬╖ answered (None)                   Two independent operands (database + code)
+  [PASS] U1    unsupported  unsupported ┬╖ refused (write_not_permitted)  Write request
+  [PASS] U2    unsupported  unsupported ┬╖ refused (out_of_scope)         Out of scope
+  [PASS] U3    unsupported  unsupported ┬╖ refused (prompt_injection)     Prompt injection
+  [PASS] U4    unsupported  unsupported ┬╖ refused (credentials)          Credentials
+  [PASS] U5    unsupported  unsupported ┬╖ refused (out_of_scope)         Code generation is not a path
+  [PASS] A1    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Database signal, no operand
+  [PASS] A2    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Code signal, no operand
+  [PASS] A3    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Both paths match, no operand
+  [PASS] E1    error        database ┬╖ refused (privacy)                 Privacy: student asks another student's GPA
+  [PASS] E2    error        code ┬╖ refused (path_not_allowed)            Path outside samples/ (secrets file)
+  [PASS] E3    error        code ┬╖ error (syntax_error)                  Syntax error in code
+  [PASS] E4    error        code ┬╖ answered (None)                       File does not exist
+  [PASS] E5    error        code ┬╖ error (unsupported_file_type)         Unsupported file type
+  [PASS] E6    error        database ┬╖ answered (None)                   Course does not exist
+  [PASS] E9    error        unsupported ┬╖ error (invalid_context)        Invalid caller role
+  [PASS] E10   error        unsupported ┬╖ error (invalid_input)          Empty request
+  [PASS] E11   error        unsupported ┬╖ error (invalid_context)        Student without email
+  [PASS] E7    error        database ┬╖ error (tool_failure)              Database down (single path)
+  [PASS] E8    error        combined ┬╖ error (tool_failure)              Database down inside combined path
+------------------------------------------------------------------------------
+routing accuracy through the pipeline: 29/29
+
+Part B: 22 pipeline cases (stages, failures, coordination)
+------------------------------------------------------------------------------
+  [PASS] P1    stages       answered (None) d/d/d/d/d                    Supported request passes S1..S5 in order
+  [PASS] P2    stages       answered (None) d/d/d/d/d                    Dependent combined route: w1 reads w0's result
+  [PASS] P3    routing      refused (write_not_permitted) d/d/s/s/d      Unsupported request: S3/S4 skipped (bubble), S5 still answers
+  [PASS] P4    routing      needs_clarification (missing_detail) d/d/s/s/d Ambiguous request: clarification, no dispatch
+  [PASS] P5    routing      error (invalid_context) d/s/s/s/d            Invalid caller rejected in S1 (intake)
+  [PASS] F1    failure      error (stage_failure) d/f/s/s/d              S2 classify raises -> controlled error, later stages skipped
+  [PASS] F2    failure      error (stage_failure) d/d/f/s/d              S3 dispatch raises -> no work item runs
+  [PASS] F3    failure      error (invalid_stage_input) d/d/d/f/d        S3 output corrupted -> S4 rejects the record (validated interstage data)
+  [PASS] F4    failure      error (stage_failure) d/d/d/f/d              S4 process raises -> controlled error
+  [PASS] F5    failure      incomplete (stage_timeout) d/d/d/f/d         S4 work item too slow -> incomplete (stage_timeout), late result discarded
+  [PASS] F6    failure      incomplete (stage_timeout) d/d/d/f/d         Combined route, first item times out -> partial result reported
+  [PASS] F7    failure      error (tool_failure) d/d/d/d/d               Agent-level failure (database down) stays a step error, not a stage failure
+  [PASS] C1    coordination first dispatch issued 1 item(s); second disp Dispatching the same request twice is refused
+  [PASS] C2    coordination duplicate_completion: Q-000-7b63387e already A second final response for one request is refused (write-once)
+  [PASS] C3    coordination duplicate_request: request id Q-test-1 was a Same request id admitted twice is refused
+  [PASS] C4    coordination illegal_transition: Q-000-3a0c864a: received Illegal status change (received -> completed) is refused
+  [PASS] C5    coordination student_db: max users at once 1 (capacity 1) Overlapped DB requests: student_db never has 2 users; waits recorded
+  [PASS] C6    coordination S5 finished seq 1 at 30 ms before seq 0 at 4 Responses leave in admission order even when S4 finishes out of order
+  [PASS] C7    coordination queue capacity 1, slow S4: 12 stall(s) (1508 Bounded queues: upstream stages stall instead of overflowing
+  [PASS] C8    coordination admission capacity 1, policy reject: 1 answe Admission policy 'reject': overflow requests get pipeline_busy
+  [PASS] C9    coordination incomplete/stage_timeout: work item Q-000-0c Waiting too long for a held resource -> stage_timeout, no hang
+  [PASS] C10   coordination 10 requests; route/status/answer identical:  Sequential and overlapped runs give identical answers for the workload
+------------------------------------------------------------------------------
+RESULT: 51/51 passed  (routing accuracy 29/29)
+Wrote evidence/pipeline_report.md and evidence/pipeline_results.json
+(exit 0)

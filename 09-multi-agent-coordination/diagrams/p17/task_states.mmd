@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> pending
+    pending --> ready: every producer COMMITTED (operands forwarded)
+    pending --> skipped: a producer failed / timed out / returned no value
+    pending --> cancelled: job cancelled
+    ready --> running: dispatched (free credit, highest rank)
+    ready --> skipped
+    ready --> cancelled
+    running --> succeeded: attempt committed (success / not_found / refused)
+    running --> ready: transient error (tool_failure), retry after backoff
+    running --> failed: error result, or resource wait timed out
+    running --> timed_out: deadline passed, token revoked
+    running --> cancelled: job cancelled, token revoked
+    succeeded --> [*]
+    failed --> [*]
+    timed_out --> [*]
+    skipped --> [*]
+    cancelled --> [*]

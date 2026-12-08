@@ -1,0 +1,28 @@
+﻿
+==============================================================================
+  WORKFLOW 1: DATABASE SEARCH (load-store path, rule D1)
+  2026-12-08 01:53:08  (Docker)
+==============================================================================
+PS> korra-coord pipe ask --role instructor --name Prof Who is enrolled in COMPE475?
+ Container korra17-db Recreate 
+ Container korra17-db Recreated 
+ Container korra17-db Starting 
+ Container korra17-db Started 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-0fdfdf62bafa Creating 
+ Container surguladze_lia_project17-korra-run-0fdfdf62bafa Created 
+REQUEST ID   : Q-ASK   (seq 0, mode sequential, path epoch 0)
+STATUS PATH  : received -> validated -> classified -> dispatched -> processed -> completed
+STAGES       :
+  Q-ASK/S1                 intake     done          0.0 ->      0.3 ms  validated
+  Q-ASK/S2                 classify   done          0.3 ->      0.7 ms  database (D1 database_only)
+  Q-ASK/S3                 dispatch   done          0.7 ->      0.8 ms  1 work item(s)
+  Q-ASK/S4                 process    done          0.8 ->     72.9 ms  no hazard
+  Q-ASK/S5                 synthesize done         73.0 ->    105.3 ms  answered
+ROUTE        : database (rule D1 database_only)  PLAN 0:database.course_roster
+  step 0: database course_roster      success     70.37 ms
+FINAL        : answered
+ANSWER       : COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade A)
+LATENCY      : 105.45 ms
+RECOVERY     : 7/7 invariants hold

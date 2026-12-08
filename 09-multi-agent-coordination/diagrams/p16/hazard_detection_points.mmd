@@ -1,0 +1,17 @@
+%% Project 16: where each hazard is detected (before the unsafe access / completion)
+flowchart LR
+    A([admit<br/>request id, seq,<br/>path_epoch 0]) --> S1[S1 intake]
+    S1 --> S2[S2 classify]
+    S2 --> S3[S3 dispatch]
+    S3 --> S4[S4 process<br/>multi-issue]
+    S4 --> S5[S5 synthesize]
+    S5 --> C([commit point<br/>one response])
+
+    C2{{"control check at S2..S5 entry<br/>record epoch == request epoch?<br/>cancelled?"}} -.-> S2 & S3 & S4 & S5
+    D0{{"control: decision failed -> retry<br/>ambiguous -> no dispatch"}} -.-> S2
+    I1{{"S4 item issue, in priority order<br/>1 control: stale path -> squash<br/>2 data: producer ready? (scoreboard)<br/>3 structural: resource free? (arbiter)"}} -.-> S4
+    I2{{"S4 item done: path still current?<br/>no -> discard stale result"}} -.-> S4
+    G{{"S5 stale-path guard: drop results<br/>whose work-item epoch is old<br/>+ begin_commit: amend/cancel closed"}} -.-> S5
+
+    U[/caller: amend or cancel/] -- "epoch + 1 / cancel flag" --> SUP[(supervisor<br/>epoch, ledger)]
+    SUP -.-> C2

@@ -1,0 +1,28 @@
+%% Project 15: Korra request pipeline (stages, interstage records, queues, shared resources)
+flowchart LR
+    U([request + caller]) -->|admit: request id Q-seq-hex, seq| QIN[[q_in cap 4<br/>policy block or reject]]
+    QIN --> S1[S1 INTAKE<br/>P12 RuntimeContext<br/>clean_user_request]
+    S1 -->|IntakeRecord| Q12[[q12 cap 2]]
+    Q12 --> S2[S2 CLASSIFY<br/>P14 Decision/Routing agent]
+    S2 -->|ClassifyRecord<br/>RouteDecision| Q23[[q23 cap 2]]
+    Q23 --> S3[S3 DISPATCH<br/>supervisor issues WorkItems<br/>once-only ledger]
+    S3 -->|DispatchRecord<br/>WorkItems + resource claims| Q34[[q34 cap 2]]
+    Q34 --> S4A[S4 PROCESS worker A]
+    Q34 --> S4B[S4 PROCESS worker B]
+    S4A -->|ProcessRecord<br/>AgentResults| Q45[[q45 cap 2]]
+    S4B --> Q45
+    Q45 --> S5[S5 SYNTHESIZE<br/>only final-result writer<br/>compose_answer + trace]
+    S5 -->|PipelineResponse| OUT([in-order output buffer<br/>released by seq])
+
+    subgraph RM[ResourceManager: claim in fixed order, wait, timeout]
+        R1[(student_db cap 1)]
+        R2[(file_stats_tool cap 1)]
+        R3[(samples_store cap 2)]
+        R4[(routing_log cap 1)]
+    end
+    S4A -.claims.-> RM
+    S4B -.claims.-> RM
+    S5 -.append.-> R4
+
+    SUP{{SUPERVISOR<br/>status per request<br/>stage trace<br/>dispatch ledger<br/>write-once completion}}
+    SUP -.issues + tracks.- S3

@@ -1,0 +1,17 @@
+flowchart LR
+    Q["job: N questions"] --> R["Project 14 router<br/>decodes each question"] --> G["S1 task graph<br/>tasks, RAW edges, resources,<br/>levels, rank, critical path"]
+    subgraph CO["Coordinator thread: the ONLY writer of task states"]
+        T[("task table<br/>state, owner, attempt, times")]
+        RQ["ready queue<br/>largest rank first"]
+        CR["N credits<br/>bound on running tasks"]
+        DL["deadlines, retries,<br/>cancel"]
+    end
+    G --> T --> RQ --> CR
+    CR -- "TaskMessage (task, attempt, operands)" --> WK["Agent workers W0 .. W(N-1)<br/>1 think (simulated, no resource)<br/>2 claim resources, call the agent<br/>3 release, then commit"]
+    WK -- "claim in fixed global order" --> ARB{{"Project 16 arbiter<br/>student_db 1, file_stats_tool 1,<br/>samples_store 2, routing_log 1"}}
+    WK -- "try_commit (atomic)" --> BB[("Blackboard: facts + counters<br/>mutex + order-independent reducer")]
+    DL -- "revoke(token): timeout / cancel" --> BB
+    WK -- "ResultMessage (started / result)" --> T
+    T -- "every task terminal (barrier)" --> J["JOIN: answers by question order<br/>+ blackboard snapshot -> sha256 digest"]
+    BB --> J
+    J -- "one line per job" --> LOG[("routing_log.jsonl")]

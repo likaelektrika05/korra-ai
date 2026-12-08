@@ -1,0 +1,22 @@
+﻿
+==============================================================================
+  S2/S3: COORDINATION RULES (duplicates, status, shared resources, backpressure)
+  2026-11-16 02:48:13  (Docker)
+==============================================================================
+PS> korra-pipe coordination
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-4ef608abc836 Creating 
+ Container surguladze_lia_project15-korra-run-4ef608abc836 Created 
+[PASS] duplicate_dispatch     first dispatch issued 1 item(s); second dispatch -> duplicate_dispatch: work item Q-000-9b2c5a73/S4/w0 was already dispatched
+[PASS] duplicate_completion   duplicate_completion: Q-000-e791dfbc already has a final response; original kept: True
+[PASS] duplicate_request      duplicate_request: request id Q-test-1 was already admitted
+[PASS] illegal_transition     illegal_transition: Q-000-eb4b0dea: received -> completed is not allowed
+[PASS] resource_conflict      student_db: max users at once 1 (capacity 1), 4 conflict(s), 394.7 ms waited; e.g. Q-001-80fa2f3f/S4/w0 waited 147.89 ms while Q-000-75033f56/S4/w0 held it
+[PASS] in_order_output        S5 finished seq 1 at 21 ms before seq 0 at 417 ms; output order [0, 1, 2, 3]
+[PASS] backpressure_block     queue capacity 1, slow S4: 12 stall(s) (1313.0 ms) by stage {'dispatch': 6, 'classify': 4, 'intake': 2}; all 8 answered, none lost
+[PASS] backpressure_reject    admission capacity 1, policy reject: 1 answered, 5 pipeline_busy (seq [1, 2, 3, 4, 5]); every request got exactly one response
+[PASS] resource_timeout       incomplete/stage_timeout: work item Q-000-1a8900cc/S4/w0 incomplete: waited 250 ms for student_db
+[PASS] same_answers           10 requests; route/status/answer identical: True
+(exit 0)

@@ -1,0 +1,23 @@
+{
+  "_comment": "Project 17 workloads. Each job is one multi-part request; every question is decoded by the Project 14 router into agent tasks. Caller is an instructor so the privacy filter does not change answers.",
+  "caller": {"user_role": "instructor", "user_name": "Prof Nunez"},
+  "standard": [
+    "Who is enrolled in COMPE475?",
+    "Analyze samples/grade_calc.py",
+    "Check whether the course codes and emails in enrollment_check.py exist in the database",
+    "File statistics for clamp.c",
+    "List all courses",
+    "Who is enrolled in CS101?",
+    "Tell me about course MATH150",
+    "Find student Carol",
+    "Count the lines in notes.txt and list all courses",
+    "Who is enrolled in MATH210?",
+    "Analyze samples/enrollment_check.py",
+    "List all students"
+  ],
+  "weak_scaling_unit": [
+    "Who is enrolled in COMPE475?",
+    "Analyze samples/grade_calc.py",
+    "Check whether the course codes and emails in enrollment_check.py exist in the database"
+  ]
+}

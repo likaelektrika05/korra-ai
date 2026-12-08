@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant U as User (instructor)
+  participant G as Graph (shared state)
+  participant R as Decision/Routing agent
+  participant C as Code Analysis agent
+  participant D as Database Search agent
+  participant P as PostgreSQL
+  U->>G: "Check whether the courses and emails in samples/enrollment_check.py exist in the database"
+  G->>R: AgentRequest(path=decision, op=route)
+  R-->>G: AgentResult{RouteDecision: combined, rule C1, plan [0:code.extract_references, 1:database.verify_references<-0]}
+  G->>C: AgentRequest(step 0, op=extract_references, file)
+  C-->>G: AgentResult(success, course_codes, emails)
+  Note over G: pc=1, step 1 depends_on 0: its params = step 0's output
+  G->>D: AgentRequest(step 1, op=verify_references, course_codes, emails)
+  D->>P: read-only SELECTs (Project 12 tools)
+  P-->>D: rows
+  D-->>G: AgentResult(success, found / missing)
+  G-->>U: MultiPathResponse(route=combined, status=answered, results[2], routing)

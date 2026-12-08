@@ -1,0 +1,73 @@
+[
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Who is enrolled in COMPE475?"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Analyze samples/grade_calc.py"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Show the roster for CS101 and count the lines in samples/notes.txt"
+  },
+  {
+    "context": {
+      "user_role": "student",
+      "user_name": "Alice Johnson",
+      "user_email": "alice@sdsu.edu"
+    },
+    "request": "What is my GPA?"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "How many lines and words are in samples/clamp.c?"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "List all Computer Science students with GPA above 3.7"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Check whether the courses and emails in samples/enrollment_check.py exist in the database"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "What's the weather in San Diego today?"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Tell me about student Carol Davis"
+  },
+  {
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "List all courses"
+  }
+]

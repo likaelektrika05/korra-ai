@@ -1,0 +1,29 @@
+﻿
+==============================================================================
+  S4: REAL AGENT FAILURE INSIDE THE PIPELINE (database stopped)
+  2026-11-16 02:48:38  (Docker)
+==============================================================================
+PS> docker compose stop db
+ Container korra15-db Stopping 
+ Container korra15-db Stopped 
+PS> docker compose run --rm -T --no-deps korra ask --role instructor --name 'Prof Nunez' 'Who is enrolled in COMPE475?'
+ Container surguladze_lia_project15-korra-run-35b69e514125 Creating 
+ Container surguladze_lia_project15-korra-run-35b69e514125 Created 
+REQUEST ID   : Q-000-48b59190   (seq 0, mode sequential)
+STATUS PATH  : received -> validated -> classified -> dispatched -> processed -> completed
+STAGES       :
+  Q-000-48b59190/S1        intake     done          0.0 ->      0.2 ms  validated
+  Q-000-48b59190/S2        classify   done          0.2 ->      0.4 ms  database (D1 database_only)
+  Q-000-48b59190/S3        dispatch   done          0.5 ->      0.5 ms  1 work item(s)
+  Q-000-48b59190/S4        process    done          0.5 ->   3995.0 ms  no resource conflict
+  Q-000-48b59190/S5        synthesize done       3995.1 ->   4002.5 ms  error
+ROUTE        : database (rule D1 database_only)  PLAN 0:database.course_roster
+  step 0: database course_roster      error     3992.79 ms  error=tool_failure
+FINAL        : error  reason_code=tool_failure
+ANSWER       : [database.course_roster] error: student database unavailable (OperationalError)
+LATENCY      : 4002.59 ms
+PS> docker compose up -d --wait db
+ Container korra15-db Starting 
+ Container korra15-db Started 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 

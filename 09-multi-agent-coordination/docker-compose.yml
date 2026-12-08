@@ -1,0 +1,52 @@
+# ============================================================
+# Project 17 - Korra multi-agent coordination (Project 16 pipeline + coordinator), with PostgreSQL.
+#   db     postgres:17 with the Project 10 student schema (seeded once on an empty volume)
+#   korra  CLI image (entrypoint korra-coord). prompts/, tests/, samples/ are mounted
+#          READ-ONLY; evidence/, diagrams/ and contracts/ are writable (logs, charts,
+#          exported schemas).
+#     docker compose run --rm korra plan                     (S1 task graph)
+#     docker compose run --rm korra run --workers 4          (S2-S4 one coordinated job)
+#     docker compose run --rm korra scenarios --repeat 3     (M01-M20 matrix)
+#     docker compose run --rm korra evaluate --repeat 3      (sequential vs concurrent)
+#     docker compose run --rm korra pipe hazards             (Project 16 regression)
+# Credentials come from .env at run time (POSTGRES_PASSWORD; OPENAI_API_KEY is only
+# needed for the Project 12 regression command "pipe legacy ask").
+# ============================================================
+services:
+  db:
+    image: postgres:17
+    container_name: korra17-db
+    environment:
+      POSTGRES_USER: korra
+      POSTGRES_DB: korra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - korra17_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U korra -d korra"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  korra:
+    build: ./korra
+    image: korra17-coord
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://korra:${POSTGRES_PASSWORD}@db:5432/korra
+      ROUTING_LOG: /app/evidence/routing_log.jsonl
+    volumes:
+      - ./prompts:/app/prompts:ro
+      - ./tests:/app/tests:ro
+      - ./samples:/app/samples:ro
+      - ./evidence:/app/evidence
+      - ./diagrams:/app/diagrams
+      - ./contracts:/app/contracts
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  korra17_pgdata:

@@ -1,0 +1,351 @@
+﻿
+==============================================================================
+  S4: BUILD (stage 1 compiles + tests the C tool) AND START THE DATABASE
+  2026-11-16 02:36:08  (Docker)
+==============================================================================
+PS> docker compose --progress plain build korra
+ Image korra15-pipeline Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 589B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.64kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 188B 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [c-build 1/5] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+#7 resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 0.0s done
+#7 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 228.79kB 0.2s done
+#6 DONE 0.3s
+
+#8 [stage-1 2/9] WORKDIR /app
+#8 CACHED
+
+#9 [c-build 2/5] RUN apt-get update  && apt-get install -y --no-install-recommends gcc make libc6-dev  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [c-build 3/5] WORKDIR /build
+#10 CACHED
+
+#11 [c-build 4/5] COPY tools/ ./
+#11 CACHED
+
+#12 [c-build 5/5] RUN make rebuild && make test
+#12 CACHED
+
+#13 [stage-1 3/9] COPY requirements.txt ./
+#13 DONE 0.1s
+
+#14 [stage-1 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#14 2.058 Collecting langgraph (from -r requirements.txt (line 1))
+#14 2.222   Downloading langgraph-1.2.22-py3-none-any.whl.metadata (4.9 kB)
+#14 2.304 Collecting langchain-openai (from -r requirements.txt (line 2))
+#14 2.326   Downloading langchain_openai-1.8.0-py3-none-any.whl.metadata (3.5 kB)
+#14 2.460 Collecting langchain-core (from -r requirements.txt (line 3))
+#14 2.491   Downloading langchain_core-1.8.1-py3-none-any.whl.metadata (4.7 kB)
+#14 2.664 Collecting pydantic (from -r requirements.txt (line 5))
+#14 2.682   Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+#14 2.725      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 141.5/141.5 kB 3.6 MB/s eta 0:00:00
+#14 2.948 Collecting matplotlib (from -r requirements.txt (line 6))
+#14 2.975   Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+#14 2.996      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 80.3/80.3 kB 4.0 MB/s eta 0:00:00
+#14 3.063 Collecting psycopg[binary] (from -r requirements.txt (line 4))
+#14 3.082   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#14 3.142 Collecting langgraph-checkpoint<5.0.0,>=4.3.0 (from langgraph->-r requirements.txt (line 1))
+#14 3.159   Downloading langgraph_checkpoint-4.3.2-py3-none-any.whl.metadata (6.7 kB)
+#14 3.200 Collecting langgraph-prebuilt<1.2.0,>=1.1.0 (from langgraph->-r requirements.txt (line 1))
+#14 3.220   Downloading langgraph_prebuilt-1.1.2-py3-none-any.whl.metadata (6.9 kB)
+#14 3.275 Collecting langgraph-sdk<0.5.0,>=0.4.6 (from langgraph->-r requirements.txt (line 1))
+#14 3.294   Downloading langgraph_sdk-0.4.14-py3-none-any.whl.metadata (5.1 kB)
+#14 3.599 Collecting xxhash>=3.5.0 (from langgraph->-r requirements.txt (line 1))
+#14 3.619   Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+#14 3.674 Collecting certifi>=2024.6.2 (from langchain-openai->-r requirements.txt (line 2))
+#14 3.693   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#14 3.824 Collecting openai>=2.45.0 (from langchain-openai->-r requirements.txt (line 2))
+#14 3.845   Downloading openai-3.51.0-py3-none-any.whl.metadata (45 kB)
+#14 3.858      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 45.6/45.6 kB 6.0 MB/s eta 0:00:00
+#14 3.973 Collecting tiktoken>=0.7.0 (from langchain-openai->-r requirements.txt (line 2))
+#14 3.991   Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+#14 4.042 Collecting httpx>=0.23.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.060   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#14 4.102 Collecting jsonpatch>=1.33.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.122   Downloading jsonpatch-1.47-py3-none-any.whl.metadata (4.9 kB)
+#14 4.174 Collecting langchain-protocol>=0.0.20 (from langchain-core->-r requirements.txt (line 3))
+#14 4.198   Downloading langchain_protocol-0.0.21-py3-none-any.whl.metadata (2.4 kB)
+#14 4.373 Collecting langsmith<1.0.0,>=0.14.9 (from langchain-core->-r requirements.txt (line 3))
+#14 4.397   Downloading langsmith-0.14.17-py3-none-any.whl.metadata (39 kB)
+#14 4.407 Requirement already satisfied: packaging>=23.2.0 in /usr/local/lib/python3.11/site-packages (from langchain-core->-r requirements.txt (line 3)) (26.3)
+#14 4.478 Collecting pyyaml>=5.3.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.498   Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#14 4.535 Collecting tenacity!=8.4.0,>=8.1.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.553   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#14 4.588 Collecting typing-extensions>=4.7.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.606   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#14 4.819 Collecting uuid-utils>=0.12.0 (from langchain-core->-r requirements.txt (line 3))
+#14 4.837   Downloading uuid_utils-1.2.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.4 kB)
+#14 5.181 Collecting psycopg-binary==3.3.9 (from psycopg[binary]->-r requirements.txt (line 4))
+#14 5.215   Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#14 5.319 Collecting annotated-types>=0.6.0 (from pydantic->-r requirements.txt (line 5))
+#14 5.344   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#14 6.374 Collecting pydantic-core==2.50.4 (from pydantic->-r requirements.txt (line 5))
+#14 6.397   Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#14 6.427 Collecting typing-inspection>=0.4.4 (from pydantic->-r requirements.txt (line 5))
+#14 6.449   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#14 6.555 Collecting contourpy>=1.0.1 (from matplotlib->-r requirements.txt (line 6))
+#14 6.575   Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#14 6.600 Collecting cycler>=0.10 (from matplotlib->-r requirements.txt (line 6))
+#14 6.619   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#14 6.863 Collecting fonttools>=4.28.2 (from matplotlib->-r requirements.txt (line 6))
+#14 6.883   Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (139 kB)
+#14 6.915      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 139.9/139.9 kB 5.0 MB/s eta 0:00:00
+#14 7.027 Collecting kiwisolver>=1.3.1 (from matplotlib->-r requirements.txt (line 6))
+#14 7.048   Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#14 7.466 Collecting numpy>=1.25 (from matplotlib->-r requirements.txt (line 6))
+#14 7.484   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#14 7.737 Collecting pillow>=9 (from matplotlib->-r requirements.txt (line 6))
+#14 7.760   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#14 7.824 Collecting pyparsing>=3 (from matplotlib->-r requirements.txt (line 6))
+#14 7.844   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#14 7.879 Collecting python-dateutil>=2.7 (from matplotlib->-r requirements.txt (line 6))
+#14 7.899   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#14 7.999 Collecting anyio (from httpx>=0.23.0->langchain-core->-r requirements.txt (line 3))
+#14 8.020   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#14 8.057 Collecting httpcore==1.* (from httpx>=0.23.0->langchain-core->-r requirements.txt (line 3))
+#14 8.086   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#14 8.119 Collecting idna (from httpx>=0.23.0->langchain-core->-r requirements.txt (line 3))
+#14 8.138   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#14 8.175 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.23.0->langchain-core->-r requirements.txt (line 3))
+#14 8.198   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#14 8.249 Collecting jsonpointer>=3.8 (from jsonpatch>=1.33.0->langchain-core->-r requirements.txt (line 3))
+#14 8.274   Downloading jsonpointer-3.12-py3-none-any.whl.metadata (2.7 kB)
+#14 8.441 Collecting ormsgpack>=1.12.0 (from langgraph-checkpoint<5.0.0,>=4.3.0->langgraph->-r requirements.txt (line 1))
+#14 8.462   Downloading ormsgpack-1.13.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.2 kB)
+#14 8.867 Collecting orjson>=3.11.5 (from langgraph-sdk<0.5.0,>=0.4.6->langgraph->-r requirements.txt (line 1))
+#14 8.889   Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+#14 8.908      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 42.2/42.2 kB 2.6 MB/s eta 0:00:00
+#14 9.197 Collecting websockets>=14 (from langgraph-sdk<0.5.0,>=0.4.6->langgraph->-r requirements.txt (line 1))
+#14 9.222   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#14 9.279 Collecting distro<2,>=1.7.0 (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.314   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+#14 9.344 Collecting httpx2<3,>=2 (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.378   Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+#14 9.427 Collecting requests-toolbelt>=1.0.0 (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.448   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+#14 9.498 Collecting requests>=2.0.0 (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.518   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#14 9.541 Collecting sniffio (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.563   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#14 9.573 Collecting uuid-utils>=0.12.0 (from langchain-core->-r requirements.txt (line 3))
+#14 9.604   Downloading uuid_utils-0.19.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.4 kB)
+#14 9.713 Collecting zstandard>=0.23.0 (from langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 9.733   Downloading zstandard-0.25.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+#14 9.907 Collecting jiter<1,>=0.16.0 (from openai>=2.45.0->langchain-openai->-r requirements.txt (line 2))
+#14 9.931   Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#14 9.999 Collecting tzdata (from python-dateutil>=2.7->matplotlib->-r requirements.txt (line 6))
+#14 10.02   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#14 10.63 Collecting regex (from tiktoken>=0.7.0->langchain-openai->-r requirements.txt (line 2))
+#14 10.66   Downloading regex-2026.11.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+#14 10.68      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 40.5/40.5 kB 5.7 MB/s eta 0:00:00
+#14 10.76 Collecting httpcore2==2.16.2 (from httpx2<3,>=2->langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 10.78   Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+#14 10.81 Collecting truststore>=0.10 (from httpx2<3,>=2->langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 10.84   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#14 11.22 Collecting charset_normalizer<4,>=2 (from requests>=2.0.0->langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 11.24   Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+#14 11.26      ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 46.4/46.4 kB 3.1 MB/s eta 0:00:00
+#14 11.32 Collecting urllib3<3,>=1.26 (from requests>=2.0.0->langsmith<1.0.0,>=0.14.9->langchain-core->-r requirements.txt (line 3))
+#14 11.34   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#14 11.43 Downloading langgraph-1.2.22-py3-none-any.whl (264 kB)
+#14 11.51    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 264.5/264.5 kB 3.7 MB/s eta 0:00:00
+#14 11.53 Downloading langchain_openai-1.8.0-py3-none-any.whl (154 kB)
+#14 11.59    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 155.0/155.0 kB 3.0 MB/s eta 0:00:00
+#14 11.61 Downloading langchain_core-1.8.1-py3-none-any.whl (588 kB)
+#14 11.74    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 588.1/588.1 kB 4.7 MB/s eta 0:00:00
+#14 11.77 Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#14 12.82    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 3.9/3.9 MB 3.8 MB/s eta 0:00:00
+#14 12.84 Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+#14 12.98    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 494.1/494.1 kB 4.0 MB/s eta 0:00:00
+#14 13.00 Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#14 13.63    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 2.3/2.3 MB 3.6 MB/s eta 0:00:00
+#14 13.65 Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+#14 16.36    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 9.9/9.9 MB 3.6 MB/s eta 0:00:00
+#14 16.38 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#14 16.41 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#14 16.44    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 135.1/135.1 kB 4.2 MB/s eta 0:00:00
+#14 16.47 Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+#14 16.55    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 355.2/355.2 kB 4.2 MB/s eta 0:00:00
+#14 16.57 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#14 16.59 Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+#14 18.14    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 5.5/5.5 MB 3.6 MB/s eta 0:00:00
+#14 18.17 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#14 18.18    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 73.5/73.5 kB 5.0 MB/s eta 0:00:00
+#14 18.21 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#14 18.24    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 78.8/78.8 kB 3.4 MB/s eta 0:00:00
+#14 18.25 Downloading jsonpatch-1.47-py3-none-any.whl (25 kB)
+#14 18.28 Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+#14 18.67    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 1.4/1.4 MB 3.8 MB/s eta 0:00:00
+#14 18.68 Downloading langchain_protocol-0.0.21-py3-none-any.whl (7.4 kB)
+#14 18.70 Downloading langgraph_checkpoint-4.3.2-py3-none-any.whl (58 kB)
+#14 18.72    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 58.3/58.3 kB 4.3 MB/s eta 0:00:00
+#14 18.74 Downloading langgraph_prebuilt-1.1.2-py3-none-any.whl (42 kB)
+#14 18.76    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 42.3/42.3 kB 4.2 MB/s eta 0:00:00
+#14 18.78 Downloading langgraph_sdk-0.4.14-py3-none-any.whl (171 kB)
+#14 18.82    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 171.3/171.3 kB 4.6 MB/s eta 0:00:00
+#14 18.84 Downloading langsmith-0.14.17-py3-none-any.whl (940 kB)
+#14 19.14    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 940.8/940.8 kB 3.1 MB/s eta 0:00:00
+#14 19.16 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#14 23.66    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 16.9/16.9 MB 3.6 MB/s eta 0:00:00
+#14 23.68 Downloading openai-3.51.0-py3-none-any.whl (2.4 MB)
+#14 24.37    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 2.4/2.4 MB 3.6 MB/s eta 0:00:00
+#14 24.40 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#14 26.30    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 7.1/7.1 MB 3.8 MB/s eta 0:00:00
+#14 26.33 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#14 26.36    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 126.4/126.4 kB 5.4 MB/s eta 0:00:00
+#14 26.37 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#14 26.40    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 92.9/92.9 kB 5.2 MB/s eta 0:00:00
+#14 26.42 Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+#14 26.64    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 806.6/806.6 kB 3.8 MB/s eta 0:00:00
+#14 26.66 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+#14 26.68 Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.2 MB)
+#14 27.00    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 1.2/1.2 MB 3.8 MB/s eta 0:00:00
+#14 27.02 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#14 27.04    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 45.6/45.6 kB 19.5 MB/s eta 0:00:00
+#14 27.06 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#14 27.11 Downloading uuid_utils-0.19.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (330 kB)
+#14 27.18    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 330.3/330.3 kB 4.9 MB/s eta 0:00:00
+#14 27.19 Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+#14 27.29    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 471.4/471.4 kB 5.7 MB/s eta 0:00:00
+#14 27.30 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#14 27.36    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 219.0/219.0 kB 4.7 MB/s eta 0:00:00
+#14 27.38 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#14 27.41    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 134.5/134.5 kB 9.3 MB/s eta 0:00:00
+#14 27.44 Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+#14 27.48 Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+#14 27.49    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 97.9/97.9 kB 6.2 MB/s eta 0:00:00
+#14 27.51 Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+#14 27.54    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 85.6/85.6 kB 7.8 MB/s eta 0:00:00
+#14 27.57 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#14 27.58    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 69.6/69.6 kB 7.0 MB/s eta 0:00:00
+#14 27.60 Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
+#14 27.66    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 337.1/337.1 kB 5.4 MB/s eta 0:00:00
+#14 27.69 Downloading jsonpointer-3.12-py3-none-any.whl (10 kB)
+#14 27.70 Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+#14 27.73    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 130.5/130.5 kB 7.2 MB/s eta 0:00:00
+#14 27.74 Downloading ormsgpack-1.13.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (269 kB)
+#14 27.81    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 270.0/270.0 kB 4.8 MB/s eta 0:00:00
+#14 27.83 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#14 27.85    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 73.1/73.1 kB 4.0 MB/s eta 0:00:00
+#14 27.87 Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+#14 27.88    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 54.5/54.5 kB 7.1 MB/s eta 0:00:00
+#14 27.90 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#14 27.96    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 226.0/226.0 kB 5.3 MB/s eta 0:00:00
+#14 27.98 Downloading zstandard-0.25.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+#14 29.62    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 5.6/5.6 MB 3.4 MB/s eta 0:00:00
+#14 29.64 Downloading regex-2026.11.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+#14 29.85    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 806.3/806.3 kB 3.9 MB/s eta 0:00:00
+#14 29.88 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#14 29.92 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#14 30.03    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 348.2/348.2 kB 3.2 MB/s eta 0:00:00
+#14 30.05 Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+#14 30.13    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 270.0/270.0 kB 3.5 MB/s eta 0:00:00
+#14 30.15 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#14 30.18 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#14 30.21 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#14 30.24    ΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü 135.7/135.7 kB 5.3 MB/s eta 0:00:00
+#14 30.61 Installing collected packages: zstandard, xxhash, websockets, uuid-utils, urllib3, tzdata, typing-extensions, truststore, tenacity, sniffio, regex, pyyaml, pyparsing, psycopg-binary, pillow, ormsgpack, orjson, numpy, kiwisolver, jsonpointer, jiter, idna, h11, fonttools, distro, cycler, charset_normalizer, certifi, annotated-types, typing-inspection, requests, python-dateutil, pydantic-core, psycopg, langchain-protocol, jsonpatch, httpcore2, httpcore, contourpy, anyio, tiktoken, requests-toolbelt, pydantic, matplotlib, httpx2, httpx, openai, langsmith, langchain-core, langgraph-sdk, langgraph-checkpoint, langchain-openai, langgraph-prebuilt, langgraph
+#14 41.85 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.10.23 charset_normalizer-3.5.2 contourpy-1.3.3 cycler-0.12.1 distro-1.9.0 fonttools-4.68.0 h11-0.16.0 httpcore-1.0.9 httpcore2-2.16.2 httpx-0.28.1 httpx2-2.16.2 idna-3.20 jiter-0.19.0 jsonpatch-1.47 jsonpointer-3.12 kiwisolver-1.5.1 langchain-core-1.8.1 langchain-openai-1.8.0 langchain-protocol-0.0.21 langgraph-1.2.22 langgraph-checkpoint-4.3.2 langgraph-prebuilt-1.1.2 langgraph-sdk-0.4.14 langsmith-0.14.17 matplotlib-3.11.2 numpy-2.4.6 openai-3.51.0 orjson-3.13.0 ormsgpack-1.13.1 pillow-13.0.0 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.3 pydantic-core-2.50.4 pyparsing-3.3.3 python-dateutil-4.0.0 pyyaml-6.0.3 regex-2026.11.15 requests-2.34.2 requests-toolbelt-1.0.0 sniffio-1.3.1 tenacity-9.2.1 tiktoken-0.14.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uuid-utils-0.19.0 websockets-17.4 xxhash-4.1.0 zstandard-0.25.0
+#14 41.85 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#14 41.99 
+#14 41.99 [notice] A new release of pip is available: 24.0 -> 26.3
+#14 41.99 [notice] To update, run: pip install --upgrade pip
+#14 DONE 44.3s
+
+#15 [stage-1 5/9] COPY pyproject.toml ./
+#15 DONE 0.2s
+
+#16 [stage-1 6/9] COPY src/ ./src/
+#16 DONE 0.1s
+
+#17 [stage-1 7/9] RUN pip install --no-cache-dir --no-deps -e .
+#17 1.681 Obtaining file:///app
+#17 1.683   Installing build dependencies: started
+#17 5.118   Installing build dependencies: finished with status 'done'
+#17 5.119   Checking if build backend supports build_editable: started
+#17 5.517   Checking if build backend supports build_editable: finished with status 'done'
+#17 5.518   Getting requirements to build editable: started
+#17 5.930   Getting requirements to build editable: finished with status 'done'
+#17 5.931   Preparing editable metadata (pyproject.toml): started
+#17 6.397   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#17 6.418 Building wheels for collected packages: korra-pipeline
+#17 6.420   Building editable for korra-pipeline (pyproject.toml): started
+#17 6.906   Building editable for korra-pipeline (pyproject.toml): finished with status 'done'
+#17 6.907   Created wheel for korra-pipeline: filename=korra_pipeline-0.15.0-0.editable-py3-none-any.whl size=3288 sha256=d16b1066fb2a2a4fb47afaf3b255458c8cc80e6d672e3fce07b4e5ca7e1bb56b
+#17 6.907   Stored in directory: /tmp/pip-ephem-wheel-cache-43wxt43o/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+#17 6.912 Successfully built korra-pipeline
+#17 6.912 Installing collected packages: korra-pipeline
+#17 6.942 Successfully installed korra-pipeline-0.15.0
+#17 6.943 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#17 7.089 
+#17 7.089 [notice] A new release of pip is available: 24.0 -> 26.3
+#17 7.089 [notice] To update, run: pip install --upgrade pip
+#17 DONE 7.2s
+
+#18 [stage-1 8/9] COPY tools/file_stats_tool.py tools/test.txt ./tools/
+#18 DONE 0.2s
+
+#19 [stage-1 9/9] COPY --from=c-build /build/file_stats ./tools/file_stats
+#19 DONE 0.2s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 9.3s done
+#20 exporting manifest sha256:dd9db38966a2f969087f5237049d33984c478b32ef7c89de96c344421e06c4b1 0.0s done
+#20 exporting config sha256:61e7129ae58d9a730a352a796fe70cc3135b40cb6bddc99cd682349cf7a85233 0.0s done
+#20 exporting attestation manifest sha256:4f22b6c20578f5a4b273ff8c3bd1de948169d306b78159294af8a6a8d1dc0db0
+#20 exporting attestation manifest sha256:4f22b6c20578f5a4b273ff8c3bd1de948169d306b78159294af8a6a8d1dc0db0 0.1s done
+#20 exporting manifest list sha256:a2cf0f038122a9784f92924489b15599cdc0f1d6bd58b912662afbebea4e2443 0.0s done
+#20 naming to docker.io/library/korra15-pipeline:latest done
+#20 unpacking to docker.io/library/korra15-pipeline:latest
+#20 unpacking to docker.io/library/korra15-pipeline:latest 4.2s done
+#20 DONE 13.8s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.1s
+ Image korra15-pipeline Built 
+PS> docker compose up -d --wait db
+ Volume surguladze_lia_project15_korra15_pgdata Creating 
+ Network surguladze_lia_project15_default Creating 
+ Volume surguladze_lia_project15_korra15_pgdata Creating 
+ Network surguladze_lia_project15_default Creating 
+ Volume surguladze_lia_project15_korra15_pgdata Created 
+ Volume surguladze_lia_project15_korra15_pgdata Created 
+ Network surguladze_lia_project15_default Created 
+ Network surguladze_lia_project15_default Created 
+ Container korra15-db Creating 
+ Container korra15-db Created 
+ Container korra15-db Starting 
+ Container korra15-db Started 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+PS> docker compose ps
+NAME         IMAGE         COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+korra15-db   postgres:17   "docker-entrypoint.sΓÇª"   db        9 seconds ago   Up 7 seconds (healthy)   5432/tcp

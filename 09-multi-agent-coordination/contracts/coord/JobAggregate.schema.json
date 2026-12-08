@@ -1,0 +1,83 @@
+{
+  "properties": {
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answers": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Answers",
+      "type": "array"
+    },
+    "tasks": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Tasks",
+      "type": "object"
+    },
+    "failed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failed",
+      "type": "array"
+    },
+    "timed_out": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Timed Out",
+      "type": "array"
+    },
+    "skipped": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "cancelled": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Cancelled",
+      "type": "array"
+    },
+    "shared_state": {
+      "additionalProperties": true,
+      "title": "Shared State",
+      "type": "object"
+    },
+    "digest": {
+      "default": "",
+      "title": "Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "status",
+    "answers",
+    "tasks",
+    "failed",
+    "timed_out",
+    "skipped",
+    "cancelled",
+    "shared_state"
+  ],
+  "title": "JobAggregate",
+  "type": "object"
+}

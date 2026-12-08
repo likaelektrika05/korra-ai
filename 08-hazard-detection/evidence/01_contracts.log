@@ -1,0 +1,22 @@
+﻿
+==============================================================================
+  S1: CONTRACTS (interstage records now carry path_epoch; HazardEvent schema)
+  2026-11-19 19:34:51  (Docker)
+==============================================================================
+PS> korra-pipe export-schemas --out contracts/pipeline
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-13f63ed80b65 Creating 
+ Container surguladze_lia_project16-korra-run-13f63ed80b65 Created 
+wrote contracts/pipeline/IntakeRecord.schema.json
+wrote contracts/pipeline/ClassifyRecord.schema.json
+wrote contracts/pipeline/DispatchRecord.schema.json
+wrote contracts/pipeline/ProcessRecord.schema.json
+wrote contracts/pipeline/PipelineResponse.schema.json
+wrote contracts/pipeline/StageFailure.schema.json
+wrote contracts/pipeline/StageEvent.schema.json
+wrote contracts/pipeline/ResourceWait.schema.json
+wrote contracts/pipeline/WorkItem.schema.json
+wrote contracts/pipeline/HazardEvent.schema.json
+(exit 0)

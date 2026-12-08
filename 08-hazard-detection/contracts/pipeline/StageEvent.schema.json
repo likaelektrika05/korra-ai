@@ -1,0 +1,58 @@
+{
+  "description": "One row of the stage trace (the pipeline timing diagram is drawn from these).",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "stage_instance": {
+      "title": "Stage Instance",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "intake",
+        "classify",
+        "dispatch",
+        "process",
+        "synthesize"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "running",
+        "done",
+        "skipped",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "start_ms": {
+      "title": "Start Ms",
+      "type": "number"
+    },
+    "end_ms": {
+      "title": "End Ms",
+      "type": "number"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "stage_instance",
+    "stage",
+    "status",
+    "start_ms",
+    "end_ms"
+  ],
+  "title": "StageEvent",
+  "type": "object"
+}

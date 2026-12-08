@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "question": {
+      "minimum": 0,
+      "title": "Question",
+      "type": "integer"
+    },
+    "step": {
+      "minimum": 0,
+      "title": "Step",
+      "type": "integer"
+    },
+    "agent": {
+      "enum": [
+        "database",
+        "code"
+      ],
+      "title": "Agent",
+      "type": "string"
+    },
+    "operation": {
+      "title": "Operation",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "depends_on": {
+      "description": "tasks that must COMMIT before this one is ready",
+      "items": {
+        "type": "string"
+      },
+      "title": "Depends On",
+      "type": "array"
+    },
+    "input_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "producer whose result supplies this task's operands",
+      "title": "Input From"
+    },
+    "resources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Resources",
+      "type": "array"
+    },
+    "est_ms": {
+      "default": 0.0,
+      "title": "Est Ms",
+      "type": "number"
+    },
+    "rank_ms": {
+      "default": 0.0,
+      "title": "Rank Ms",
+      "type": "number"
+    },
+    "level": {
+      "default": 0,
+      "title": "Level",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task_id",
+    "question",
+    "step",
+    "agent",
+    "operation"
+  ],
+  "title": "TaskSpec",
+  "type": "object"
+}

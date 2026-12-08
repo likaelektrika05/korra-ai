@@ -1,0 +1,103 @@
+﻿
+==============================================================================
+  S3: OVERLAPPED BATCH (stage trace, resource waits, queue stalls)
+  2026-11-16 02:48:18  (Docker)
+==============================================================================
+PS> korra-pipe batch --mode overlapped --stage-ms 50
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-78e32166cb31 Creating 
+ Container surguladze_lia_project15-korra-run-78e32166cb31 Created 
+  seq 0  Q-000-89e5ea72  database    answered            None           latency   296.1 ms
+  seq 1  Q-001-a24e427c  code        answered            None           latency   352.7 ms
+  seq 2  Q-002-d7812569  combined    answered            None           latency   448.1 ms
+  seq 3  Q-003-3d773db9  database    answered            None           latency   505.4 ms
+  seq 4  Q-004-2ee62987  code        answered            None           latency   560.7 ms
+  seq 5  Q-005-71d514fc  database    answered            None           latency   616.3 ms
+  seq 6  Q-006-0ed3bab3  combined    answered            None           latency   678.1 ms
+  seq 7  Q-007-15d59264  unsupported refused             out_of_scope   latency   566.9 ms
+  seq 8  Q-008-df9ccb84  database    answered            None           latency   631.1 ms
+  seq 9  Q-009-32bf2478  database    answered            None           latency   631.4 ms
+------------------------------------------------------------------------------
+one column = 20 ms   I=intake C=classify D=dispatch P=process S=synthesize  .=waiting in a queue  lower case = skipped (bubble)
+request         |0    1    2    3    4    5    6    7    8  
+Q-000-89e5ea72  |IICCCDDPPPPPSS.                            | answered
+Q-001-a24e427c  |  IIICCDDDPPPPSSS.                         | answered
+Q-002-d7812569  |     IICCCDDPPPPPPPSSS.                    | answered
+Q-003-3d773db9  |       IIICCDDDPPPP...SSS.                 | answered
+Q-004-2ee62987  |          IICCCDD..PPPP..SSS.              | answered
+Q-005-71d514fc  |            IIICCDDDPPP.....SS.            | answered
+Q-006-0ed3bab3  |               IICCCDDDPPPPPPP...SSS.      | answered
+Q-007-15d59264  |                 IIICCCp......SSS.         | refused
+Q-008-df9ccb84  |                    II.CCDDDPPPPPP..SSS.   | answered
+Q-009-32bf2478  |                      IIICCCDDPPPPPPP..SSS.| answered
+------------------------------------------------------------------------------
+{
+  "mode": "overlapped",
+  "requests": 10,
+  "makespan_ms": 842.9,
+  "throughput_rps": 11.86,
+  "latency_ms": {
+    "mean": 528.7,
+    "min": 296.1,
+    "max": 678.1
+  },
+  "stage_avg_ms": {
+    "intake": 50.7,
+    "classify": 50.8,
+    "dispatch": 45.6,
+    "process": 93.2,
+    "synthesize": 56.4
+  },
+  "statuses": {
+    "answered": 9,
+    "refused": 1
+  },
+  "resources": {
+    "student_db": {
+      "capacity": 1,
+      "uses": 7,
+      "max_in_use": 1,
+      "conflicts": 3,
+      "total_wait_ms": 140.9
+    },
+    "file_stats_tool": {
+      "capacity": 1,
+      "uses": 3,
+      "max_in_use": 1,
+      "conflicts": 0,
+      "total_wait_ms": 0
+    },
+    "samples_store": {
+      "capacity": 2,
+      "uses": 4,
+      "max_in_use": 1,
+      "conflicts": 0,
+      "total_wait_ms": 0
+    },
+    "routing_log": {
+      "capacity": 1,
+      "uses": 10,
+      "max_in_use": 1,
+      "conflicts": 0,
+      "total_wait_ms": 0
+    }
+  },
+  "stalls": 1,
+  "stall_ms": 36.7,
+  "violations": [],
+  "output_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}
+(exit 0)

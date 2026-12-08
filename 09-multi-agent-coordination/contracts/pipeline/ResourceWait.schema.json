@@ -1,0 +1,47 @@
+{
+  "description": "A structural conflict: a work item had to wait for a shared resource.",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "work_item": {
+      "title": "Work Item",
+      "type": "string"
+    },
+    "resource": {
+      "enum": [
+        "student_db",
+        "file_stats_tool",
+        "samples_store",
+        "routing_log"
+      ],
+      "title": "Resource",
+      "type": "string"
+    },
+    "waited_ms": {
+      "title": "Waited Ms",
+      "type": "number"
+    },
+    "holder": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Holder"
+    }
+  },
+  "required": [
+    "request_id",
+    "work_item",
+    "resource",
+    "waited_ms"
+  ],
+  "title": "ResourceWait",
+  "type": "object"
+}

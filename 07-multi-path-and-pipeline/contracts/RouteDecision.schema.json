@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "PlanStep": {
+      "properties": {
+        "path": {
+          "enum": [
+            "database",
+            "code"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depends On"
+        }
+      },
+      "required": [
+        "path",
+        "operation"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    }
+  },
+  "description": "What the Decision/Routing agent selected (the 'control signals').",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "route": {
+      "enum": [
+        "database",
+        "code",
+        "combined",
+        "unsupported",
+        "ambiguous"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "rule": {
+      "description": "Name of the routing rule that fired",
+      "title": "Rule",
+      "type": "string"
+    },
+    "scores": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Scores",
+      "type": "object"
+    },
+    "operands": {
+      "additionalProperties": true,
+      "description": "Values decoded from the request",
+      "title": "Operands",
+      "type": "object"
+    },
+    "plan": {
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      },
+      "title": "Plan",
+      "type": "array"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason Code"
+    },
+    "clarification": {
+      "default": "",
+      "title": "Clarification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "route",
+    "rule"
+  ],
+  "title": "RouteDecision",
+  "type": "object"
+}

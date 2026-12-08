@@ -1,0 +1,25 @@
+[project]
+name = "korra-pipeline"
+version = "0.15.0"
+description = "Korra Project 15: staged request pipeline (intake, classify, dispatch, process, synthesize) on top of the Project 14 agents."
+authors = [{ name = "Lia Surguladze" }]
+requires-python = ">=3.11"
+dependencies = ["langgraph>=1.2.11", "langchain-openai>=1.6.0", "langchain-core>=1.2.0",
+                "psycopg[binary]>=3.2", "pydantic>=2.7", "matplotlib>=3.8"]
+
+[project.scripts]
+korra-pipe = "korra_pipeline.cli:main"
+korra-mp = "korra_multipath.cli:main"
+korra-react = "korra_react.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["korra_react", "korra_multipath", "korra_pipeline"]
+
+[tool.setuptools.package-dir]
+"korra_react" = "src/korra_react"
+"korra_multipath" = "src/korra_multipath"
+"korra_pipeline" = "src/korra_pipeline"

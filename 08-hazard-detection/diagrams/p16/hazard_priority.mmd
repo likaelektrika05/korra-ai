@@ -1,0 +1,27 @@
+%% Project 16: S4 issue logic for ONE work item (control > data > structural)
+flowchart TD
+    I([work item issued]) --> C{"control:<br/>path epoch current<br/>and not cancelled?"}
+    C -- no --> SQ[squash item<br/>never runs]
+    C -- yes --> D{"data:<br/>depends on a producer?"}
+    D -- no --> S
+    D -- yes --> P{"producer state<br/>(scoreboard)"}
+    P -- committed --> RD[read committed value]
+    P -- "pending / published" --> H1[[DATA HAZARD<br/>raw_pending_producer]]
+    H1 --> W{"wait: forwarding on?"}
+    W -- yes --> FW[take value from<br/>producer output latch<br/>= forward]
+    W -- no --> CM[wait until producer<br/>result is committed]
+    W -- "path became stale" --> SQ
+    P -- "failed / timed out" --> H2[[DATA HAZARD<br/>producer_failed]] --> SC[squash consumer:<br/>dependency_failed]
+    RD --> S
+    FW --> S
+    CM --> S
+    S{"structural:<br/>every resource below capacity?"}
+    S -- yes --> RUN[claim in fixed order,<br/>run the agent]
+    S -- no --> H3[[STRUCTURAL HAZARD<br/>resource_busy, holder known]]
+    H3 --> ST[stall: oldest request<br/>granted first]
+    ST -- granted --> RUN
+    ST -- "path became stale" --> SQ
+    ST -- timeout --> TO[release everything,<br/>request incomplete]
+    RUN --> CK{"control again:<br/>path still current?"}
+    CK -- no --> DS[discard stale result]
+    CK -- yes --> PUB[publish to latch] --> WB[commit result slot] --> DONE([item ends once])

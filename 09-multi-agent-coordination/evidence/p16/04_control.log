@@ -1,0 +1,71 @@
+﻿
+==============================================================================
+  S3: CONTROL HAZARDS (unresolved route, retry, amend -> flush + reroute, cancel, stale guard)
+  2026-11-19 19:35:03  (Docker)
+==============================================================================
+PS> korra-pipe hazards --only System.Object[] --repeat 1 --verbose
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-21b74701116a Creating 
+ Container surguladze_lia_project16-korra-run-21b74701116a Created 
+usage: korra-pipe [-h]
+                  {ask,hazards,hazard-eval,batch,compare,validate,coordination,export-schemas,mp,legacy}
+                  ...
+korra-pipe: error: unrecognized arguments: H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+System.Management.Automation.RemoteException
+(exit 2)
+# -> live: amend a request while its database item holds student_db (full trace)
+PS> korra-pipe ask --role instructor --name Prof Nunez --amend Who is enrolled in CS101? --at granted:Q-ASK/S4/w0:student_db --hold Who is enrolled in COMPE475?
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-61c56817cb73 Creating 
+ Container surguladze_lia_project16-korra-run-61c56817cb73 Created 
+ACTION       : amend when 'granted:Q-ASK/S4/w0:student_db' -> accepted as path epoch 1
+REQUEST ID   : Q-ASK   (seq 0, mode sequential, path epoch 1)
+STATUS PATH  : received -> validated -> classified -> dispatched -> redirected -> classified -> dispatched -> processed -> completed
+STAGES       :
+  Q-ASK/S1                 intake     done          1.0 ->      1.6 ms  validated
+  Q-ASK/S2                 classify   done          1.6 ->      2.7 ms  database (D1 database_only)
+  Q-ASK/S3                 dispatch   done          2.7 ->      3.0 ms  1 work item(s)
+  Q-ASK/e1.S2              classify   done         85.0 ->     85.3 ms  database (D1 database_only)
+  Q-ASK/e1.S3              dispatch   done         85.3 ->     85.5 ms  1 work item(s) (epoch 1)
+  Q-ASK/e1.S4              process    done          3.0 ->    116.2 ms  redirected -> epoch 1; no hazard
+  Q-ASK/e1.S5              synthesize done        116.3 ->    125.7 ms  answered (epoch 1)
+  HAZARD H-001: control/stale_result at process (Q-ASK/S4/w0) detected 84.2 ms -> discard at 84.4 ms (cost 81 ms) finished after the path changed; result never committed (cost = time the item ran)
+  HAZARD H-002: control/route_changed at process (Q-ASK) detected 84.7 ms -> flush_reroute at 84.9 ms (cost 82 ms) amended in flight; old route database; squashed ['Q-ASK/S4/w0']; replay from S2 for epoch 1
+SQUASHED     : Q-ASK/S4/w0
+ROUTE        : database (rule D1 database_only)  PLAN 0:database.course_roster
+  step 0: database course_roster      success     28.71 ms
+FINAL        : answered
+ANSWER       : CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)
+LATENCY      : 125.8 ms
+RECOVERY     : 7/7 invariants hold
+(exit 0)
+# -> live: cancel a request while its item runs
+PS> korra-pipe ask --role instructor --name Prof Nunez --cancel-at granted:Q-ASK/S4/w0:student_db --hold Who is enrolled in COMPE475?
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-5566fa3ed55d Creating 
+ Container surguladze_lia_project16-korra-run-5566fa3ed55d Created 
+ACTION       : cancel when 'granted:Q-ASK/S4/w0:student_db' -> cancel accepted
+REQUEST ID   : Q-ASK   (seq 0, mode sequential, path epoch 0)
+STATUS PATH  : received -> validated -> classified -> dispatched -> cancelled -> completed
+STAGES       :
+  Q-ASK/S1                 intake     done          0.3 ->      0.6 ms  validated
+  Q-ASK/S2                 classify   done          0.6 ->      0.8 ms  database (D1 database_only)
+  Q-ASK/S3                 dispatch   done          0.8 ->      0.9 ms  1 work item(s)
+  Q-ASK/S4                 process    done          0.9 ->     31.9 ms  cancelled: flushed
+  Q-ASK/S5                 synthesize done         31.9 ->     37.2 ms  cancelled
+  HAZARD H-001: control/stale_result at process (Q-ASK/S4/w0) detected 31.2 ms -> discard at 31.3 ms (cost 30 ms) finished after the path changed; result never committed (cost = time the item ran)
+  HAZARD H-002: control/request_cancelled at process (Q-ASK) detected 31.6 ms -> flush_cancel at 31.8 ms (cost 30 ms) cancel seen in process; squashed ['Q-ASK/S4/w0']; 0 committed result(s) dropped
+SQUASHED     : Q-ASK/S4/w0
+FAILED STAGE : process / cancelled: cancelled by the caller (seen at process)
+ROUTE        : database (rule D1 database_only)  PLAN 0:database.course_roster
+FINAL        : cancelled  reason_code=cancelled
+ANSWER       : The request was cancelled before it finished. Its in-flight work was stopped and no partial result was kept.
+LATENCY      : 37.4 ms
+RECOVERY     : 7/7 invariants hold
+(exit 0)

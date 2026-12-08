@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph CPU["Single-cycle processor datapath"]
+    direction TB
+    IF["Instruction"] --> CU{{"Control unit<br/>decode opcode"}}
+    CU -->|"lw / sw"| MEM["Data memory<br/>(memory-reference path)"]
+    CU -->|"add / and / slt"| ALU["ALU<br/>(arithmetic-logical path)"]
+    CU -->|"beq / jal"| BR["Branch unit<br/>(next-PC select)"]
+    MEM --> WB["Write-back mux<br/>-> register file"]
+    ALU --> WB
+    ALU -->|"address for lw"| MEM
+  end
+  subgraph K["Korra Project 14"]
+    direction TB
+    RQ["Request"] --> RT{{"Decision / Routing agent<br/>decode request<br/>≈ control unit"}}
+    RT -->|"lookups"| DBA["Database Search agent<br/>≈ data memory"]
+    RT -->|"code metrics"| CA["Code Analysis agent<br/>≈ ALU"]
+    RT -->|"select route / stop"| SN["select_next (pc), reject<br/>≈ branch / next-PC"]
+    DBA --> AS["assemble -> MultiPathResponse<br/>≈ write-back mux"]
+    CA --> AS
+    CA -->|"extracted references (C1)<br/>≈ ALU computes lw address"| DBA
+  end

@@ -1,0 +1,60 @@
+{
+  "properties": {
+    "stage": {
+      "enum": [
+        "intake",
+        "classify",
+        "dispatch",
+        "process",
+        "synthesize"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "code": {
+      "enum": [
+        "invalid_context",
+        "invalid_input",
+        "invalid_operation",
+        "missing_parameter",
+        "tool_failure",
+        "not_found",
+        "privacy",
+        "file_not_found",
+        "path_not_allowed",
+        "unsupported_file_type",
+        "file_too_large",
+        "syntax_error",
+        "tool_unavailable",
+        "write_not_permitted",
+        "out_of_scope",
+        "prompt_injection",
+        "credentials",
+        "missing_detail",
+        "dependency_failed",
+        "stage_failure",
+        "stage_timeout",
+        "invalid_stage_input",
+        "duplicate_dispatch",
+        "duplicate_request",
+        "pipeline_busy",
+        "cancelled",
+        "decision_failed"
+      ],
+      "title": "Code",
+      "type": "string"
+    },
+    "message": {
+      "maxLength": 300,
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "code",
+    "message"
+  ],
+  "title": "StageFailure",
+  "type": "object"
+}

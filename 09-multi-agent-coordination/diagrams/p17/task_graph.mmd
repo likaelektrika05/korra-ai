@@ -1,0 +1,55 @@
+flowchart LR
+  subgraph Q0["q00 database (D1 database_only)"]
+    q00_s0["q00.s0<br/>database.course_roster<br/>[student_db]"]
+  end
+  subgraph Q1["q01 code (K1 code_only)"]
+    q01_s0["q01.s0<br/>code.analyze_file<br/>[samples_store,file_stats_tool]"]
+  end
+  subgraph Q2["q02 combined (C1 combined_dependent)"]
+    q02_s0["q02.s0<br/>code.extract_references<br/>[samples_store]"]
+    q02_s1["q02.s1<br/>database.verify_references<br/>[student_db]"]
+  end
+  subgraph Q3["q03 code (K1 code_only)"]
+    q03_s0["q03.s0<br/>code.file_statistics<br/>[samples_store,file_stats_tool]"]
+  end
+  subgraph Q4["q04 database (D1 database_only)"]
+    q04_s0["q04.s0<br/>database.list_courses<br/>[student_db]"]
+  end
+  subgraph Q5["q05 database (D1 database_only)"]
+    q05_s0["q05.s0<br/>database.course_roster<br/>[student_db]"]
+  end
+  subgraph Q6["q06 database (D1 database_only)"]
+    q06_s0["q06.s0<br/>database.get_course<br/>[student_db]"]
+  end
+  subgraph Q7["q07 ambiguous (A1 ambiguous_database_operand)"]
+    q07_none(["no task: ambiguous"])
+  end
+  subgraph Q8["q08 combined (C2 combined_independent)"]
+    q08_s0["q08.s0<br/>database.list_courses<br/>[student_db]"]
+    q08_s1["q08.s1<br/>code.file_statistics<br/>[samples_store,file_stats_tool]"]
+  end
+  subgraph Q9["q09 database (D1 database_only)"]
+    q09_s0["q09.s0<br/>database.course_roster<br/>[student_db]"]
+  end
+  subgraph Q10["q10 code (K1 code_only)"]
+    q10_s0["q10.s0<br/>code.analyze_file<br/>[samples_store,file_stats_tool]"]
+  end
+  subgraph Q11["q11 database (D1 database_only)"]
+    q11_s0["q11.s0<br/>database.list_students<br/>[student_db]"]
+  end
+  JOIN{{"join<br/>deterministic aggregate"}}
+  q00_s0 -.-> JOIN
+  q01_s0 -.-> JOIN
+  q02_s0 ==>|data: q02.s1 reads q02.s0| q02_s1
+  q02_s1 -.-> JOIN
+  q03_s0 -.-> JOIN
+  q04_s0 -.-> JOIN
+  q05_s0 -.-> JOIN
+  q06_s0 -.-> JOIN
+  q08_s0 -.-> JOIN
+  q08_s1 -.-> JOIN
+  q09_s0 -.-> JOIN
+  q10_s0 -.-> JOIN
+  q11_s0 -.-> JOIN
+  style q02_s0 stroke:#c62828,stroke-width:3px
+  style q02_s1 stroke:#c62828,stroke-width:3px

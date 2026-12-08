@@ -1,0 +1,1350 @@
+{
+  "config": {
+    "max_workers": 4,
+    "backend": "dataflow",
+    "failure_policy": "isolate",
+    "task_timeout_s": 10.0,
+    "retries": 1,
+    "sim_ms (simulated think)": {
+      "database": 30.0,
+      "code": 30.0
+    },
+    "service_ms (simulated resource hold)": {
+      "database": 8.0,
+      "code": 4.0
+    },
+    "jitter_ms": 0.0,
+    "safe_state": true
+  },
+  "metrics": {
+    "backend": "dataflow",
+    "workers": 4,
+    "tasks": 13,
+    "makespan_ms": 484.5,
+    "throughput_tps": 26.83,
+    "busy_ms": 1720.3,
+    "utilization": 0.888,
+    "per_worker_busy_ms": {
+      "W0": 478.8,
+      "W1": 384.3,
+      "W2": 444.3,
+      "W3": 412.9
+    },
+    "max_concurrency": 4,
+    "resource_wait_ms": 692.4,
+    "resources": {
+      "student_db": {
+        "capacity": 1,
+        "uses": 8,
+        "max_in_use": 1,
+        "conflicts": 6,
+        "total_wait_ms": 292.6
+      },
+      "file_stats_tool": {
+        "capacity": 1,
+        "uses": 4,
+        "max_in_use": 1,
+        "conflicts": 3,
+        "total_wait_ms": 399.8
+      },
+      "samples_store": {
+        "capacity": 2,
+        "uses": 5,
+        "max_in_use": 2,
+        "conflicts": 0,
+        "total_wait_ms": 0
+      },
+      "routing_log": {
+        "capacity": 1,
+        "uses": 1,
+        "max_in_use": 1,
+        "conflicts": 0,
+        "total_wait_ms": 0
+      }
+    },
+    "dispatch_latency_ms_mean": 161.334,
+    "commit_latency_ms_mean": 0.404,
+    "agent_time_ms": 538.4,
+    "bb_lock_wait_ms": 0.022,
+    "states": {
+      "succeeded": 13
+    },
+    "status": "complete",
+    "digest": "b2a3db2aea02a18b",
+    "invariants_ok": true
+  },
+  "tasks": {
+    "q00.s0": {
+      "task_id": "q00.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W2",
+      "attempt": 1,
+      "ready_ms": 1.341,
+      "dispatched_ms": 172.426,
+      "started_ms": 172.514,
+      "claimed_ms": 202.782,
+      "released_ms": 231.405,
+      "finished_ms": 231.439,
+      "committed_ms": 231.586,
+      "deadline_ms": 10172.426,
+      "waited_ms": 0.0,
+      "commit_version": 4,
+      "error_code": null,
+      "note": ""
+    },
+    "q01.s0": {
+      "task_id": "q01.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W2",
+      "attempt": 1,
+      "ready_ms": 1.436,
+      "dispatched_ms": 1.632,
+      "started_ms": 2.082,
+      "claimed_ms": 32.625,
+      "released_ms": 171.963,
+      "finished_ms": 171.994,
+      "committed_ms": 172.378,
+      "deadline_ms": 10001.632,
+      "waited_ms": 0.0,
+      "commit_version": 2,
+      "error_code": null,
+      "note": ""
+    },
+    "q02.s0": {
+      "task_id": "q02.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W3",
+      "attempt": 1,
+      "ready_ms": 1.458,
+      "dispatched_ms": 1.567,
+      "started_ms": 1.821,
+      "claimed_ms": 32.164,
+      "released_ms": 136.91,
+      "finished_ms": 136.959,
+      "committed_ms": 137.224,
+      "deadline_ms": 10001.567,
+      "waited_ms": 0.0,
+      "commit_version": 1,
+      "error_code": null,
+      "note": ""
+    },
+    "q03.s0": {
+      "task_id": "q03.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W1",
+      "attempt": 1,
+      "ready_ms": 1.463,
+      "dispatched_ms": 1.68,
+      "started_ms": 2.335,
+      "claimed_ms": 172.323,
+      "released_ms": 218.19,
+      "finished_ms": 218.211,
+      "committed_ms": 218.358,
+      "deadline_ms": 10001.68,
+      "waited_ms": 139.32,
+      "commit_version": 3,
+      "error_code": null,
+      "note": ""
+    },
+    "q04.s0": {
+      "task_id": "q04.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W2",
+      "attempt": 1,
+      "ready_ms": 1.467,
+      "dispatched_ms": 231.684,
+      "started_ms": 231.951,
+      "claimed_ms": 284.278,
+      "released_ms": 307.013,
+      "finished_ms": 307.063,
+      "committed_ms": 307.225,
+      "deadline_ms": 10231.684,
+      "waited_ms": 21.88,
+      "commit_version": 8,
+      "error_code": null,
+      "note": ""
+    },
+    "q05.s0": {
+      "task_id": "q05.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W0",
+      "attempt": 1,
+      "ready_ms": 1.472,
+      "dispatched_ms": 242.284,
+      "started_ms": 242.883,
+      "claimed_ms": 307.797,
+      "released_ms": 349.23,
+      "finished_ms": 349.3,
+      "committed_ms": 350.36,
+      "deadline_ms": 10242.284,
+      "waited_ms": 34.39,
+      "commit_version": 9,
+      "error_code": null,
+      "note": ""
+    },
+    "q06.s0": {
+      "task_id": "q06.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W1",
+      "attempt": 1,
+      "ready_ms": 1.476,
+      "dispatched_ms": 283.926,
+      "started_ms": 284.049,
+      "claimed_ms": 350.063,
+      "released_ms": 387.959,
+      "finished_ms": 388.043,
+      "committed_ms": 388.361,
+      "deadline_ms": 10283.926,
+      "waited_ms": 35.16,
+      "commit_version": 10,
+      "error_code": null,
+      "note": ""
+    },
+    "q08.s0": {
+      "task_id": "q08.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W3",
+      "attempt": 1,
+      "ready_ms": 1.483,
+      "dispatched_ms": 301.544,
+      "started_ms": 301.775,
+      "claimed_ms": 388.893,
+      "released_ms": 415.909,
+      "finished_ms": 416.018,
+      "committed_ms": 417.027,
+      "deadline_ms": 10301.544,
+      "waited_ms": 56.28,
+      "commit_version": 11,
+      "error_code": null,
+      "note": ""
+    },
+    "q08.s1": {
+      "task_id": "q08.s1",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W0",
+      "attempt": 1,
+      "ready_ms": 1.497,
+      "dispatched_ms": 1.715,
+      "started_ms": 2.668,
+      "claimed_ms": 218.731,
+      "released_ms": 241.883,
+      "finished_ms": 241.914,
+      "committed_ms": 242.134,
+      "deadline_ms": 10001.715,
+      "waited_ms": 185.64,
+      "commit_version": 5,
+      "error_code": null,
+      "note": ""
+    },
+    "q09.s0": {
+      "task_id": "q09.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W2",
+      "attempt": 1,
+      "ready_ms": 1.502,
+      "dispatched_ms": 307.296,
+      "started_ms": 307.446,
+      "claimed_ms": 416.689,
+      "released_ms": 447.861,
+      "finished_ms": 447.926,
+      "committed_ms": 448.486,
+      "deadline_ms": 10307.296,
+      "waited_ms": 78.52,
+      "commit_version": 12,
+      "error_code": null,
+      "note": ""
+    },
+    "q10.s0": {
+      "task_id": "q10.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W3",
+      "attempt": 1,
+      "ready_ms": 1.507,
+      "dispatched_ms": 137.341,
+      "started_ms": 137.442,
+      "claimed_ms": 242.794,
+      "released_ms": 301.067,
+      "finished_ms": 301.134,
+      "committed_ms": 301.397,
+      "deadline_ms": 10137.341,
+      "waited_ms": 74.88,
+      "commit_version": 7,
+      "error_code": null,
+      "note": ""
+    },
+    "q11.s0": {
+      "task_id": "q11.s0",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W0",
+      "attempt": 1,
+      "ready_ms": 1.515,
+      "dispatched_ms": 350.647,
+      "started_ms": 350.951,
+      "claimed_ms": 448.323,
+      "released_ms": 484.241,
+      "finished_ms": 484.268,
+      "committed_ms": 484.483,
+      "deadline_ms": 10350.647,
+      "waited_ms": 66.37,
+      "commit_version": 13,
+      "error_code": null,
+      "note": ""
+    },
+    "q02.s1": {
+      "task_id": "q02.s1",
+      "state": "succeeded",
+      "history": [
+        "pending",
+        "ready",
+        "running",
+        "succeeded"
+      ],
+      "owner": "W1",
+      "attempt": 1,
+      "ready_ms": 137.258,
+      "dispatched_ms": 218.477,
+      "started_ms": 218.775,
+      "claimed_ms": 249.11,
+      "released_ms": 283.27,
+      "finished_ms": 283.345,
+      "committed_ms": 283.841,
+      "deadline_ms": 10218.477,
+      "waited_ms": 0.0,
+      "commit_version": 6,
+      "error_code": null,
+      "note": ""
+    }
+  },
+  "events": [
+    {
+      "n": 1,
+      "t_ms": 1.259,
+      "kind": "job_start",
+      "task_id": null,
+      "worker": null,
+      "attempt": null,
+      "detail": "13 tasks, 4 worker(s), backend dataflow"
+    },
+    {
+      "n": 2,
+      "t_ms": 1.426,
+      "kind": "ready",
+      "task_id": "q00.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 3,
+      "t_ms": 1.441,
+      "kind": "ready",
+      "task_id": "q01.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 4,
+      "t_ms": 1.46,
+      "kind": "ready",
+      "task_id": "q02.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 5,
+      "t_ms": 1.465,
+      "kind": "ready",
+      "task_id": "q03.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 6,
+      "t_ms": 1.469,
+      "kind": "ready",
+      "task_id": "q04.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 7,
+      "t_ms": 1.474,
+      "kind": "ready",
+      "task_id": "q05.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 8,
+      "t_ms": 1.479,
+      "kind": "ready",
+      "task_id": "q06.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 9,
+      "t_ms": 1.493,
+      "kind": "ready",
+      "task_id": "q08.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 10,
+      "t_ms": 1.499,
+      "kind": "ready",
+      "task_id": "q08.s1",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 11,
+      "t_ms": 1.504,
+      "kind": "ready",
+      "task_id": "q09.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 12,
+      "t_ms": 1.508,
+      "kind": "ready",
+      "task_id": "q10.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 13,
+      "t_ms": 1.516,
+      "kind": "ready",
+      "task_id": "q11.s0",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 14,
+      "t_ms": 1.586,
+      "kind": "running",
+      "task_id": "q02.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #0, 1/4 credits in use"
+    },
+    {
+      "n": 15,
+      "t_ms": 1.637,
+      "kind": "running",
+      "task_id": "q01.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #1, 2/4 credits in use"
+    },
+    {
+      "n": 16,
+      "t_ms": 1.685,
+      "kind": "running",
+      "task_id": "q03.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #2, 3/4 credits in use"
+    },
+    {
+      "n": 17,
+      "t_ms": 1.72,
+      "kind": "running",
+      "task_id": "q08.s1",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #3, 4/4 credits in use"
+    },
+    {
+      "n": 18,
+      "t_ms": 1.907,
+      "kind": "started",
+      "task_id": "q02.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "dispatch #0"
+    },
+    {
+      "n": 19,
+      "t_ms": 2.199,
+      "kind": "started",
+      "task_id": "q01.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "dispatch #1"
+    },
+    {
+      "n": 20,
+      "t_ms": 2.835,
+      "kind": "started",
+      "task_id": "q03.s0",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "dispatch #2"
+    },
+    {
+      "n": 21,
+      "t_ms": 2.899,
+      "kind": "started",
+      "task_id": "q08.s1",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "dispatch #3"
+    },
+    {
+      "n": 22,
+      "t_ms": 137.243,
+      "kind": "succeeded",
+      "task_id": "q02.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "success; committed v1"
+    },
+    {
+      "n": 23,
+      "t_ms": 137.308,
+      "kind": "ready",
+      "task_id": "q02.s1",
+      "worker": null,
+      "attempt": null,
+      "detail": ""
+    },
+    {
+      "n": 24,
+      "t_ms": 137.35,
+      "kind": "running",
+      "task_id": "q10.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #4, 4/4 credits in use"
+    },
+    {
+      "n": 25,
+      "t_ms": 137.501,
+      "kind": "started",
+      "task_id": "q10.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "dispatch #4"
+    },
+    {
+      "n": 26,
+      "t_ms": 172.388,
+      "kind": "succeeded",
+      "task_id": "q01.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "success; committed v2"
+    },
+    {
+      "n": 27,
+      "t_ms": 172.429,
+      "kind": "running",
+      "task_id": "q00.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #5, 4/4 credits in use"
+    },
+    {
+      "n": 28,
+      "t_ms": 172.588,
+      "kind": "started",
+      "task_id": "q00.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "dispatch #5"
+    },
+    {
+      "n": 29,
+      "t_ms": 218.377,
+      "kind": "succeeded",
+      "task_id": "q03.s0",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "success; committed v3, waited 139 ms for resources"
+    },
+    {
+      "n": 30,
+      "t_ms": 218.465,
+      "kind": "forward",
+      "task_id": "q02.s1",
+      "worker": null,
+      "attempt": null,
+      "detail": "reads q02.s0 result committed at v1"
+    },
+    {
+      "n": 31,
+      "t_ms": 218.482,
+      "kind": "running",
+      "task_id": "q02.s1",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #6, 4/4 credits in use"
+    },
+    {
+      "n": 32,
+      "t_ms": 218.87,
+      "kind": "started",
+      "task_id": "q02.s1",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "dispatch #6"
+    },
+    {
+      "n": 33,
+      "t_ms": 231.608,
+      "kind": "succeeded",
+      "task_id": "q00.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "success; committed v4"
+    },
+    {
+      "n": 34,
+      "t_ms": 231.693,
+      "kind": "running",
+      "task_id": "q04.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #7, 4/4 credits in use"
+    },
+    {
+      "n": 35,
+      "t_ms": 232.059,
+      "kind": "started",
+      "task_id": "q04.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "dispatch #7"
+    },
+    {
+      "n": 36,
+      "t_ms": 242.177,
+      "kind": "succeeded",
+      "task_id": "q08.s1",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "success; committed v5, waited 186 ms for resources"
+    },
+    {
+      "n": 37,
+      "t_ms": 242.299,
+      "kind": "running",
+      "task_id": "q05.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #8, 4/4 credits in use"
+    },
+    {
+      "n": 38,
+      "t_ms": 243.003,
+      "kind": "started",
+      "task_id": "q05.s0",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "dispatch #8"
+    },
+    {
+      "n": 39,
+      "t_ms": 283.863,
+      "kind": "succeeded",
+      "task_id": "q02.s1",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "success; committed v6"
+    },
+    {
+      "n": 40,
+      "t_ms": 283.933,
+      "kind": "running",
+      "task_id": "q06.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #9, 4/4 credits in use"
+    },
+    {
+      "n": 41,
+      "t_ms": 284.429,
+      "kind": "started",
+      "task_id": "q06.s0",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "dispatch #9"
+    },
+    {
+      "n": 42,
+      "t_ms": 301.441,
+      "kind": "succeeded",
+      "task_id": "q10.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "success; committed v7, waited 75 ms for resources"
+    },
+    {
+      "n": 43,
+      "t_ms": 301.557,
+      "kind": "running",
+      "task_id": "q08.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #10, 4/4 credits in use"
+    },
+    {
+      "n": 44,
+      "t_ms": 302.111,
+      "kind": "started",
+      "task_id": "q08.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "dispatch #10"
+    },
+    {
+      "n": 45,
+      "t_ms": 307.242,
+      "kind": "succeeded",
+      "task_id": "q04.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "success; committed v8, waited 22 ms for resources"
+    },
+    {
+      "n": 46,
+      "t_ms": 307.301,
+      "kind": "running",
+      "task_id": "q09.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #11, 4/4 credits in use"
+    },
+    {
+      "n": 47,
+      "t_ms": 307.556,
+      "kind": "started",
+      "task_id": "q09.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "dispatch #11"
+    },
+    {
+      "n": 48,
+      "t_ms": 350.532,
+      "kind": "succeeded",
+      "task_id": "q05.s0",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "success; committed v9, waited 34 ms for resources"
+    },
+    {
+      "n": 49,
+      "t_ms": 350.68,
+      "kind": "running",
+      "task_id": "q11.s0",
+      "worker": null,
+      "attempt": 1,
+      "detail": "dispatch #12, 4/4 credits in use"
+    },
+    {
+      "n": 50,
+      "t_ms": 351.401,
+      "kind": "started",
+      "task_id": "q11.s0",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "dispatch #12"
+    },
+    {
+      "n": 51,
+      "t_ms": 388.413,
+      "kind": "succeeded",
+      "task_id": "q06.s0",
+      "worker": "W1",
+      "attempt": 1,
+      "detail": "success; committed v10, waited 35 ms for resources"
+    },
+    {
+      "n": 52,
+      "t_ms": 417.055,
+      "kind": "succeeded",
+      "task_id": "q08.s0",
+      "worker": "W3",
+      "attempt": 1,
+      "detail": "success; committed v11, waited 56 ms for resources"
+    },
+    {
+      "n": 53,
+      "t_ms": 448.516,
+      "kind": "succeeded",
+      "task_id": "q09.s0",
+      "worker": "W2",
+      "attempt": 1,
+      "detail": "success; committed v12, waited 79 ms for resources"
+    },
+    {
+      "n": 54,
+      "t_ms": 484.51,
+      "kind": "succeeded",
+      "task_id": "q11.s0",
+      "worker": "W0",
+      "attempt": 1,
+      "detail": "success; committed v13, waited 66 ms for resources"
+    },
+    {
+      "n": 55,
+      "t_ms": 484.549,
+      "kind": "join",
+      "task_id": null,
+      "worker": null,
+      "attempt": null,
+      "detail": "every task terminal; aggregating"
+    }
+  ],
+  "hazards": [
+    {
+      "hazard_id": "H-001",
+      "hazard_class": "data",
+      "kind": "raw_pending_producer",
+      "priority": 2,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q02.s1",
+      "resource": null,
+      "other": "q02.s0",
+      "detected_ms": 1.307,
+      "resolved_ms": 137.264,
+      "resolution": "forward",
+      "cost_ms": 137.26,
+      "note": "q02.s1 needs q02.s0's result; operands forwarded from committed q02.s0 (v1)"
+    },
+    {
+      "hazard_id": "H-002",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q03.s0@1",
+      "resource": "file_stats_tool",
+      "other": "q01.s0@1",
+      "detected_ms": 32.807,
+      "resolved_ms": 172.287,
+      "resolution": "stall",
+      "cost_ms": 139.32,
+      "note": "file_stats_tool at capacity 1 (1 in use, held by q01.s0@1); granted after 139 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-003",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q08.s1@1",
+      "resource": "file_stats_tool",
+      "other": "q01.s0@1",
+      "detected_ms": 32.995,
+      "resolved_ms": 218.686,
+      "resolution": "stall",
+      "cost_ms": 185.64,
+      "note": "file_stats_tool at capacity 1 (1 in use, held by q01.s0@1); granted after 186 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-004",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q10.s0@1",
+      "resource": "file_stats_tool",
+      "other": "q01.s0@1",
+      "detected_ms": 167.736,
+      "resolved_ms": 242.73,
+      "resolution": "stall",
+      "cost_ms": 74.88,
+      "note": "file_stats_tool at capacity 1 (1 in use, held by q01.s0@1); granted after 75 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-005",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q04.s0@1",
+      "resource": "student_db",
+      "other": "q02.s1@1",
+      "detected_ms": 262.211,
+      "resolved_ms": 284.234,
+      "resolution": "stall",
+      "cost_ms": 21.88,
+      "note": "student_db at capacity 1 (1 in use, held by q02.s1@1); granted after 22 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-006",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q05.s0@1",
+      "resource": "student_db",
+      "other": "q02.s1@1",
+      "detected_ms": 273.257,
+      "resolved_ms": 307.764,
+      "resolution": "stall",
+      "cost_ms": 34.39,
+      "note": "student_db at capacity 1 (1 in use, held by q02.s1@1); granted after 34 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-007",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q06.s0@1",
+      "resource": "student_db",
+      "other": "q05.s0@1",
+      "detected_ms": 314.562,
+      "resolved_ms": 349.965,
+      "resolution": "stall",
+      "cost_ms": 35.16,
+      "note": "student_db at capacity 1 (1 in use, held by q05.s0@1); granted after 35 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-008",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q08.s0@1",
+      "resource": "student_db",
+      "other": "q05.s0@1",
+      "detected_ms": 332.331,
+      "resolved_ms": 388.801,
+      "resolution": "stall",
+      "cost_ms": 56.28,
+      "note": "student_db at capacity 1 (1 in use, held by q05.s0@1); granted after 56 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-009",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q09.s0@1",
+      "resource": "student_db",
+      "other": "q05.s0@1",
+      "detected_ms": 337.874,
+      "resolved_ms": 416.572,
+      "resolution": "stall",
+      "cost_ms": 78.52,
+      "note": "student_db at capacity 1 (1 in use, held by q05.s0@1); granted after 79 ms (oldest first)"
+    },
+    {
+      "hazard_id": "H-010",
+      "hazard_class": "structural",
+      "kind": "resource_busy",
+      "priority": 3,
+      "request_id": "J-STD",
+      "stage": "coordinate",
+      "epoch": 0,
+      "work_item": "q11.s0@1",
+      "resource": "student_db",
+      "other": "q06.s0@1",
+      "detected_ms": 381.642,
+      "resolved_ms": 448.242,
+      "resolution": "stall",
+      "cost_ms": 66.37,
+      "note": "student_db at capacity 1 (1 in use, held by q06.s0@1); granted after 66 ms (oldest first)"
+    }
+  ],
+  "aggregate": {
+    "job_id": "J-STD",
+    "status": "complete",
+    "answers": [
+      {
+        "question": 0,
+        "text": "Who is enrolled in COMPE475?",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade A)",
+        "tasks": {
+          "q00.s0": "succeeded"
+        }
+      },
+      {
+        "question": 1,
+        "text": "Analyze samples/grade_calc.py",
+        "route": "code",
+        "rule": "K1 code_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter_grade (complexity 9), gpa (complexity 3), summarize (complexity 2); imports: statistics; module complexity 13",
+        "tasks": {
+          "q01.s0": "succeeded"
+        }
+      },
+      {
+        "question": 2,
+        "text": "Check whether the course codes and emails in enrollment_check.py exist in the database",
+        "route": "combined",
+        "rule": "C1 combined_dependent",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found COMPE475, CS101, alice@sdsu.edu, bob@sdsu.edu; missing EE330, zoe@sdsu.edu",
+        "tasks": {
+          "q02.s0": "succeeded",
+          "q02.s1": "succeeded"
+        }
+      },
+      {
+        "question": 3,
+        "text": "File statistics for clamp.c",
+        "route": "code",
+        "rule": "K1 code_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)",
+        "tasks": {
+          "q03.s0": "succeeded"
+        }
+      },
+      {
+        "question": 4,
+        "text": "List all courses",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra",
+        "tasks": {
+          "q04.s0": "succeeded"
+        }
+      },
+      {
+        "question": 5,
+        "text": "Who is enrolled in CS101?",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)",
+        "tasks": {
+          "q05.s0": "succeeded"
+        }
+      },
+      {
+        "question": 6,
+        "text": "Tell me about course MATH150",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "MATH150 Calculus I, 4 credits, Prof. Johnson",
+        "tasks": {
+          "q06.s0": "succeeded"
+        }
+      },
+      {
+        "question": 7,
+        "text": "Find student Carol",
+        "route": "ambiguous",
+        "rule": "A1 ambiguous_database_operand",
+        "status": "needs_clarification",
+        "reason_code": "missing_detail",
+        "answer": "Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.",
+        "tasks": {}
+      },
+      {
+        "question": 8,
+        "text": "Count the lines in notes.txt and list all courses",
+        "route": "combined",
+        "rule": "C2 combined_independent",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra || samples/notes.txt: 4 lines, 25 words, 165 characters, 165 bytes (counted by the C tool)",
+        "tasks": {
+          "q08.s0": "succeeded",
+          "q08.s1": "succeeded"
+        }
+      },
+      {
+        "question": 9,
+        "text": "Who is enrolled in MATH210?",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "MATH210 Linear Algebra: 2 enrolled: David Wilson (david@sdsu.edu, grade B+); Eve Martinez (eve@sdsu.edu, grade A)",
+        "tasks": {
+          "q09.s0": "succeeded"
+        }
+      },
+      {
+        "question": 10,
+        "text": "Analyze samples/enrollment_check.py",
+        "route": "code",
+        "rule": "K1 code_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function(s): missing_prerequisites (complexity 2), advisee_count (complexity 1); imports: none; module complexity 2",
+        "tasks": {
+          "q10.s0": "succeeded"
+        }
+      },
+      {
+        "question": 11,
+        "text": "List all students",
+        "route": "database",
+        "rule": "D1 database_only",
+        "status": "answered",
+        "reason_code": null,
+        "answer": "5 student(s): Alice Johnson (alice@sdsu.edu, GPA 3.8); Bob Smith (bob@sdsu.edu, GPA 3.5); Carol Davis (carol@sdsu.edu, GPA 3.9); David Wilson (david@sdsu.edu, GPA 3.7); Eve Martinez (eve@sdsu.edu, GPA 3.6)",
+        "tasks": {
+          "q11.s0": "succeeded"
+        }
+      }
+    ],
+    "tasks": {
+      "q00.s0": "succeeded",
+      "q01.s0": "succeeded",
+      "q02.s0": "succeeded",
+      "q02.s1": "succeeded",
+      "q03.s0": "succeeded",
+      "q04.s0": "succeeded",
+      "q05.s0": "succeeded",
+      "q06.s0": "succeeded",
+      "q08.s0": "succeeded",
+      "q08.s1": "succeeded",
+      "q09.s0": "succeeded",
+      "q10.s0": "succeeded",
+      "q11.s0": "succeeded"
+    },
+    "failed": [],
+    "timed_out": [],
+    "skipped": [],
+    "cancelled": [],
+    "shared_state": {
+      "facts": {
+        "course:COMPE475": {
+          "enrolled": 3,
+          "exists": true,
+          "name": "Microprocessors",
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        },
+        "course:CS101": {
+          "enrolled": 2,
+          "exists": true,
+          "name": "Introduction to Programming",
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        },
+        "course:CS201": {
+          "exists": true,
+          "name": "Data Structures"
+        },
+        "course:EE330": {
+          "exists": false,
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        },
+        "course:MATH150": {
+          "exists": true,
+          "name": "Calculus I"
+        },
+        "course:MATH210": {
+          "enrolled": 2,
+          "exists": true,
+          "name": "Linear Algebra"
+        },
+        "file:clamp.c": {
+          "analyzed_by": "q03.s0",
+          "lines": 10
+        },
+        "file:enrollment_check.py": {
+          "analyzed_by": "q02.s0",
+          "lines": 16
+        },
+        "file:grade_calc.py": {
+          "analyzed_by": "q01.s0",
+          "lines": 41
+        },
+        "file:notes.txt": {
+          "analyzed_by": "q08.s1",
+          "lines": 4
+        },
+        "student:alice@sdsu.edu": {
+          "exists": true,
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        },
+        "student:bob@sdsu.edu": {
+          "exists": true,
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        },
+        "student:zoe@sdsu.edu": {
+          "exists": false,
+          "referenced_by": [
+            "enrollment_check.py"
+          ]
+        }
+      },
+      "counters": {
+        "files_analyzed": 5,
+        "records_read": 29,
+        "references_found": 6,
+        "tasks_committed": 13
+      }
+    },
+    "digest": "b2a3db2aea02a18bdf762a95d9a24c2d9cea1363d02cd16c8309fcd7392ce653"
+  },
+  "invariants": {
+    "every_task_terminal_once": {
+      "ok": true,
+      "detail": "Counter({'succeeded': 13})"
+    },
+    "commit_at_most_once": {
+      "ok": true,
+      "detail": "duplicates: none"
+    },
+    "no_commit_from_revoked_attempt": {
+      "ok": true,
+      "detail": "committed but not succeeded: none"
+    },
+    "only_ready_tasks_ran": {
+      "ok": true,
+      "detail": "started before producer commit: none"
+    },
+    "concurrency_bound": {
+      "ok": true,
+      "detail": "max 4 running, bound 4"
+    },
+    "resources_released_capacity_kept": {
+      "ok": true,
+      "detail": "held none, over none"
+    },
+    "credits_returned": {
+      "ok": true,
+      "detail": "4/4 free, outstanding none"
+    },
+    "no_lost_update": {
+      "ok": true,
+      "detail": "counters vs commits: lost none"
+    },
+    "every_hazard_resolved": {
+      "ok": true,
+      "detail": "unresolved none"
+    },
+    "no_illegal_transition": {
+      "ok": true,
+      "detail": "none"
+    }
+  }
+}

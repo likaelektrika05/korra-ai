@@ -1,0 +1,27 @@
+%% Project 16: request status machine (Project 15 + redirected / cancelled)
+stateDiagram-v2
+    [*] --> received: admit (request id, seq, epoch 0)
+    received --> validated: S1 ok
+    received --> rejected: S1 invalid caller / input
+    validated --> classified: S2 route chosen
+    validated --> rejected: S2 unsupported / ambiguous (no dispatch)
+    classified --> dispatched: S3 work items issued once
+    dispatched --> processed: S4 every item ended once
+    validated --> redirected: amended (S2 entry)
+    classified --> redirected: amended (S3 entry)
+    dispatched --> redirected: amended during S4 (flush)
+    processed --> redirected: amended at S5 entry (flush)
+    rejected --> redirected: clarification arrives (amend)
+    redirected --> classified: replay S2 for epoch n+1
+    redirected --> rejected: new text unsupported / ambiguous
+    received --> failed: stage failure
+    validated --> failed: decision failed (retries used up)
+    dispatched --> failed: timeout / bad record
+    dispatched --> cancelled: cancel (flush)
+    classified --> cancelled: cancel
+    processed --> cancelled: cancel before commit
+    processed --> completed: S5 commit point, one response
+    rejected --> completed
+    failed --> completed
+    cancelled --> completed: S5 'cancelled' response
+    completed --> [*]

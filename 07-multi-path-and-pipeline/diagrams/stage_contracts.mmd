@@ -1,0 +1,23 @@
+%% Project 15: what each stage receives and returns (each record extends the previous one)
+classDiagram
+    class Envelope {
+      request_id: str
+      seq: int >= 0
+      caller: CallerContext
+      failed_stage: StageFailure?
+      rejected: bool
+    }
+    class IntakeRecord { text; request_preview }
+    class ClassifyRecord { decision: RouteDecision }
+    class DispatchRecord { work_items: WorkItem[] }
+    class ProcessRecord { results: AgentResult[]; resource_waits: ResourceWait[] }
+    class PipelineResponse { route; status; answer; reason_code; results; pipeline: PipelineTrace }
+    class WorkItem { work_item_id; agent_request; resources; depends_on_item }
+    class StageFailure { stage; code; message }
+    Envelope <|-- IntakeRecord : S1 out
+    IntakeRecord <|-- ClassifyRecord : S2 out
+    ClassifyRecord <|-- DispatchRecord : S3 out
+    DispatchRecord <|-- ProcessRecord : S4 out
+    ProcessRecord ..> PipelineResponse : S5 out
+    DispatchRecord o-- WorkItem
+    Envelope o-- StageFailure

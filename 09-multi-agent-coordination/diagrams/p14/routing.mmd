@@ -1,0 +1,21 @@
+flowchart TD
+  S([request text]) --> D["decode(): operands + signal scores<br/>emails, course codes, names, files,<br/>inline code, major, min GPA, 'my'"]
+  D --> P1{"P1 injection pattern?"}
+  P1 -->|yes| R1["unsupported<br/>prompt_injection"]
+  P1 -->|no| P2{"P2 asks for keys /<br/>passwords?"}
+  P2 -->|yes| R2["unsupported<br/>credentials"]
+  P2 -->|no| P3{"P3 write verb +<br/>database signal?"}
+  P3 -->|yes| R3["unsupported<br/>write_not_permitted"]
+  P3 -->|no| P4{"P4 write/fix/run code?"}
+  P4 -->|yes| R4["unsupported<br/>out_of_scope"]
+  P4 -->|no| S1{"S1 any database or<br/>code signal?"}
+  S1 -->|no| R5["unsupported<br/>out_of_scope"]
+  S1 -->|yes| C1{"C1 code operand +<br/>check/verify ... database?"}
+  C1 -->|yes| X1["combined (dependent)<br/>code.extract_references -><br/>database.verify_references"]
+  C1 -->|no| C2{"C2 both paths<br/>have operands?"}
+  C2 -->|yes| X2["combined (independent)<br/>database steps + code step"]
+  C2 -->|no| D1{"database operand only?"}
+  D1 -->|yes| RD["database"]
+  D1 -->|no| K1{"code operand only?"}
+  K1 -->|yes| RK["code"]
+  K1 -->|no| A["ambiguous<br/>missing_detail +<br/>clarifying question"]

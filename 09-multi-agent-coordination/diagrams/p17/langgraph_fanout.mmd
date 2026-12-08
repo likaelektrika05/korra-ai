@@ -1,0 +1,51 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	q00_s0(q00_s0)
+	q01_s0(q01_s0)
+	q02_s0(q02_s0)
+	q03_s0(q03_s0)
+	q04_s0(q04_s0)
+	q05_s0(q05_s0)
+	q06_s0(q06_s0)
+	q08_s0(q08_s0)
+	q08_s1(q08_s1)
+	q09_s0(q09_s0)
+	q10_s0(q10_s0)
+	q11_s0(q11_s0)
+	q02_s1(q02_s1)
+	join(join)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> q00_s0;
+	__start__ --> q01_s0;
+	__start__ --> q02_s0;
+	__start__ --> q03_s0;
+	__start__ --> q04_s0;
+	__start__ --> q05_s0;
+	__start__ --> q06_s0;
+	__start__ --> q08_s0;
+	__start__ --> q08_s1;
+	__start__ --> q09_s0;
+	__start__ --> q10_s0;
+	__start__ --> q11_s0;
+	q00_s0 --> join;
+	q01_s0 --> join;
+	q02_s0 --> q02_s1;
+	q02_s1 --> join;
+	q03_s0 --> join;
+	q04_s0 --> join;
+	q05_s0 --> join;
+	q06_s0 --> join;
+	q08_s0 --> join;
+	q08_s1 --> join;
+	q09_s0 --> join;
+	q10_s0 --> join;
+	q11_s0 --> join;
+	join --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

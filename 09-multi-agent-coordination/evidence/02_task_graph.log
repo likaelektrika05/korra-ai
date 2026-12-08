@@ -1,0 +1,72 @@
+﻿
+==============================================================================
+  S1: TASK GRAPH AND CONCURRENCY DESIGN (decompose, dependencies, resources, critical path)
+  2026-12-03 22:50:49  (Docker)
+==============================================================================
+PS> korra-coord plan
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-278f74c75aab Creating 
+ Container surguladze_lia_project17-korra-run-278f74c75aab Created 
+JOB J-STD: 12 questions -> 13 agent tasks, 1 data edge(s), 12 ready at start, 77 independent task pairs
+
+QUESTIONS (decoded by the Project 14 router):
+  q00 database   D1 database_only             q00.s0  | Who is enrolled in COMPE475?
+  q01 code       K1 code_only                 q01.s0  | Analyze samples/grade_calc.py
+  q02 combined   C1 combined_dependent        q02.s0, q02.s1  | Check whether the course codes and emails in enrollment_chec
+  q03 code       K1 code_only                 q03.s0  | File statistics for clamp.c
+  q04 database   D1 database_only             q04.s0  | List all courses
+  q05 database   D1 database_only             q05.s0  | Who is enrolled in CS101?
+  q06 database   D1 database_only             q06.s0  | Tell me about course MATH150
+  q07 ambiguous  A1 ambiguous_database_operand (no task: ambiguous)  | Find student Carol
+  q08 combined   C2 combined_independent      q08.s0, q08.s1  | Count the lines in notes.txt and list all courses
+  q09 database   D1 database_only             q09.s0  | Who is enrolled in MATH210?
+  q10 code       K1 code_only                 q10.s0  | Analyze samples/enrollment_check.py
+  q11 database   D1 database_only             q11.s0  | List all students
+
+TASKS (topological order):
+  task     agent     operation          level  rank ms  depends on operands from resources
+  q00.s0   database  course_roster          0     36.0  -          -             student_db
+  q01.s0   code      analyze_file           0     38.0  -          -             samples_store,file_stats_tool
+  q02.s0   code      extract_references     0     74.0  -          -             samples_store
+  q03.s0   code      file_statistics        0     38.0  -          -             samples_store,file_stats_tool
+  q04.s0   database  list_courses           0     36.0  -          -             student_db
+  q05.s0   database  course_roster          0     36.0  -          -             student_db
+  q06.s0   database  get_course             0     36.0  -          -             student_db
+  q08.s0   database  list_courses           0     36.0  -          -             student_db
+  q08.s1   code      file_statistics        0     38.0  -          -             samples_store,file_stats_tool
+  q09.s0   database  course_roster          0     36.0  -          -             student_db
+  q10.s0   code      analyze_file           0     38.0  -          -             samples_store,file_stats_tool
+  q11.s0   database  list_students          0     36.0  -          -             student_db
+  q02.s1   database  verify_references      1     36.0  q02.s0     q02.s0        student_db
+
+LEVELS            : {0: ['q00.s0', 'q01.s0', 'q02.s0', 'q03.s0', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q08.s1', 'q09.s0', 'q10.s0', 'q11.s0'], 1: ['q02.s1']}
+CRITICAL PATH     : q02.s0 -> q02.s1 (est span 74.0 ms)
+WORK / SPAN BOUND : 478.0 / 74.0 = 6.46x (estimate; measured in `evaluate`)
+SHARED RESOURCES  : {'file_stats_tool': ['q01.s0', 'q03.s0', 'q08.s1', 'q10.s0'], 'samples_store': ['q01.s0', 'q02.s0', 'q03.s0', 'q08.s1', 'q10.s0'], 'student_db': ['q00.s0', 'q02.s1', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q09.s0', 'q11.s0']}
+
+Wrote diagrams/p17/task_graph.png, task_graph.mmd, langgraph_fanout.mmd
+(exit 0)
+PS> korra-coord scenarios --only M01,M02 --verbose
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-b8333fbdc163 Creating 
+ Container surguladze_lia_project17-korra-run-b8333fbdc163 Created 
+Project 17 coordination scenarios (1 run(s) each)
+------------------------------------------------------------------------------
+M01 [S1] PASS  task graph decomposition  (1 run(s), 7 ms)
+      ok   graph is acyclic (Kahn order covers every task): 13 tasks, order ['q00.s0', 'q01.s0', 'q02.s0', 'q03.s0', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q08.s1', 'q09.s0', 'q10.s0', 'q11.s0', 'q02.s1']
+      ok   RAW edges come only from rule C1 (code -> database): data edges [('q02.s0', 'q02.s1')]
+      ok   independent tasks identified: 12 tasks ready at start, 77 independent pairs
+      ok   levels computed: levels {0: ['q00.s0', 'q01.s0', 'q02.s0', 'q03.s0', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q08.s1', 'q09.s0', 'q10.s0', 'q11.s0'], 1: ['q02.s1']}
+      ok   critical path ends at a consumer: critical path ['q02.s0', 'q02.s1'], est span 74.0 ms, work/span bound 6.46x
+      ok   ambiguous question issues no task: q07 -> A1 ambiguous_database_operand
+      ok   shared resources declared per task: {'file_stats_tool': ['q01.s0', 'q03.s0', 'q08.s1', 'q10.s0'], 'samples_store': ['q01.s0', 'q02.s0', 'q03.s0', 'q08.s1', 'q10.s0'], 'student_db': ['q00.s0', 'q02.s1', 'q04.s0', 'q05.s0', 'q06.s0', 'q08.s0', 'q09.s0', 'q11.s0']}
+M02 [S1] PASS  dependency cycle refused  (1 run(s), 6 ms)
+      ok   cycle refused before execution: dependency cycle among ['q02.s0', 'q02.s1']
+      ok   unknown dependency refused: q00.s0 depends on unknown q99.s0
+------------------------------------------------------------------------------
+RESULT: 2/2 scenarios passed
+(exit 0)

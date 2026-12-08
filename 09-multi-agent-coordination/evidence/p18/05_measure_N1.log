@@ -1,0 +1,66 @@
+﻿
+==============================================================================
+  MEASUREMENT A: same job, 1 worker (sequential baseline)
+  2026-12-08 01:55:57  (Docker)
+==============================================================================
+PS> korra-coord run --workers 1 --no-trace
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-8f340500942c Creating 
+ Container surguladze_lia_project17-korra-run-8f340500942c Created 
+JOB J-STD  backend dataflow  workers 1  policy isolate  timeout 10.0 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   succeeded  W0      1      0.4    385.3    473.9    0.0      v6  pending > ready > running > succeeded
+  q01.s0   succeeded  W0      1      0.4     63.1    152.0    0.0      v2  pending > ready > running > succeeded
+  q02.s0   succeeded  W0      1      0.4      0.9     62.4    0.0      v1  pending > ready > running > succeeded
+  q03.s0   succeeded  W0      1      0.4    152.4    217.0    0.0      v3  pending > ready > running > succeeded
+  q04.s0   succeeded  W0      1      0.4    534.4    582.5    0.0      v8  pending > ready > running > succeeded
+  q05.s0   succeeded  W0      1      0.4    582.8    638.6    0.0      v9  pending > ready > running > succeeded
+  q06.s0   succeeded  W0      1      0.6    638.9    685.1    0.0     v10  pending > ready > running > succeeded
+  q08.s0   succeeded  W0      1      0.6    685.3    731.8    0.0     v11  pending > ready > running > succeeded
+  q08.s1   succeeded  W0      1      0.6    217.3    320.1    0.0      v4  pending > ready > running > succeeded
+  q09.s0   succeeded  W0      1      0.6    732.1    784.8    0.0     v12  pending > ready > running > succeeded
+  q10.s0   succeeded  W0      1      0.6    320.5    385.0    0.0      v5  pending > ready > running > succeeded
+  q11.s0   succeeded  W0      1      0.6    785.0    832.1    0.0     v13  pending > ready > running > succeeded
+  q02.s1   succeeded  W0      1     62.7    474.3    534.1    0.0      v7  pending > ready > running > succeeded
+
+HAZARDS (Project 16 hazard unit, 1):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> forward            62.7 ms  q02.s1 needs q02.s0's result; operands forwarded f
+
+FINAL JOINED STATE: status complete
+  q00 answered             COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade 
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 answered             samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found C
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra
+  q05 answered             CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)
+  q06 answered             MATH150 Calculus I, 4 credits, Prof. Johnson
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra || samples/n
+  q09 answered             MATH210 Linear Algebra: 2 enrolled: David Wilson (david@sdsu.edu, grade B+); Eve Martinez (eve@sdsu.edu, grade A)
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 answered             5 student(s): Alice Johnson (alice@sdsu.edu, GPA 3.8); Bob Smith (bob@sdsu.edu, GPA 3.5); Carol Davis (carol@sdsu.edu, GPA 3.9); David Wilson (david@s
+  shared state counters: {'files_analyzed': 5, 'records_read': 29, 'references_found': 6, 'tasks_committed': 13}
+  facts: 13 keys, e.g. course:COMPE475={'enrolled': 3, 'exists': True, 'name': 'Microprocessors', 'referenced_by': ['enrollment_check.py']}; course:CS101={'enrolled': 2, 'exists': True, 'name': 'Introduction to Programming', 'referenced_by': ['enrollment_check.py']}; course:CS201={'exists': True, 'name': 'Data Structures'}
+  reducer decisions: 7 conflicting updates, e.g. {'key': 'file:enrollment_check.py', 'field': 'analyzed_by', 'values': [('q02.s0', "'q02.s0'"), ('q10.s0', "'q10.s0'")], 'winner': 'q02.s0'}
+
+METRICS: makespan 832.3 ms, throughput 15.62 tasks/s, max running 1/1, utilization 0.993, resource wait 0.0 ms, blackboard lock wait 0.013 ms
+  per worker busy ms: {'W0': 826.5}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'succeeded': 13})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 1 running, bound 1
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 1/1 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST b2a3db2aea02a18bdf762a95d9a24c2d9cea1363d02cd16c8309fcd7392ce653

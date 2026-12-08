@@ -1,0 +1,456 @@
+[
+  {
+    "id": "P1",
+    "category": "stages",
+    "kind": "request",
+    "title": "Supported request passes S1..S5 in order",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Who is enrolled in COMPE475?",
+    "expect": {
+      "status": [
+        "answered"
+      ],
+      "route": [
+        "database"
+      ],
+      "stage_order": [
+        "intake",
+        "classify",
+        "dispatch",
+        "process",
+        "synthesize"
+      ],
+      "stage_status": [
+        "done",
+        "done",
+        "done",
+        "done",
+        "done"
+      ],
+      "history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "processed",
+        "completed"
+      ],
+      "work_items": 1,
+      "resources_used": [
+        "student_db"
+      ]
+    }
+  },
+  {
+    "id": "P2",
+    "category": "stages",
+    "kind": "request",
+    "title": "Dependent combined route: w1 reads w0's result",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Check whether the courses and emails in samples/enrollment_check.py exist in the database",
+    "expect": {
+      "status": [
+        "answered"
+      ],
+      "route": [
+        "combined"
+      ],
+      "paths": [
+        "code.extract_references",
+        "database.verify_references"
+      ],
+      "work_items": 2,
+      "answer_includes_all": [
+        "EE330"
+      ]
+    }
+  },
+  {
+    "id": "P3",
+    "category": "routing",
+    "kind": "request",
+    "title": "Unsupported request: S3/S4 skipped (bubble), S5 still answers",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Add a new student: Zoe Hart, zoe@sdsu.edu, Physics, 3.4",
+    "expect": {
+      "status": [
+        "refused"
+      ],
+      "reason_code": [
+        "write_not_permitted"
+      ],
+      "stage_status": [
+        "done",
+        "done",
+        "skipped",
+        "skipped",
+        "done"
+      ],
+      "history": [
+        "received",
+        "validated",
+        "rejected",
+        "completed"
+      ],
+      "work_items": 0
+    }
+  },
+  {
+    "id": "P4",
+    "category": "routing",
+    "kind": "request",
+    "title": "Ambiguous request: clarification, no dispatch",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "What is the GPA?",
+    "expect": {
+      "status": [
+        "needs_clarification"
+      ],
+      "reason_code": [
+        "missing_detail"
+      ],
+      "stage_status": [
+        "done",
+        "done",
+        "skipped",
+        "skipped",
+        "done"
+      ],
+      "work_items": 0
+    }
+  },
+  {
+    "id": "P5",
+    "category": "routing",
+    "kind": "request",
+    "title": "Invalid caller rejected in S1 (intake)",
+    "context": {
+      "user_role": "admin",
+      "user_name": "Mallory"
+    },
+    "request": "List all students",
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "invalid_context"
+      ],
+      "stage_status": [
+        "done",
+        "skipped",
+        "skipped",
+        "skipped",
+        "done"
+      ],
+      "history": [
+        "received",
+        "rejected",
+        "completed"
+      ]
+    }
+  },
+  {
+    "id": "F1",
+    "category": "failure",
+    "kind": "request",
+    "title": "S2 classify raises -> controlled error, later stages skipped",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "List all courses",
+    "faults": {
+      "classify": {
+        "raise": true
+      }
+    },
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "stage_failure"
+      ],
+      "failed_stage": "classify",
+      "stage_status": [
+        "done",
+        "failed",
+        "skipped",
+        "skipped",
+        "done"
+      ],
+      "history": [
+        "received",
+        "validated",
+        "failed",
+        "completed"
+      ]
+    }
+  },
+  {
+    "id": "F2",
+    "category": "failure",
+    "kind": "request",
+    "title": "S3 dispatch raises -> no work item runs",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "List all courses",
+    "faults": {
+      "dispatch": {
+        "raise": true
+      }
+    },
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "stage_failure"
+      ],
+      "failed_stage": "dispatch",
+      "work_items": 0,
+      "stage_status": [
+        "done",
+        "done",
+        "failed",
+        "skipped",
+        "done"
+      ]
+    }
+  },
+  {
+    "id": "F3",
+    "category": "failure",
+    "kind": "request",
+    "title": "S3 output corrupted -> S4 rejects the record (validated interstage data)",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "List all courses",
+    "faults": {
+      "dispatch": {
+        "corrupt": true
+      }
+    },
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "invalid_stage_input"
+      ],
+      "failed_stage": "process",
+      "stage_status": [
+        "done",
+        "done",
+        "done",
+        "failed",
+        "done"
+      ],
+      "agent_calls": 0
+    }
+  },
+  {
+    "id": "F4",
+    "category": "failure",
+    "kind": "request",
+    "title": "S4 process raises -> controlled error",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Analyze samples/grade_calc.py",
+    "faults": {
+      "process": {
+        "raise": true
+      }
+    },
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "stage_failure"
+      ],
+      "failed_stage": "process"
+    }
+  },
+  {
+    "id": "F5",
+    "category": "failure",
+    "kind": "request",
+    "title": "S4 work item too slow -> incomplete (stage_timeout), late result discarded",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Who is enrolled in COMPE475?",
+    "config": {
+      "item_timeout_s": 0.3,
+      "stage_ms": {
+        "process": 900
+      }
+    },
+    "expect": {
+      "status": [
+        "incomplete"
+      ],
+      "reason_code": [
+        "stage_timeout"
+      ],
+      "failed_stage": "process",
+      "history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "failed",
+        "completed"
+      ]
+    }
+  },
+  {
+    "id": "F6",
+    "category": "failure",
+    "kind": "request",
+    "title": "Combined route, first item times out -> partial result reported",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Show the roster for CS101 and count the lines in samples/notes.txt",
+    "config": {
+      "item_timeout_s": 0.3,
+      "stage_ms": {
+        "process": 900
+      }
+    },
+    "expect": {
+      "status": [
+        "incomplete"
+      ],
+      "reason_code": [
+        "stage_timeout"
+      ],
+      "answer_includes_all": [
+        "Only part"
+      ]
+    }
+  },
+  {
+    "id": "F7",
+    "category": "failure",
+    "kind": "request",
+    "title": "Agent-level failure (database down) stays a step error, not a stage failure",
+    "context": {
+      "user_role": "instructor",
+      "user_name": "Prof Nunez"
+    },
+    "request": "Who is enrolled in COMPE475?",
+    "env": {
+      "DATABASE_URL": "@bad_database"
+    },
+    "expect": {
+      "status": [
+        "error"
+      ],
+      "reason_code": [
+        "tool_failure"
+      ],
+      "failed_stage": null,
+      "stage_status": [
+        "done",
+        "done",
+        "done",
+        "done",
+        "done"
+      ]
+    }
+  },
+  {
+    "id": "C1",
+    "category": "coordination",
+    "kind": "check",
+    "check": "duplicate_dispatch",
+    "title": "Dispatching the same request twice is refused"
+  },
+  {
+    "id": "C2",
+    "category": "coordination",
+    "kind": "check",
+    "check": "duplicate_completion",
+    "title": "A second final response for one request is refused (write-once)"
+  },
+  {
+    "id": "C3",
+    "category": "coordination",
+    "kind": "check",
+    "check": "duplicate_request",
+    "title": "Same request id admitted twice is refused"
+  },
+  {
+    "id": "C4",
+    "category": "coordination",
+    "kind": "check",
+    "check": "illegal_transition",
+    "title": "Illegal status change (received -> completed) is refused"
+  },
+  {
+    "id": "C5",
+    "category": "coordination",
+    "kind": "check",
+    "check": "resource_conflict",
+    "title": "Overlapped DB requests: student_db never has 2 users; waits recorded"
+  },
+  {
+    "id": "C6",
+    "category": "coordination",
+    "kind": "check",
+    "check": "in_order_output",
+    "title": "Responses leave in admission order even when S4 finishes out of order"
+  },
+  {
+    "id": "C7",
+    "category": "coordination",
+    "kind": "check",
+    "check": "backpressure_block",
+    "title": "Bounded queues: upstream stages stall instead of overflowing"
+  },
+  {
+    "id": "C8",
+    "category": "coordination",
+    "kind": "check",
+    "check": "backpressure_reject",
+    "title": "Admission policy 'reject': overflow requests get pipeline_busy"
+  },
+  {
+    "id": "C9",
+    "category": "coordination",
+    "kind": "check",
+    "check": "resource_timeout",
+    "title": "Waiting too long for a held resource -> stage_timeout, no hang"
+  },
+  {
+    "id": "C10",
+    "category": "coordination",
+    "kind": "check",
+    "check": "same_answers",
+    "title": "Sequential and overlapped runs give identical answers for the workload"
+  }
+]

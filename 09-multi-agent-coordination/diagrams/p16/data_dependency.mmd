@@ -1,0 +1,11 @@
+%% Project 16: the data dependency of the C1 route (RAW: w1 reads what w0 writes)
+flowchart LR
+    subgraph REQ["request Q-H06 (route combined, rule C1)"]
+        W0["w0 = code.extract_references<br/>file samples/enrollment_check.py<br/>WRITES course_codes, emails"]
+        W1["w1 = database.verify_references<br/>READS course_codes, emails<br/>claims student_db"]
+    end
+    W0 -- "publish (output latch)" --> L[(scoreboard latch<br/>value valid,<br/>not committed)]
+    L -- "forwarding ON: bypass" --> W1
+    L -- "write-back (validate, redact, store)<br/>writeback_ms" --> R[(request result slots<br/>committed)]
+    R -- "forwarding OFF: read committed" --> W1
+    W0 -. "fails / times out:<br/>no valid value" .-> X[w1 squashed:<br/>dependency_failed]

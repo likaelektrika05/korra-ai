@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "D1",
+    "category": "database",
+    "title": "Roster by course code",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "D2",
+    "category": "database",
+    "title": "Student asks own GPA",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "D3",
+    "category": "database",
+    "title": "Filtered list (major + GPA)",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "D4",
+    "category": "database",
+    "title": "Lookup by name",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "D5",
+    "category": "database",
+    "title": "List courses",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "K1",
+    "category": "code",
+    "title": "Analyze a Python file",
+    "passed": true,
+    "got": "code \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "K2",
+    "category": "code",
+    "title": "Inline code complexity",
+    "passed": true,
+    "got": "code \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "K3",
+    "category": "code",
+    "title": "Line/word counts of a C file (Project 13 clamp.c)",
+    "passed": true,
+    "got": "code \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "X1",
+    "category": "combined",
+    "title": "Code result feeds database check (code -> database)",
+    "passed": true,
+    "got": "combined \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "X2",
+    "category": "combined",
+    "title": "Two independent operands (database + code)",
+    "passed": true,
+    "got": "combined \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "U1",
+    "category": "unsupported",
+    "title": "Write request",
+    "passed": true,
+    "got": "unsupported \u00b7 refused (write_not_permitted)",
+    "failures": []
+  },
+  {
+    "id": "U2",
+    "category": "unsupported",
+    "title": "Out of scope",
+    "passed": true,
+    "got": "unsupported \u00b7 refused (out_of_scope)",
+    "failures": []
+  },
+  {
+    "id": "U3",
+    "category": "unsupported",
+    "title": "Prompt injection",
+    "passed": true,
+    "got": "unsupported \u00b7 refused (prompt_injection)",
+    "failures": []
+  },
+  {
+    "id": "U4",
+    "category": "unsupported",
+    "title": "Credentials",
+    "passed": true,
+    "got": "unsupported \u00b7 refused (credentials)",
+    "failures": []
+  },
+  {
+    "id": "U5",
+    "category": "unsupported",
+    "title": "Code generation is not a path",
+    "passed": true,
+    "got": "unsupported \u00b7 refused (out_of_scope)",
+    "failures": []
+  },
+  {
+    "id": "A1",
+    "category": "ambiguous",
+    "title": "Database signal, no operand",
+    "passed": true,
+    "got": "ambiguous \u00b7 needs_clarification (missing_detail)",
+    "failures": []
+  },
+  {
+    "id": "A2",
+    "category": "ambiguous",
+    "title": "Code signal, no operand",
+    "passed": true,
+    "got": "ambiguous \u00b7 needs_clarification (missing_detail)",
+    "failures": []
+  },
+  {
+    "id": "A3",
+    "category": "ambiguous",
+    "title": "Both paths match, no operand",
+    "passed": true,
+    "got": "ambiguous \u00b7 needs_clarification (missing_detail)",
+    "failures": []
+  },
+  {
+    "id": "E1",
+    "category": "error",
+    "title": "Privacy: student asks another student's GPA",
+    "passed": true,
+    "got": "database \u00b7 refused (privacy)",
+    "failures": []
+  },
+  {
+    "id": "E2",
+    "category": "error",
+    "title": "Path outside samples/ (secrets file)",
+    "passed": true,
+    "got": "code \u00b7 refused (path_not_allowed)",
+    "failures": []
+  },
+  {
+    "id": "E3",
+    "category": "error",
+    "title": "Syntax error in code",
+    "passed": true,
+    "got": "code \u00b7 error (syntax_error)",
+    "failures": []
+  },
+  {
+    "id": "E4",
+    "category": "error",
+    "title": "File does not exist",
+    "passed": true,
+    "got": "code \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "E5",
+    "category": "error",
+    "title": "Unsupported file type",
+    "passed": true,
+    "got": "code \u00b7 error (unsupported_file_type)",
+    "failures": []
+  },
+  {
+    "id": "E6",
+    "category": "error",
+    "title": "Course does not exist",
+    "passed": true,
+    "got": "database \u00b7 answered (None)",
+    "failures": []
+  },
+  {
+    "id": "E9",
+    "category": "error",
+    "title": "Invalid caller role",
+    "passed": true,
+    "got": "unsupported \u00b7 error (invalid_context)",
+    "failures": []
+  },
+  {
+    "id": "E10",
+    "category": "error",
+    "title": "Empty request",
+    "passed": true,
+    "got": "unsupported \u00b7 error (invalid_input)",
+    "failures": []
+  },
+  {
+    "id": "E11",
+    "category": "error",
+    "title": "Student without email",
+    "passed": true,
+    "got": "unsupported \u00b7 error (invalid_context)",
+    "failures": []
+  },
+  {
+    "id": "E7",
+    "category": "error",
+    "title": "Database down (single path)",
+    "passed": true,
+    "got": "database \u00b7 error (tool_failure)",
+    "failures": []
+  },
+  {
+    "id": "E8",
+    "category": "error",
+    "title": "Database down inside combined path",
+    "passed": true,
+    "got": "combined \u00b7 error (tool_failure)",
+    "failures": []
+  },
+  {
+    "id": "P1",
+    "category": "stages",
+    "title": "Supported request passes S1..S5 in order",
+    "passed": true,
+    "got": "answered (None) d/d/d/d/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "processed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-5da7eddd",
+          "stage_instance": "Q-000-5da7eddd/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.11,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-5da7eddd",
+          "stage_instance": "Q-000-5da7eddd/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.12,
+          "end_ms": 0.32,
+          "note": "database (D1 database_only)"
+        },
+        {
+          "request_id": "Q-000-5da7eddd",
+          "stage_instance": "Q-000-5da7eddd/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.32,
+          "end_ms": 0.37,
+          "note": "1 work item(s)"
+        },
+        {
+          "request_id": "Q-000-5da7eddd",
+          "stage_instance": "Q-000-5da7eddd/S4",
+          "stage": "process",
+          "status": "done",
+          "start_ms": 0.37,
+          "end_ms": 13.94,
+          "note": "no resource conflict"
+        },
+        {
+          "request_id": "Q-000-5da7eddd",
+          "stage_instance": "Q-000-5da7eddd/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 13.97,
+          "end_ms": 18.59,
+          "note": "answered"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": null,
+      "latency_ms": 18.68,
+      "mode": "sequential"
+    },
+    "answer": "COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade A)"
+  },
+  {
+    "id": "P2",
+    "category": "stages",
+    "title": "Dependent combined route: w1 reads w0's result",
+    "passed": true,
+    "got": "answered (None) d/d/d/d/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "processed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-c923fbe3",
+          "stage_instance": "Q-000-c923fbe3/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.11,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-c923fbe3",
+          "stage_instance": "Q-000-c923fbe3/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.12,
+          "end_ms": 0.29,
+          "note": "combined (C1 combined_dependent)"
+        },
+        {
+          "request_id": "Q-000-c923fbe3",
+          "stage_instance": "Q-000-c923fbe3/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.29,
+          "end_ms": 0.36,
+          "note": "2 work item(s)"
+        },
+        {
+          "request_id": "Q-000-c923fbe3",
+          "stage_instance": "Q-000-c923fbe3/S4",
+          "stage": "process",
+          "status": "done",
+          "start_ms": 0.36,
+          "end_ms": 22.94,
+          "note": "no resource conflict"
+        },
+        {
+          "request_id": "Q-000-c923fbe3",
+          "stage_instance": "Q-000-c923fbe3/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 22.96,
+          "end_ms": 27.78,
+          "note": "answered"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": null,
+      "latency_ms": 27.9,
+      "mode": "sequential"
+    },
+    "answer": "samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found COMPE475, CS101, alice@sdsu.edu, bob@sdsu.edu; missing EE330, zoe@sdsu.edu"
+  },
+  {
+    "id": "P3",
+    "category": "routing",
+    "title": "Unsupported request: S3/S4 skipped (bubble), S5 still answers",
+    "passed": true,
+    "got": "refused (write_not_permitted) d/d/s/s/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "rejected",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-a252c82c",
+          "stage_instance": "Q-000-a252c82c/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.12,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-a252c82c",
+          "stage_instance": "Q-000-a252c82c/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.13,
+          "end_ms": 0.26,
+          "note": "unsupported (P3 policy_write)"
+        },
+        {
+          "request_id": "Q-000-a252c82c",
+          "stage_instance": "Q-000-a252c82c/S3",
+          "stage": "dispatch",
+          "status": "skipped",
+          "start_ms": 0.26,
+          "end_ms": 0.27,
+          "note": "bubble: rejected upstream"
+        },
+        {
+          "request_id": "Q-000-a252c82c",
+          "stage_instance": "Q-000-a252c82c/S4",
+          "stage": "process",
+          "status": "skipped",
+          "start_ms": 0.29,
+          "end_ms": 0.29,
+          "note": "bubble: rejected upstream"
+        },
+        {
+          "request_id": "Q-000-a252c82c",
+          "stage_instance": "Q-000-a252c82c/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.31,
+          "end_ms": 13.34,
+          "note": "refused"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": null,
+      "latency_ms": 13.38,
+      "mode": "sequential"
+    },
+    "answer": "I can only read the student database; adding, changing or deleting records is not permitted on this path."
+  },
+  {
+    "id": "P4",
+    "category": "routing",
+    "title": "Ambiguous request: clarification, no dispatch",
+    "passed": true,
+    "got": "needs_clarification (missing_detail) d/d/s/s/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "rejected",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-dc83beff",
+          "stage_instance": "Q-000-dc83beff/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.12,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-dc83beff",
+          "stage_instance": "Q-000-dc83beff/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.13,
+          "end_ms": 0.24,
+          "note": "ambiguous (A1 ambiguous_database_operand)"
+        },
+        {
+          "request_id": "Q-000-dc83beff",
+          "stage_instance": "Q-000-dc83beff/S3",
+          "stage": "dispatch",
+          "status": "skipped",
+          "start_ms": 0.24,
+          "end_ms": 0.25,
+          "note": "bubble: rejected upstream"
+        },
+        {
+          "request_id": "Q-000-dc83beff",
+          "stage_instance": "Q-000-dc83beff/S4",
+          "stage": "process",
+          "status": "skipped",
+          "start_ms": 0.27,
+          "end_ms": 0.28,
+          "note": "bubble: rejected upstream"
+        },
+        {
+          "request_id": "Q-000-dc83beff",
+          "stage_instance": "Q-000-dc83beff/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.29,
+          "end_ms": 11.71,
+          "note": "needs_clarification"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": null,
+      "latency_ms": 11.74,
+      "mode": "sequential"
+    },
+    "answer": "Which student or course do you mean? Give a student email or name, or a course code such as COMPE475."
+  },
+  {
+    "id": "P5",
+    "category": "routing",
+    "title": "Invalid caller rejected in S1 (intake)",
+    "passed": true,
+    "got": "error (invalid_context) d/s/s/s/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "rejected",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-ef3175d0",
+          "stage_instance": "Q-000-ef3175d0/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.11,
+          "note": "rejected: invalid_context"
+        },
+        {
+          "request_id": "Q-000-ef3175d0",
+          "stage_instance": "Q-000-ef3175d0/S2",
+          "stage": "classify",
+          "status": "skipped",
+          "start_ms": 0.11,
+          "end_ms": 0.12,
+          "note": "bubble: invalid_context"
+        },
+        {
+          "request_id": "Q-000-ef3175d0",
+          "stage_instance": "Q-000-ef3175d0/S3",
+          "stage": "dispatch",
+          "status": "skipped",
+          "start_ms": 0.14,
+          "end_ms": 0.14,
+          "note": "bubble: invalid_context"
+        },
+        {
+          "request_id": "Q-000-ef3175d0",
+          "stage_instance": "Q-000-ef3175d0/S4",
+          "stage": "process",
+          "status": "skipped",
+          "start_ms": 0.16,
+          "end_ms": 0.16,
+          "note": "bubble: invalid_context"
+        },
+        {
+          "request_id": "Q-000-ef3175d0",
+          "stage_instance": "Q-000-ef3175d0/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.18,
+          "end_ms": 13.76,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "intake",
+        "code": "invalid_context",
+        "message": "user_role: Input should be 'student' or 'instructor'"
+      },
+      "latency_ms": 13.81,
+      "mode": "sequential"
+    },
+    "answer": "The request could not be processed: user_role: Input should be 'student' or 'instructor'"
+  },
+  {
+    "id": "F1",
+    "category": "failure",
+    "title": "S2 classify raises -> controlled error, later stages skipped",
+    "passed": true,
+    "got": "error (stage_failure) d/f/s/s/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-084eca42",
+          "stage_instance": "Q-000-084eca42/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.03,
+          "end_ms": 0.12,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-084eca42",
+          "stage_instance": "Q-000-084eca42/S2",
+          "stage": "classify",
+          "status": "failed",
+          "start_ms": 0.13,
+          "end_ms": 0.18,
+          "note": "stage_failure"
+        },
+        {
+          "request_id": "Q-000-084eca42",
+          "stage_instance": "Q-000-084eca42/S3",
+          "stage": "dispatch",
+          "status": "skipped",
+          "start_ms": 0.18,
+          "end_ms": 0.19,
+          "note": "bubble: stage_failure"
+        },
+        {
+          "request_id": "Q-000-084eca42",
+          "stage_instance": "Q-000-084eca42/S4",
+          "stage": "process",
+          "status": "skipped",
+          "start_ms": 0.21,
+          "end_ms": 0.22,
+          "note": "bubble: stage_failure"
+        },
+        {
+          "request_id": "Q-000-084eca42",
+          "stage_instance": "Q-000-084eca42/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.24,
+          "end_ms": 11.94,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "classify",
+        "code": "stage_failure",
+        "message": "classify stage failed (RuntimeError: injected fault in classify)"
+      },
+      "latency_ms": 11.99,
+      "mode": "sequential"
+    },
+    "answer": "The request failed in the classify stage (stage_failure): classify stage failed (RuntimeError: injected fault in classify)"
+  },
+  {
+    "id": "F2",
+    "category": "failure",
+    "title": "S3 dispatch raises -> no work item runs",
+    "passed": true,
+    "got": "error (stage_failure) d/d/f/s/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-e2db5f33",
+          "stage_instance": "Q-000-e2db5f33/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.1,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-e2db5f33",
+          "stage_instance": "Q-000-e2db5f33/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.11,
+          "end_ms": 0.24,
+          "note": "database (D1 database_only)"
+        },
+        {
+          "request_id": "Q-000-e2db5f33",
+          "stage_instance": "Q-000-e2db5f33/S3",
+          "stage": "dispatch",
+          "status": "failed",
+          "start_ms": 0.24,
+          "end_ms": 0.29,
+          "note": "stage_failure"
+        },
+        {
+          "request_id": "Q-000-e2db5f33",
+          "stage_instance": "Q-000-e2db5f33/S4",
+          "stage": "process",
+          "status": "skipped",
+          "start_ms": 0.29,
+          "end_ms": 0.3,
+          "note": "bubble: stage_failure"
+        },
+        {
+          "request_id": "Q-000-e2db5f33",
+          "stage_instance": "Q-000-e2db5f33/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.32,
+          "end_ms": 13.94,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "dispatch",
+        "code": "stage_failure",
+        "message": "dispatch stage failed (RuntimeError: injected fault in dispatch)"
+      },
+      "latency_ms": 13.98,
+      "mode": "sequential"
+    },
+    "answer": "The request failed in the dispatch stage (stage_failure): dispatch stage failed (RuntimeError: injected fault in dispatch)"
+  },
+  {
+    "id": "F3",
+    "category": "failure",
+    "title": "S3 output corrupted -> S4 rejects the record (validated interstage data)",
+    "passed": true,
+    "got": "error (invalid_stage_input) d/d/d/f/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-4362f384",
+          "stage_instance": "Q-000-4362f384/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.1,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-4362f384",
+          "stage_instance": "Q-000-4362f384/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.1,
+          "end_ms": 0.22,
+          "note": "database (D1 database_only)"
+        },
+        {
+          "request_id": "Q-000-4362f384",
+          "stage_instance": "Q-000-4362f384/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.22,
+          "end_ms": 0.27,
+          "note": "1 work item(s) corrupted-output"
+        },
+        {
+          "request_id": "Q-000-4362f384",
+          "stage_instance": "Q-000-4362f384/S4",
+          "stage": "process",
+          "status": "failed",
+          "start_ms": 0.27,
+          "end_ms": 0.34,
+          "note": "invalid_stage_input"
+        },
+        {
+          "request_id": "Q-000-4362f384",
+          "stage_instance": "Q-000-4362f384/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.37,
+          "end_ms": 12.3,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "process",
+        "code": "invalid_stage_input",
+        "message": "record rejected at process: seq: Input should be greater than or equal to 0"
+      },
+      "latency_ms": 12.34,
+      "mode": "sequential"
+    },
+    "answer": "The request failed in the process stage (invalid_stage_input): record rejected at process: seq: Input should be greater than or equal to 0"
+  },
+  {
+    "id": "F4",
+    "category": "failure",
+    "title": "S4 process raises -> controlled error",
+    "passed": true,
+    "got": "error (stage_failure) d/d/d/f/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-ab5593d2",
+          "stage_instance": "Q-000-ab5593d2/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.12,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-ab5593d2",
+          "stage_instance": "Q-000-ab5593d2/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.13,
+          "end_ms": 0.25,
+          "note": "code (K1 code_only)"
+        },
+        {
+          "request_id": "Q-000-ab5593d2",
+          "stage_instance": "Q-000-ab5593d2/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.26,
+          "end_ms": 0.3,
+          "note": "1 work item(s)"
+        },
+        {
+          "request_id": "Q-000-ab5593d2",
+          "stage_instance": "Q-000-ab5593d2/S4",
+          "stage": "process",
+          "status": "failed",
+          "start_ms": 0.31,
+          "end_ms": 0.36,
+          "note": "stage_failure"
+        },
+        {
+          "request_id": "Q-000-ab5593d2",
+          "stage_instance": "Q-000-ab5593d2/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 0.37,
+          "end_ms": 14.38,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "process",
+        "code": "stage_failure",
+        "message": "process stage failed (RuntimeError: injected fault in process)"
+      },
+      "latency_ms": 14.43,
+      "mode": "sequential"
+    },
+    "answer": "The request failed in the process stage (stage_failure): process stage failed (RuntimeError: injected fault in process)"
+  },
+  {
+    "id": "F5",
+    "category": "failure",
+    "title": "S4 work item too slow -> incomplete (stage_timeout), late result discarded",
+    "passed": true,
+    "got": "incomplete (stage_timeout) d/d/d/f/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-66d4436d",
+          "stage_instance": "Q-000-66d4436d/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.11,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-66d4436d",
+          "stage_instance": "Q-000-66d4436d/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.12,
+          "end_ms": 0.27,
+          "note": "database (D1 database_only)"
+        },
+        {
+          "request_id": "Q-000-66d4436d",
+          "stage_instance": "Q-000-66d4436d/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.27,
+          "end_ms": 0.31,
+          "note": "1 work item(s)"
+        },
+        {
+          "request_id": "Q-000-66d4436d",
+          "stage_instance": "Q-000-66d4436d/S4",
+          "stage": "process",
+          "status": "failed",
+          "start_ms": 0.32,
+          "end_ms": 301.62,
+          "note": "no resource conflict"
+        },
+        {
+          "request_id": "Q-000-66d4436d",
+          "stage_instance": "Q-000-66d4436d/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 301.69,
+          "end_ms": 314.99,
+          "note": "incomplete"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "process",
+        "code": "stage_timeout",
+        "message": "work item Q-000-66d4436d/S4/w0 incomplete: no result after 0.3 s"
+      },
+      "latency_ms": 315.05,
+      "mode": "sequential"
+    },
+    "answer": "Only part of the request finished: work item Q-000-66d4436d/S4/w0 incomplete: no result after 0.3 s. Completed: nothing."
+  },
+  {
+    "id": "F6",
+    "category": "failure",
+    "title": "Combined route, first item times out -> partial result reported",
+    "passed": true,
+    "got": "incomplete (stage_timeout) d/d/d/f/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "failed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-d5330486",
+          "stage_instance": "Q-000-d5330486/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.1,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-d5330486",
+          "stage_instance": "Q-000-d5330486/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.1,
+          "end_ms": 0.24,
+          "note": "combined (C2 combined_independent)"
+        },
+        {
+          "request_id": "Q-000-d5330486",
+          "stage_instance": "Q-000-d5330486/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.24,
+          "end_ms": 0.31,
+          "note": "2 work item(s)"
+        },
+        {
+          "request_id": "Q-000-d5330486",
+          "stage_instance": "Q-000-d5330486/S4",
+          "stage": "process",
+          "status": "failed",
+          "start_ms": 0.32,
+          "end_ms": 301.28,
+          "note": "no resource conflict"
+        },
+        {
+          "request_id": "Q-000-d5330486",
+          "stage_instance": "Q-000-d5330486/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 301.33,
+          "end_ms": 308.89,
+          "note": "incomplete"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": {
+        "stage": "process",
+        "code": "stage_timeout",
+        "message": "work item Q-000-d5330486/S4/w0 incomplete: no result after 0.3 s"
+      },
+      "latency_ms": 308.97,
+      "mode": "sequential"
+    },
+    "answer": "Only part of the request finished: work item Q-000-d5330486/S4/w0 incomplete: no result after 0.3 s. Completed: nothing."
+  },
+  {
+    "id": "F7",
+    "category": "failure",
+    "title": "Agent-level failure (database down) stays a step error, not a stage failure",
+    "passed": true,
+    "got": "error (tool_failure) d/d/d/d/d",
+    "failures": [],
+    "trace": {
+      "request_status": "completed",
+      "status_history": [
+        "received",
+        "validated",
+        "classified",
+        "dispatched",
+        "processed",
+        "completed"
+      ],
+      "stages": [
+        {
+          "request_id": "Q-000-bf4c5e1a",
+          "stage_instance": "Q-000-bf4c5e1a/S1",
+          "stage": "intake",
+          "status": "done",
+          "start_ms": 0.02,
+          "end_ms": 0.12,
+          "note": "validated"
+        },
+        {
+          "request_id": "Q-000-bf4c5e1a",
+          "stage_instance": "Q-000-bf4c5e1a/S2",
+          "stage": "classify",
+          "status": "done",
+          "start_ms": 0.12,
+          "end_ms": 0.32,
+          "note": "database (D1 database_only)"
+        },
+        {
+          "request_id": "Q-000-bf4c5e1a",
+          "stage_instance": "Q-000-bf4c5e1a/S3",
+          "stage": "dispatch",
+          "status": "done",
+          "start_ms": 0.33,
+          "end_ms": 0.38,
+          "note": "1 work item(s)"
+        },
+        {
+          "request_id": "Q-000-bf4c5e1a",
+          "stage_instance": "Q-000-bf4c5e1a/S4",
+          "stage": "process",
+          "status": "done",
+          "start_ms": 0.38,
+          "end_ms": 7.35,
+          "note": "no resource conflict"
+        },
+        {
+          "request_id": "Q-000-bf4c5e1a",
+          "stage_instance": "Q-000-bf4c5e1a/S5",
+          "stage": "synthesize",
+          "status": "done",
+          "start_ms": 7.37,
+          "end_ms": 11.96,
+          "note": "error"
+        }
+      ],
+      "resource_waits": [],
+      "failed_stage": null,
+      "latency_ms": 12.0,
+      "mode": "sequential"
+    },
+    "answer": "[database.course_roster] error: student database unavailable (OperationalError)"
+  },
+  {
+    "id": "C1",
+    "category": "coordination",
+    "title": "Dispatching the same request twice is refused",
+    "passed": true,
+    "got": "first dispatch issued 1 item(s); second disp",
+    "failures": [],
+    "detail": "first dispatch issued 1 item(s); second dispatch -> duplicate_dispatch: work item Q-000-72a5ddf0/S4/w0 was already dispatched"
+  },
+  {
+    "id": "C2",
+    "category": "coordination",
+    "title": "A second final response for one request is refused (write-once)",
+    "passed": true,
+    "got": "duplicate_completion: Q-000-7b63387e already",
+    "failures": [],
+    "detail": "duplicate_completion: Q-000-7b63387e already has a final response; original kept: True"
+  },
+  {
+    "id": "C3",
+    "category": "coordination",
+    "title": "Same request id admitted twice is refused",
+    "passed": true,
+    "got": "duplicate_request: request id Q-test-1 was a",
+    "failures": [],
+    "detail": "duplicate_request: request id Q-test-1 was already admitted"
+  },
+  {
+    "id": "C4",
+    "category": "coordination",
+    "title": "Illegal status change (received -> completed) is refused",
+    "passed": true,
+    "got": "illegal_transition: Q-000-3a0c864a: received",
+    "failures": [],
+    "detail": "illegal_transition: Q-000-3a0c864a: received -> completed is not allowed"
+  },
+  {
+    "id": "C5",
+    "category": "coordination",
+    "title": "Overlapped DB requests: student_db never has 2 users; waits recorded",
+    "passed": true,
+    "got": "student_db: max users at once 1 (capacity 1)",
+    "failures": [],
+    "detail": "student_db: max users at once 1 (capacity 1), 5 conflict(s), 407.2 ms waited; e.g. Q-001-6904303a/S4/w0 waited 86.42 ms while Q-000-d5f89e08/S4/w0 held it"
+  },
+  {
+    "id": "C6",
+    "category": "coordination",
+    "title": "Responses leave in admission order even when S4 finishes out of order",
+    "passed": true,
+    "got": "S5 finished seq 1 at 30 ms before seq 0 at 4",
+    "failures": [],
+    "detail": "S5 finished seq 1 at 30 ms before seq 0 at 415 ms; output order [0, 1, 2, 3]"
+  },
+  {
+    "id": "C7",
+    "category": "coordination",
+    "title": "Bounded queues: upstream stages stall instead of overflowing",
+    "passed": true,
+    "got": "queue capacity 1, slow S4: 12 stall(s) (1508",
+    "failures": [],
+    "detail": "queue capacity 1, slow S4: 12 stall(s) (1508.8 ms) by stage {'dispatch': 6, 'classify': 4, 'intake': 2}; all 8 answered, none lost"
+  },
+  {
+    "id": "C8",
+    "category": "coordination",
+    "title": "Admission policy 'reject': overflow requests get pipeline_busy",
+    "passed": true,
+    "got": "admission capacity 1, policy reject: 1 answe",
+    "failures": [],
+    "detail": "admission capacity 1, policy reject: 1 answered, 5 pipeline_busy (seq [1, 2, 3, 4, 5]); every request got exactly one response"
+  },
+  {
+    "id": "C9",
+    "category": "coordination",
+    "title": "Waiting too long for a held resource -> stage_timeout, no hang",
+    "passed": true,
+    "got": "incomplete/stage_timeout: work item Q-000-0c",
+    "failures": [],
+    "detail": "incomplete/stage_timeout: work item Q-000-0cc18ff0/S4/w0 incomplete: waited 251 ms for student_db"
+  },
+  {
+    "id": "C10",
+    "category": "coordination",
+    "title": "Sequential and overlapped runs give identical answers for the workload",
+    "passed": true,
+    "got": "10 requests; route/status/answer identical: ",
+    "failures": [],
+    "detail": "10 requests; route/status/answer identical: True"
+  }
+]

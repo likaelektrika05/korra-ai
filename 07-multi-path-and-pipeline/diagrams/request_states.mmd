@@ -1,0 +1,17 @@
+%% Project 15: explicit request status (supervisor.transition allows only these edges)
+stateDiagram-v2
+    [*] --> received: admit (request id, seq)
+    received --> validated: S1 ok
+    received --> rejected: S1 invalid caller / input
+    validated --> classified: S2 database / code / combined
+    validated --> rejected: S2 unsupported / ambiguous
+    classified --> dispatched: S3 work items issued once
+    dispatched --> processed: S4 every item has a result
+    received --> failed: stage failure
+    validated --> failed: stage failure
+    classified --> failed: stage failure
+    dispatched --> failed: stage failure / timeout / bad record
+    processed --> completed: S5 final response
+    rejected --> completed: S5 refusal / clarification / error
+    failed --> completed: S5 error / incomplete
+    completed --> [*]

@@ -1,0 +1,44 @@
+﻿
+==============================================================================
+  S4: SEQUENTIAL VS CONCURRENT (strong + weak scaling, overhead, contention; evidence\coord_eval.md)
+  2026-12-03 22:53:07  (Docker)
+==============================================================================
+PS> korra-coord evaluate --repeat 3
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-3c40435b7d37 Creating 
+ Container surguladze_lia_project17-korra-run-3c40435b7d37 Created 
+== profile agent: agent-like: 80 ms simulated think + 10/5 ms simulated resource hold
+   inline           makespan   1672.1 ms  speedup  1.01  eff 1.01  util 1.00  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=1     makespan   1686.0 ms  speedup  1.00  eff 1.00  util 0.99  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=2     makespan    870.3 ms  speedup  1.94  eff 0.97  util 0.95  wait    27.6 ms  digest ['e3d39966d553']
+   dataflow N=4     makespan    567.5 ms  speedup  2.97  eff 0.74  util 0.89  wait   356.0 ms  digest ['e3d39966d553']
+   dataflow N=8     makespan    426.3 ms  speedup  3.95  eff 0.49  util 0.74  wait   889.8 ms  digest ['e3d39966d553']
+   bounds: {'work_ms': 1674.0, 'span_ms': 238.4, 'student_db_serial_ms': 326.5, 'bound_work_over_span': 7.02, 'bound_work_over_db': 5.13, 'coordination_overhead_ms': 13.9, 'overhead_per_task_ms': 1.07}
+== profile contended: database-heavy: student_db held 40 ms (simulated) per query
+   inline           makespan   1003.7 ms  speedup  1.09  eff 1.09  util 1.00  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=1     makespan   1089.8 ms  speedup  1.00  eff 1.00  util 0.99  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=2     makespan    775.5 ms  speedup  1.41  eff 0.70  util 0.95  wait   367.7 ms  digest ['e3d39966d553']
+   dataflow N=4     makespan    629.0 ms  speedup  1.73  eff 0.43  util 0.83  wait  1118.6 ms  digest ['e3d39966d553']
+   dataflow N=8     makespan    600.7 ms  speedup  1.81  eff 0.23  util 0.62  wait  1897.9 ms  digest ['e3d39966d553']
+   bounds: {'work_ms': 1078.1, 'span_ms': 143.5, 'student_db_serial_ms': 549.7, 'bound_work_over_span': 7.51, 'bound_work_over_db': 1.96, 'coordination_overhead_ms': 86.1, 'overhead_per_task_ms': 6.62}
+== profile real: real work only (no simulated time)
+   inline           makespan    424.2 ms  speedup  0.84  eff 0.84  util 0.99  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=1     makespan    357.9 ms  speedup  1.00  eff 1.00  util 0.98  wait     0.0 ms  digest ['e3d39966d553']
+   dataflow N=2     makespan    318.1 ms  speedup  1.13  eff 0.56  util 0.94  wait   213.5 ms  digest ['e3d39966d553']
+   dataflow N=4     makespan    280.3 ms  speedup  1.28  eff 0.32  util 0.83  wait   513.0 ms  digest ['e3d39966d553']
+   dataflow N=8     makespan    193.2 ms  speedup  1.85  eff 0.23  util 0.70  wait   725.3 ms  digest ['e3d39966d553']
+   bounds: {'work_ms': 350.8, 'span_ms': 67.1, 'student_db_serial_ms': 172.6, 'bound_work_over_span': 5.23, 'bound_work_over_db': 2.03, 'coordination_overhead_ms': -66.3, 'overhead_per_task_ms': -5.1}
+== LangGraph backend (super-step scheduling), agent profile
+   langgraph N=1: 1583.2 ms (dataflow 1686.0 ms) speedup 1.06  digest ['e3d39966d553']
+   langgraph N=2: 864.7 ms (dataflow 870.3 ms) speedup 1.95  digest ['e3d39966d553']
+   langgraph N=4: 608.9 ms (dataflow 567.5 ms) speedup 2.77  digest ['e3d39966d553']
+   langgraph N=8: 480.4 ms (dataflow 426.3 ms) speedup 3.51  digest ['e3d39966d553']
+== weak scaling (job grows with N), agent profile
+   N=1: 4 tasks, 510.9 ms, weak efficiency 1.0, student_db wait 0.0 ms
+   N=2: 8 tasks, 597.0 ms, weak efficiency 0.86, student_db wait 75.9 ms
+   N=4: 16 tasks, 804.1 ms, weak efficiency 0.64, student_db wait 756.6 ms
+   N=8: 32 tasks, 1147.4 ms, weak efficiency 0.45, student_db wait 3647.5 ms
+Wrote evidence/coord_eval.md, evidence/coord_eval.json, charts in diagrams/p17
+(exit 0)

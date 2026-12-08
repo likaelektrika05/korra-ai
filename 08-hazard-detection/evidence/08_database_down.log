@@ -1,0 +1,30 @@
+﻿
+==============================================================================
+  S4: REAL FAILURE (database stopped): controlled error, no hazard left unresolved
+  2026-11-19 19:36:36  (Docker)
+==============================================================================
+PS> docker compose stop db
+ Container korra16-db Stopping 
+ Container korra16-db Stopped 
+PS> docker compose run --rm -T --no-deps korra ask --role instructor --name 'Prof Nunez' 'Who is enrolled in COMPE475?'
+ Container surguladze_lia_project16-korra-run-dfaa84744b9f Creating 
+ Container surguladze_lia_project16-korra-run-dfaa84744b9f Created 
+REQUEST ID   : Q-ASK   (seq 0, mode sequential, path epoch 0)
+STATUS PATH  : received -> validated -> classified -> dispatched -> processed -> completed
+STAGES       :
+  Q-ASK/S1                 intake     done          0.0 ->      0.2 ms  validated
+  Q-ASK/S2                 classify   done          0.2 ->      0.5 ms  database (D1 database_only)
+  Q-ASK/S3                 dispatch   done          0.5 ->      0.6 ms  1 work item(s)
+  Q-ASK/S4                 process    done          0.6 ->   3988.0 ms  no hazard
+  Q-ASK/S5                 synthesize done       3988.0 ->   3991.9 ms  error
+ROUTE        : database (rule D1 database_only)  PLAN 0:database.course_roster
+  step 0: database course_roster      error     3986.27 ms  error=tool_failure
+FINAL        : error  reason_code=tool_failure
+ANSWER       : [database.course_roster] error: student database unavailable (OperationalError)
+LATENCY      : 3992.01 ms
+RECOVERY     : 7/7 invariants hold
+PS> docker compose up -d --wait db
+ Container korra16-db Starting 
+ Container korra16-db Started 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 

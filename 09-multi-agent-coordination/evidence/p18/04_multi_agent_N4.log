@@ -1,0 +1,132 @@
+﻿
+==============================================================================
+  WORKFLOW 4: CONCURRENT MULTI-AGENT JOB (13 tasks, 4 workers)
+  2026-12-08 01:54:48  (Docker)
+==============================================================================
+PS> korra-coord run --workers 4
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-c75be7dd3172 Creating 
+ Container surguladze_lia_project17-korra-run-c75be7dd3172 Created 
+JOB J-STD  backend dataflow  workers 4  policy isolate  timeout 10.0 s
+  simulated: think {'database': 30.0, 'code': 30.0} ms, resource hold {'database': 8.0, 'code': 4.0} ms
+
+COORDINATION TRACE (t ms, event, task, worker, attempt, detail):
+       1.4  job_start                           13 tasks, 4 worker(s), backend dataflow
+       1.6  ready              q00.s0           
+       1.6  ready              q01.s0           
+       1.7  ready              q02.s0           
+       1.7  ready              q03.s0           
+       1.7  ready              q04.s0           
+       1.7  ready              q05.s0           
+       1.7  ready              q06.s0           
+       1.7  ready              q08.s0           
+       1.7  ready              q08.s1           
+       1.8  ready              q09.s0           
+       1.8  ready              q10.s0           
+       1.8  ready              q11.s0           
+       1.9  running            q02.s0        1  dispatch #0, 1/4 credits in use
+       2.1  running            q01.s0        1  dispatch #1, 2/4 credits in use
+       2.2  running            q03.s0        1  dispatch #2, 3/4 credits in use
+       2.3  running            q08.s1        1  dispatch #3, 4/4 credits in use
+       3.5  started            q02.s0   W0   1  dispatch #0
+       3.6  started            q01.s0   W1   1  dispatch #1
+       3.6  started            q03.s0   W2   1  dispatch #2
+       3.6  started            q08.s1   W3   1  dispatch #3
+      51.2  succeeded          q02.s0   W0   1  success; committed v1
+      51.3  ready              q02.s1           
+      51.3  running            q10.s0        1  dispatch #4, 4/4 credits in use
+      51.6  started            q10.s0   W0   1  dispatch #4
+      85.4  succeeded          q01.s0   W1   1  success; committed v2
+      85.5  running            q00.s0        1  dispatch #5, 4/4 credits in use
+      86.0  started            q00.s0   W1   1  dispatch #5
+     133.8  succeeded          q03.s0   W2   1  success; committed v3, waited 52 ms for resources
+     134.0  forward            q02.s1           reads q02.s0 result committed at v1
+     134.1  running            q02.s1        1  dispatch #6, 4/4 credits in use
+     134.9  started            q02.s1   W2   1  dispatch #6
+     167.5  succeeded          q00.s0   W1   1  success; committed v4
+     167.6  running            q04.s0        1  dispatch #7, 4/4 credits in use
+     167.9  started            q04.s0   W1   1  dispatch #7
+     189.3  succeeded          q08.s1   W3   1  success; committed v5, waited 99 ms for resources
+     189.5  running            q05.s0        1  dispatch #8, 4/4 credits in use
+     191.1  started            q05.s0   W3   1  dispatch #8
+     199.0  succeeded          q02.s1   W2   1  success; committed v6, waited 2 ms for resources
+     199.0  running            q06.s0        1  dispatch #9, 4/4 credits in use
+     199.3  started            q06.s0   W2   1  dispatch #9
+     215.6  succeeded          q04.s0   W1   1  success; committed v7, waited 1 ms for resources
+     215.7  running            q08.s0        1  dispatch #10, 4/4 credits in use
+     215.8  started            q08.s0   W1   1  dispatch #10
+     216.6  succeeded          q10.s0   W0   1  success; committed v8, waited 108 ms for resources
+     216.7  running            q09.s0        1  dispatch #11, 4/4 credits in use
+     217.1  started            q09.s0   W0   1  dispatch #11
+     247.8  succeeded          q05.s0   W3   1  success; committed v9
+     247.9  running            q11.s0        1  dispatch #12, 4/4 credits in use
+     248.2  started            q11.s0   W3   1  dispatch #12
+     263.8  succeeded          q06.s0   W2   1  success; committed v10, waited 18 ms for resources
+     280.1  succeeded          q08.s0   W1   1  success; committed v11, waited 18 ms for resources
+     303.6  succeeded          q09.s0   W0   1  success; committed v12, waited 33 ms for resources
+     323.6  succeeded          q11.s0   W3   1  success; committed v13, waited 25 ms for resources
+     323.7  join                                every task terminal; aggregating
+
+TASK TABLE (owner = worker that ran the attempt that counted):
+  task     state      owner att    ready    start      end   wait  commit  history
+  q00.s0   succeeded  W1      1      1.5     85.9    167.0    0.0      v4  pending > ready > running > succeeded
+  q01.s0   succeeded  W1      1      1.6      2.7     85.2    0.0      v2  pending > ready > running > succeeded
+  q02.s0   succeeded  W0      1      1.7      2.5     51.0    0.0      v1  pending > ready > running > succeeded
+  q03.s0   succeeded  W2      1      1.7      2.9    131.8   52.2      v3  pending > ready > running > succeeded
+  q04.s0   succeeded  W1      1      1.7    167.7    215.5    1.0      v7  pending > ready > running > succeeded
+  q05.s0   succeeded  W3      1      1.7    190.6    247.7    0.0      v9  pending > ready > running > succeeded
+  q06.s0   succeeded  W2      1      1.7    199.2    263.6   18.1     v10  pending > ready > running > succeeded
+  q08.s0   succeeded  W1      1      1.7    215.8    280.0   17.6     v11  pending > ready > running > succeeded
+  q08.s1   succeeded  W3      1      1.7      3.2    189.0   99.0      v5  pending > ready > running > succeeded
+  q09.s0   succeeded  W0      1      1.8    216.9    303.4   32.9     v12  pending > ready > running > succeeded
+  q10.s0   succeeded  W0      1      1.8     51.5    216.4  108.0      v8  pending > ready > running > succeeded
+  q11.s0   succeeded  W3      1      1.8    248.1    323.5   25.1     v13  pending > ready > running > succeeded
+  q02.s1   succeeded  W2      1     51.2    134.7    198.9    1.9      v6  pending > ready > running > succeeded
+
+HAZARDS (Project 16 hazard unit, 10):
+  H-001 data       raw_pending_producer q02.s1       q02.s0         -> forward            51.2 ms  q02.s1 needs q02.s0's result; operands forwarded f
+  H-002 structural resource_busy        q03.s0@1     file_stats_tool -> stall              52.2 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-003 structural resource_busy        q08.s1@1     file_stats_tool -> stall              99.0 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-004 structural resource_busy        q10.s0@1     file_stats_tool -> stall             108.0 ms  file_stats_tool at capacity 1 (1 in use, held by q
+  H-005 structural resource_busy        q02.s1@1     student_db     -> stall               1.9 ms  student_db at capacity 1 (1 in use, held by q00.s0
+  H-006 structural resource_busy        q04.s0@1     student_db     -> stall               1.0 ms  student_db at capacity 1 (1 in use, held by q02.s1
+  H-007 structural resource_busy        q06.s0@1     student_db     -> stall              18.1 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-008 structural resource_busy        q08.s0@1     student_db     -> stall              17.6 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-009 structural resource_busy        q09.s0@1     student_db     -> stall              32.9 ms  student_db at capacity 1 (1 in use, held by q05.s0
+  H-010 structural resource_busy        q11.s0@1     student_db     -> stall              25.1 ms  student_db at capacity 1 (1 in use, held by q08.s0
+
+FINAL JOINED STATE: status complete
+  q00 answered             COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade 
+  q01 answered             samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter
+  q02 answered             samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found C
+  q03 answered             samples/clamp.c: 10 lines, 36 words, 196 characters, 196 bytes (counted by the C tool)
+  q04 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra
+  q05 answered             CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)
+  q06 answered             MATH150 Calculus I, 4 credits, Prof. Johnson
+  q07 needs_clarification  Which student or course do you mean? Give a student email or name, or a course code such as COMPE475.
+  q08 answered             5 courses: COMPE475 Microprocessors; CS101 Introduction to Programming; CS201 Data Structures; MATH150 Calculus I; MATH210 Linear Algebra || samples/n
+  q09 answered             MATH210 Linear Algebra: 2 enrolled: David Wilson (david@sdsu.edu, grade B+); Eve Martinez (eve@sdsu.edu, grade A)
+  q10 answered             samples/enrollment_check.py: 16 lines, 75 words, 545 characters, 545 bytes (counted by the C tool) | samples/enrollment_check.py: 16 lines, 2 function
+  q11 answered             5 student(s): Alice Johnson (alice@sdsu.edu, GPA 3.8); Bob Smith (bob@sdsu.edu, GPA 3.5); Carol Davis (carol@sdsu.edu, GPA 3.9); David Wilson (david@s
+  shared state counters: {'files_analyzed': 5, 'records_read': 29, 'references_found': 6, 'tasks_committed': 13}
+  facts: 13 keys, e.g. course:COMPE475={'enrolled': 3, 'exists': True, 'name': 'Microprocessors', 'referenced_by': ['enrollment_check.py']}; course:CS101={'enrolled': 2, 'exists': True, 'name': 'Introduction to Programming', 'referenced_by': ['enrollment_check.py']}; course:CS201={'exists': True, 'name': 'Data Structures'}
+  reducer decisions: 7 conflicting updates, e.g. {'key': 'course:COMPE475', 'field': 'exists', 'values': [('q00.s0', 'True'), ('q02.s0', 'None')], 'winner': 'q00.s0'}
+
+METRICS: makespan 323.7 ms, throughput 40.17 tasks/s, max running 4/4, utilization 0.889, resource wait 355.8 ms, blackboard lock wait 0.013 ms
+  per worker busy ms: {'W0': 299.8, 'W1': 275.3, 'W2': 257.2, 'W3': 318.1}
+
+INVARIANTS:
+  ok  every_task_terminal_once: Counter({'succeeded': 13})
+  ok  commit_at_most_once: duplicates: none
+  ok  no_commit_from_revoked_attempt: committed but not succeeded: none
+  ok  only_ready_tasks_ran: started before producer commit: none
+  ok  concurrency_bound: max 4 running, bound 4
+  ok  resources_released_capacity_kept: held none, over none
+  ok  credits_returned: 4/4 free, outstanding none
+  ok  no_lost_update: counters vs commits: lost none
+  ok  every_hazard_resolved: unresolved none
+  ok  no_illegal_transition: none
+
+DIGEST b2a3db2aea02a18bdf762a95d9a24c2d9cea1363d02cd16c8309fcd7392ce653

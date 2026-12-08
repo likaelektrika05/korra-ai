@@ -1,0 +1,37 @@
+﻿
+==============================================================================
+  INTEGRATED SCENARIO MATRIX (20 scenarios x 3 runs; writes evidence\coord_report.md)
+  2026-12-03 22:52:08  (Docker)
+==============================================================================
+PS> korra-coord scenarios --repeat 3
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-03abb59b3a7b Creating 
+ Container surguladze_lia_project17-korra-run-03abb59b3a7b Created 
+Project 17 coordination scenarios (3 run(s) each)
+------------------------------------------------------------------------------
+M01 [S1] PASS  task graph decomposition  (3 run(s), 37 ms)
+M02 [S1] PASS  dependency cycle refused  (3 run(s), 42 ms)
+M03 [S2] PASS  only ready tasks; bounded concurrency  (3 run(s), 1626 ms)
+M04 [S2] PASS  independent tasks run in parallel  (3 run(s), 4318 ms)
+M05 [S2] PASS  critical-path-first priority  (3 run(s), 3053 ms)
+M06 [S2] PASS  task state and ownership  (3 run(s), 1456 ms)
+M07 [S2] PASS  failure isolation (policy isolate)  (3 run(s), 1334 ms)
+M08 [S2] PASS  failure propagation (policy fail_fast)  (3 run(s), 270 ms)
+M09 [S2] PASS  transient failure retried  (3 run(s), 1649 ms)
+M10 [S2] PASS  timeout: revoke, skip dependents, refuse late result  (3 run(s), 2369 ms)
+M11 [S2] PASS  job cancellation in flight  (3 run(s), 944 ms)
+M12 [S3] PASS  race: lost update without the lock  (3 run(s), 1963 ms)
+M13 [S3] PASS  duplicate completion refused  (3 run(s), 1469 ms)
+M14 [S3] PASS  conflicting updates: deterministic reducer  (3 run(s), 5283 ms)
+M15 [S3] PASS  shared service contention (student_db)  (3 run(s), 1525 ms)
+M16 [S3] PASS  deadlock: naive lock order vs global order  (3 run(s), 3733 ms)
+M17 [S3] PASS  no stale read of a producer  (3 run(s), 1495 ms)
+M18 [S3] PASS  Project 16 hazard controls preserved  (3 run(s), 2122 ms)
+M19 [S4] PASS  deterministic aggregate (N, backend, order)  (3 run(s), 15379 ms)
+M20 [S4] PASS  partial failure + timeout in the aggregate  (3 run(s), 5317 ms)
+------------------------------------------------------------------------------
+RESULT: 20/20 scenarios passed
+Wrote evidence/coord_report.md, evidence/coord_results.json
+(exit 0)

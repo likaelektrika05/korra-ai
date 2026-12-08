@@ -1,0 +1,17 @@
+﻿
+==============================================================================
+  S2: STRUCTURAL HAZARDS (detect before access, stall oldest-first, schedule around, timeout)
+  2026-11-19 19:34:55  (Docker)
+==============================================================================
+PS> korra-pipe hazards --only System.Object[] --repeat 1 --verbose
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-09cc71671242 Creating 
+ Container surguladze_lia_project16-korra-run-09cc71671242 Created 
+usage: korra-pipe [-h]
+                  {ask,hazards,hazard-eval,batch,compare,validate,coordination,export-schemas,mp,legacy}
+                  ...
+korra-pipe: error: unrecognized arguments: H02 H03 H04 H05
+System.Management.Automation.RemoteException
+(exit 2)

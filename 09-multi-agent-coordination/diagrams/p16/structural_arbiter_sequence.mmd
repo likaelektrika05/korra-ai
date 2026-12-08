@@ -1,0 +1,15 @@
+%% Project 16: structural hazard - two requests want student_db (capacity 1), scenario H01
+sequenceDiagram
+    participant A as Q-H01A/S4/w0
+    participant RM as resource arbiter
+    participant HU as hazard unit
+    participant B as Q-H01B/S4/w0
+    A->>RM: claim student_db
+    RM-->>A: granted (1/1 in use)
+    B->>RM: claim student_db
+    RM->>HU: DETECT structural/resource_busy<br/>(holder A) BEFORE any access
+    RM-->>B: stall (waiting list ordered by seq)
+    A->>RM: release student_db
+    RM-->>B: granted (oldest waiter first)
+    RM->>HU: resolve: stall, cost = waited ms
+    B->>RM: release

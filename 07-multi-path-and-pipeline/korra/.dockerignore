@@ -1,0 +1,10 @@
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+tools/*.o
+tools/file_stats
+tools/file_stats.exe
+tools/test_file_stats
+tools/test_file_stats.exe

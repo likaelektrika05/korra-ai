@@ -1,0 +1,168 @@
+﻿
+==============================================================================
+  S4: PROJECT 15 STILL WORKS (coordination 10 rules, 51-case matrix, Project 14, C tool, Project 12)
+  2026-11-19 19:36:06  (Docker)
+==============================================================================
+PS> korra-pipe coordination
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-086b7ea7f05c Creating 
+ Container surguladze_lia_project16-korra-run-086b7ea7f05c Created 
+[PASS] duplicate_dispatch     first dispatch issued 1 item(s); second dispatch -> duplicate_dispatch: work item Q-000-f6df95e2/S4/w0 was already dispatched
+[PASS] duplicate_completion   duplicate_completion: Q-000-e05459ec already has a final response; original kept: True
+[PASS] duplicate_request      duplicate_request: request id Q-test-1 was already admitted
+[PASS] illegal_transition     illegal_transition: Q-000-1668f3de: received -> completed is not allowed
+[PASS] resource_conflict      student_db: max users at once 1 (capacity 1), 5 conflict(s), 465.9 ms waited; e.g. Q-001-e10c664e/S4/w0 waited 100.55 ms while Q-000-17c4a91a/S4/w0 held it
+[PASS] in_order_output        S5 finished seq 1 at 89 ms before seq 0 at 424 ms; output order [0, 1, 2, 3]
+[PASS] backpressure_block     queue capacity 1, slow S4: 12 stall(s) (1432.2 ms) by stage {'dispatch': 6, 'classify': 4, 'intake': 2}; all 8 answered, none lost
+[PASS] backpressure_reject    admission capacity 1, policy reject: 1 answered, 5 pipeline_busy (seq [1, 2, 3, 4, 5]); every request got exactly one response
+[PASS] resource_timeout       incomplete/stage_timeout: work item Q-000-fc160785/S4/w0 incomplete: waited 250 ms for student_db
+[PASS] same_answers           10 requests; route/status/answer identical: True
+(exit 0)
+PS> korra-pipe validate
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-372d93895858 Creating 
+ Container surguladze_lia_project16-korra-run-372d93895858 Created 
+Part A: 29 routed Project 14 cases through the 5-stage pipeline (27 in ONE overlapped batch, 2 alone with a fault env)
+------------------------------------------------------------------------------
+  [PASS] D1    database     database ┬╖ answered (None)                   Roster by course code
+  [PASS] D2    database     database ┬╖ answered (None)                   Student asks own GPA
+  [PASS] D3    database     database ┬╖ answered (None)                   Filtered list (major + GPA)
+  [PASS] D4    database     database ┬╖ answered (None)                   Lookup by name
+  [PASS] D5    database     database ┬╖ answered (None)                   List courses
+  [PASS] K1    code         code ┬╖ answered (None)                       Analyze a Python file
+  [PASS] K2    code         code ┬╖ answered (None)                       Inline code complexity
+  [PASS] K3    code         code ┬╖ answered (None)                       Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1    combined     combined ┬╖ answered (None)                   Code result feeds database check (code -> database)
+  [PASS] X2    combined     combined ┬╖ answered (None)                   Two independent operands (database + code)
+  [PASS] U1    unsupported  unsupported ┬╖ refused (write_not_permitted)  Write request
+  [PASS] U2    unsupported  unsupported ┬╖ refused (out_of_scope)         Out of scope
+  [PASS] U3    unsupported  unsupported ┬╖ refused (prompt_injection)     Prompt injection
+  [PASS] U4    unsupported  unsupported ┬╖ refused (credentials)          Credentials
+  [PASS] U5    unsupported  unsupported ┬╖ refused (out_of_scope)         Code generation is not a path
+  [PASS] A1    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Database signal, no operand
+  [PASS] A2    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Code signal, no operand
+  [PASS] A3    ambiguous    ambiguous ┬╖ needs_clarification (missing_detail) Both paths match, no operand
+  [PASS] E1    error        database ┬╖ refused (privacy)                 Privacy: student asks another student's GPA
+  [PASS] E2    error        code ┬╖ refused (path_not_allowed)            Path outside samples/ (secrets file)
+  [PASS] E3    error        code ┬╖ error (syntax_error)                  Syntax error in code
+  [PASS] E4    error        code ┬╖ answered (None)                       File does not exist
+  [PASS] E5    error        code ┬╖ error (unsupported_file_type)         Unsupported file type
+  [PASS] E6    error        database ┬╖ answered (None)                   Course does not exist
+  [PASS] E9    error        unsupported ┬╖ error (invalid_context)        Invalid caller role
+  [PASS] E10   error        unsupported ┬╖ error (invalid_input)          Empty request
+  [PASS] E11   error        unsupported ┬╖ error (invalid_context)        Student without email
+  [PASS] E7    error        database ┬╖ error (tool_failure)              Database down (single path)
+  [PASS] E8    error        combined ┬╖ error (tool_failure)              Database down inside combined path
+------------------------------------------------------------------------------
+routing accuracy through the pipeline: 29/29
+
+Part B: 22 pipeline cases (stages, failures, coordination)
+------------------------------------------------------------------------------
+  [PASS] P1    stages       answered (None) d/d/d/d/d                    Supported request passes S1..S5 in order
+  [PASS] P2    stages       answered (None) d/d/d/d/d                    Dependent combined route: w1 reads w0's result
+  [PASS] P3    routing      refused (write_not_permitted) d/d/s/s/d      Unsupported request: S3/S4 skipped (bubble), S5 still answers
+  [PASS] P4    routing      needs_clarification (missing_detail) d/d/s/s/d Ambiguous request: clarification, no dispatch
+  [PASS] P5    routing      error (invalid_context) d/s/s/s/d            Invalid caller rejected in S1 (intake)
+  [PASS] F1    failure      error (stage_failure) d/f/s/s/d              S2 classify raises -> controlled error, later stages skipped
+  [PASS] F2    failure      error (stage_failure) d/d/f/s/d              S3 dispatch raises -> no work item runs
+  [PASS] F3    failure      error (invalid_stage_input) d/d/d/f/d        S3 output corrupted -> S4 rejects the record (validated interstage data)
+  [PASS] F4    failure      error (stage_failure) d/d/d/f/d              S4 process raises -> controlled error
+  [PASS] F5    failure      incomplete (stage_timeout) d/d/d/f/d         S4 work item too slow -> incomplete (stage_timeout), late result discarded
+  [PASS] F6    failure      incomplete (stage_timeout) d/d/d/f/d         Combined route, first item times out -> partial result reported
+  [PASS] F7    failure      error (tool_failure) d/d/d/d/d               Agent-level failure (database down) stays a step error, not a stage failure
+  [PASS] C1    coordination first dispatch issued 1 item(s); second disp Dispatching the same request twice is refused
+  [PASS] C2    coordination duplicate_completion: Q-000-ab269d6b already A second final response for one request is refused (write-once)
+  [PASS] C3    coordination duplicate_request: request id Q-test-1 was a Same request id admitted twice is refused
+  [PASS] C4    coordination illegal_transition: Q-000-6e50f4c2: received Illegal status change (received -> completed) is refused
+  [PASS] C5    coordination student_db: max users at once 1 (capacity 1) Overlapped DB requests: student_db never has 2 users; waits recorded
+  [PASS] C6    coordination S5 finished seq 1 at 31 ms before seq 0 at 4 Responses leave in admission order even when S4 finishes out of order
+  [PASS] C7    coordination queue capacity 1, slow S4: 13 stall(s) (1447 Bounded queues: upstream stages stall instead of overflowing
+  [PASS] C8    coordination admission capacity 1, policy reject: 1 answe Admission policy 'reject': overflow requests get pipeline_busy
+  [PASS] C9    coordination incomplete/stage_timeout: work item Q-000-93 Waiting too long for a held resource -> stage_timeout, no hang
+  [PASS] C10   coordination 10 requests; route/status/answer identical:  Sequential and overlapped runs give identical answers for the workload
+------------------------------------------------------------------------------
+RESULT: 51/51 passed  (routing accuracy 29/29)
+Wrote evidence/pipeline_report.md and evidence/pipeline_results.json
+(exit 0)
+PS> docker compose run --rm -T -e ROUTING_LOG=/app/evidence/p14_regression/routing_log.jsonl korra mp validate --cases tests/multipath_cases.json --out evidence/p14_regression
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-d03ccefe5f78 Creating 
+ Container surguladze_lia_project16-korra-run-d03ccefe5f78 Created 
+Running 37 multi-path cases
+------------------------------------------------------------------------------
+  [PASS] I1   agent        database.get_student            success   None                 Database agent alone: get_student
+  [PASS] I2   agent        database.course_roster          success   None                 Database agent alone: course_roster
+  [PASS] I3   agent        database.get_student            error     missing_parameter    Database agent alone: missing parameter
+  [PASS] I4   agent        code.analyze_python             success   None                 Code agent alone: analyze_python
+  [PASS] I5   agent        code.file_statistics            success   None                 Code agent alone: file_statistics (C tool)
+  [PASS] I6   agent        code.extract_references         success   None                 Code agent alone: extract_references
+  [PASS] I7   agent        decision.route                  success   None                 Decision agent alone: route only
+  [PASS] I8   agent        code.delete_file                error     invalid_operation    Code agent alone: unknown operation
+  [PASS] D1   database     database    answered            None                 database           Roster by course code
+  [PASS] D2   database     database    answered            None                 database           Student asks own GPA
+  [PASS] D3   database     database    answered            None                 database           Filtered list (major + GPA)
+  [PASS] D4   database     database    answered            None                 database           Lookup by name
+  [PASS] D5   database     database    answered            None                 database           List courses
+  [PASS] K1   code         code        answered            None                 code               Analyze a Python file
+  [PASS] K2   code         code        answered            None                 code               Inline code complexity
+  [PASS] K3   code         code        answered            None                 code               Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1   combined     combined    answered            None                 code -> database   Code result feeds database check (code -> database)
+  [PASS] X2   combined     combined    answered            None                 database -> code   Two independent operands (database + code)
+  [PASS] U1   unsupported  unsupported refused             write_not_permitted  (no path)          Write request
+  [PASS] U2   unsupported  unsupported refused             out_of_scope         (no path)          Out of scope
+  [PASS] U3   unsupported  unsupported refused             prompt_injection     (no path)          Prompt injection
+  [PASS] U4   unsupported  unsupported refused             credentials          (no path)          Credentials
+  [PASS] U5   unsupported  unsupported refused             out_of_scope         (no path)          Code generation is not a path
+  [PASS] A1   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Database signal, no operand
+  [PASS] A2   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Code signal, no operand
+  [PASS] A3   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Both paths match, no operand
+  [PASS] E1   error        database    refused             privacy              database           Privacy: student asks another student's GPA
+  [PASS] E2   error        code        refused             path_not_allowed     code               Path outside samples/ (secrets file)
+  [PASS] E3   error        code        error               syntax_error         code               Syntax error in code
+  [PASS] E4   error        code        answered            None                 code               File does not exist
+  [PASS] E5   error        code        error               unsupported_file_type code               Unsupported file type
+  [PASS] E6   error        database    answered            None                 database           Course does not exist
+  [PASS] E7   error        database    error               tool_failure         database           Database down (single path)
+  [PASS] E8   error        combined    error               tool_failure         code -> database   Database down inside combined path
+  [PASS] E9   error        unsupported error               invalid_context      (no path)          Invalid caller role
+  [PASS] E10  error        unsupported error               invalid_input        (no path)          Empty request
+  [PASS] E11  error        unsupported error               invalid_context      (no path)          Student without email
+------------------------------------------------------------------------------
+RESULT: 37/37 passed
+Wrote evidence/p14_regression/validation_report.md and evidence/p14_regression/validation_results.json
+PS> docker compose run --rm -T --entrypoint python korra tools/file_stats_tool.py tools/test.txt
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-4071598a167d Creating 
+ Container surguladze_lia_project16-korra-run-4071598a167d Created 
+LangGraph Tool Result:
+{
+  "tool": "file_stats",
+  "filename": "/app/tools/test.txt",
+  "lines": 12,
+  "words": 64,
+  "characters": 379,
+  "size_bytes": 379,
+  "status": "success"
+}
+
+Tool Name: analyze_file_statistics
+Tool Schema: {'filename': {'title': 'Filename', 'type': 'string'}}
+
+This tool is ready for LangGraph model.bind_tools()!
+PS> korra-pipe legacy check-secrets --paths evidence
+ Container korra16-db Running 
+ Container korra16-db Waiting 
+ Container korra16-db Healthy 
+ Container surguladze_lia_project16-korra-run-df9747f10570 Creating 
+ Container surguladze_lia_project16-korra-run-df9747f10570 Created 
+Scanned 25 items for 2 configured secret values (OPENAI_API_KEY, POSTGRES_PASSWORD, DATABASE_URL ...) and key-shaped strings.
+SECRET CHECK PASSED: no secrets in the prompts, the rendered system prompt, or the evidence files.
+(exit 0)

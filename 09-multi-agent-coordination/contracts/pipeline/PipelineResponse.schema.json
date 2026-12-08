@@ -1,0 +1,643 @@
+{
+  "$defs": {
+    "AgentError": {
+      "description": "ERROR contract: identical for every path. Never contains secrets or stack traces.",
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "AgentError",
+      "type": "object"
+    },
+    "AgentResult": {
+      "description": "OUTPUT contract: identical for every path.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "path": {
+          "enum": [
+            "database",
+            "code",
+            "decision"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "not_found",
+            "refused",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "elapsed_ms": {
+          "default": 0.0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "reused_component": {
+          "default": "",
+          "description": "Earlier Korra component this step called",
+          "title": "Reused Component",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "step",
+        "path",
+        "operation",
+        "status"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    },
+    "HazardEvent": {
+      "description": "One detected hazard: the condition, when it was seen, and how it was resolved.",
+      "properties": {
+        "hazard_id": {
+          "title": "Hazard Id",
+          "type": "string"
+        },
+        "hazard_class": {
+          "enum": [
+            "structural",
+            "data",
+            "control"
+          ],
+          "title": "Hazard Class",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "resource_busy",
+            "raw_pending_producer",
+            "producer_failed",
+            "route_unresolved",
+            "decision_failed",
+            "route_changed",
+            "request_cancelled",
+            "stale_result"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "intake",
+            "classify",
+            "dispatch",
+            "process",
+            "synthesize"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "epoch": {
+          "default": 0,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "work_item": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work Item"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource"
+        },
+        "other": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Other"
+        },
+        "detected_ms": {
+          "title": "Detected Ms",
+          "type": "number"
+        },
+        "resolved_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved Ms"
+        },
+        "resolution": {
+          "default": "pending",
+          "enum": [
+            "stall",
+            "forward",
+            "stall_then_forward",
+            "stall_until_commit",
+            "squash_consumer",
+            "no_dispatch",
+            "retry",
+            "retry_exhausted",
+            "reroute",
+            "flush_reroute",
+            "flush_cancel",
+            "discard",
+            "timeout_release",
+            "pending"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "cost_ms": {
+          "default": 0.0,
+          "title": "Cost Ms",
+          "type": "number"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hazard_id",
+        "hazard_class",
+        "kind",
+        "priority",
+        "request_id",
+        "stage",
+        "detected_ms"
+      ],
+      "title": "HazardEvent",
+      "type": "object"
+    },
+    "PipelineTrace": {
+      "properties": {
+        "request_status": {
+          "enum": [
+            "received",
+            "validated",
+            "classified",
+            "dispatched",
+            "processed",
+            "completed",
+            "rejected",
+            "failed",
+            "redirected",
+            "cancelled"
+          ],
+          "title": "Request Status",
+          "type": "string"
+        },
+        "status_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Status History",
+          "type": "array"
+        },
+        "stages": {
+          "items": {
+            "$ref": "#/$defs/StageEvent"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "resource_waits": {
+          "items": {
+            "$ref": "#/$defs/ResourceWait"
+          },
+          "title": "Resource Waits",
+          "type": "array"
+        },
+        "failed_stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StageFailure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "latency_ms": {
+          "default": 0.0,
+          "title": "Latency Ms",
+          "type": "number"
+        },
+        "mode": {
+          "default": "sequential",
+          "enum": [
+            "sequential",
+            "overlapped"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "path_epoch": {
+          "default": 0,
+          "title": "Path Epoch",
+          "type": "integer"
+        },
+        "hazards": {
+          "items": {
+            "$ref": "#/$defs/HazardEvent"
+          },
+          "title": "Hazards",
+          "type": "array"
+        },
+        "squashed_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Squashed Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_status",
+        "status_history",
+        "stages"
+      ],
+      "title": "PipelineTrace",
+      "type": "object"
+    },
+    "ResourceWait": {
+      "description": "A structural conflict: a work item had to wait for a shared resource.",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "work_item": {
+          "title": "Work Item",
+          "type": "string"
+        },
+        "resource": {
+          "enum": [
+            "student_db",
+            "file_stats_tool",
+            "samples_store",
+            "routing_log"
+          ],
+          "title": "Resource",
+          "type": "string"
+        },
+        "waited_ms": {
+          "title": "Waited Ms",
+          "type": "number"
+        },
+        "holder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Holder"
+        }
+      },
+      "required": [
+        "request_id",
+        "work_item",
+        "resource",
+        "waited_ms"
+      ],
+      "title": "ResourceWait",
+      "type": "object"
+    },
+    "StageEvent": {
+      "description": "One row of the stage trace (the pipeline timing diagram is drawn from these).",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "stage_instance": {
+          "title": "Stage Instance",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "intake",
+            "classify",
+            "dispatch",
+            "process",
+            "synthesize"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "done",
+            "skipped",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "start_ms": {
+          "title": "Start Ms",
+          "type": "number"
+        },
+        "end_ms": {
+          "title": "End Ms",
+          "type": "number"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "stage_instance",
+        "stage",
+        "status",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "StageEvent",
+      "type": "object"
+    },
+    "StageFailure": {
+      "properties": {
+        "stage": {
+          "enum": [
+            "intake",
+            "classify",
+            "dispatch",
+            "process",
+            "synthesize"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed",
+            "stage_failure",
+            "stage_timeout",
+            "invalid_stage_input",
+            "duplicate_dispatch",
+            "duplicate_request",
+            "pipeline_busy",
+            "cancelled",
+            "decision_failed"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "code",
+        "message"
+      ],
+      "title": "StageFailure",
+      "type": "object"
+    }
+  },
+  "description": "FINAL response: every admitted request ends with exactly one of these.",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "seq": {
+      "title": "Seq",
+      "type": "integer"
+    },
+    "route": {
+      "enum": [
+        "database",
+        "code",
+        "combined",
+        "unsupported",
+        "ambiguous"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "answered",
+        "refused",
+        "needs_clarification",
+        "error",
+        "incomplete",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answer": {
+      "maxLength": 3000,
+      "title": "Answer",
+      "type": "string"
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed",
+            "stage_failure",
+            "stage_timeout",
+            "invalid_stage_input",
+            "duplicate_dispatch",
+            "duplicate_request",
+            "pipeline_busy",
+            "cancelled",
+            "decision_failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason Code"
+    },
+    "paths_used": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Paths Used",
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/AgentResult"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "routing": {
+      "additionalProperties": true,
+      "title": "Routing",
+      "type": "object"
+    },
+    "guard_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guard Flags",
+      "type": "array"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/PipelineTrace"
+    }
+  },
+  "required": [
+    "request_id",
+    "seq",
+    "route",
+    "status",
+    "answer",
+    "pipeline"
+  ],
+  "title": "PipelineResponse",
+  "type": "object"
+}

@@ -1,0 +1,539 @@
+[
+  {
+    "id": "H01",
+    "class": "structural",
+    "title": "student_db busy: second request stalls until the holder releases",
+    "passed": true,
+    "checks": [
+      {
+        "check": "detected",
+        "ok": true,
+        "detail": "Q-H01B: structural/resource_busy -> H-001 stall (28 ms) (expected stall)"
+      },
+      {
+        "check": "before",
+        "ok": true,
+        "detail": "Q-H01B: resource_busy detected at 34.1 ms <= 'granted:Q-H01B/S4/w0:student_db' at 62.4 ms"
+      },
+      {
+        "check": "before",
+        "ok": true,
+        "detail": "Q-H01B: resource_busy detected at 34.1 ms <= 'released:Q-H01A/S4/w0:student_db' at 62.2 ms"
+      },
+      {
+        "check": "correct",
+        "ok": true,
+        "detail": "Q-H01A: database/answered == reference for \"Who is enrolled in COMPE475?\""
+      },
+      {
+        "check": "correct",
+        "ok": true,
+        "detail": "Q-H01B: database/answered == reference for \"Who is enrolled in CS101?\""
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "resources_released: in use after the batch: none"
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "every_item_ends_once: issued 2, finished 2, squashed 0, both none, neither none"
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "all 7 recovery invariants hold"
+      },
+      {
+        "check": "deterministic",
+        "ok": true,
+        "detail": "1 run(s), identical hazard signature: True"
+      }
+    ],
+    "hazards": [
+      {
+        "hazard_id": "H-001",
+        "hazard_class": "structural",
+        "kind": "resource_busy",
+        "priority": 3,
+        "request_id": "Q-H01B",
+        "stage": "process",
+        "epoch": 0,
+        "work_item": "Q-H01B/S4/w0",
+        "resource": "student_db",
+        "other": "Q-H01A/S4/w0",
+        "detected_ms": 34.08,
+        "resolved_ms": 62.39,
+        "resolution": "stall",
+        "cost_ms": 28.14,
+        "note": "student_db at capacity 1 (1 in use, held by Q-H01A/S4/w0); granted after 28 ms (oldest first)"
+      }
+    ],
+    "responses": [
+      {
+        "request_id": "Q-H01A",
+        "status": "answered",
+        "route": "database",
+        "epoch": 0,
+        "history": [
+          "received",
+          "validated",
+          "classified",
+          "dispatched",
+          "processed",
+          "completed"
+        ],
+        "answer": "COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade B+); Carol Davis (carol@sdsu.edu, grade A)",
+        "stages": [
+          {
+            "request_id": "Q-H01A",
+            "stage_instance": "Q-H01A/S1",
+            "stage": "intake",
+            "status": "done",
+            "start_ms": 1.29,
+            "end_ms": 1.53,
+            "note": "validated"
+          },
+          {
+            "request_id": "Q-H01A",
+            "stage_instance": "Q-H01A/S2",
+            "stage": "classify",
+            "status": "done",
+            "start_ms": 1.7,
+            "end_ms": 2.03,
+            "note": "database (D1 database_only)"
+          },
+          {
+            "request_id": "Q-H01A",
+            "stage_instance": "Q-H01A/S3",
+            "stage": "dispatch",
+            "status": "done",
+            "start_ms": 2.32,
+            "end_ms": 2.52,
+            "note": "1 work item(s)"
+          },
+          {
+            "request_id": "Q-H01A",
+            "stage_instance": "Q-H01A/S4",
+            "stage": "process",
+            "status": "done",
+            "start_ms": 2.83,
+            "end_ms": 63.34,
+            "note": "no hazard"
+          },
+          {
+            "request_id": "Q-H01A",
+            "stage_instance": "Q-H01A/S5",
+            "stage": "synthesize",
+            "status": "done",
+            "start_ms": 63.59,
+            "end_ms": 63.85,
+            "note": "answered"
+          }
+        ]
+      },
+      {
+        "request_id": "Q-H01B",
+        "status": "answered",
+        "route": "database",
+        "epoch": 0,
+        "history": [
+          "received",
+          "validated",
+          "classified",
+          "dispatched",
+          "processed",
+          "completed"
+        ],
+        "answer": "CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@sdsu.edu, grade B)",
+        "stages": [
+          {
+            "request_id": "Q-H01B",
+            "stage_instance": "Q-H01B/S1",
+            "stage": "intake",
+            "status": "done",
+            "start_ms": 1.56,
+            "end_ms": 1.65,
+            "note": "validated"
+          },
+          {
+            "request_id": "Q-H01B",
+            "stage_instance": "Q-H01B/S2",
+            "stage": "classify",
+            "status": "done",
+            "start_ms": 2.07,
+            "end_ms": 2.19,
+            "note": "database (D1 database_only)"
+          },
+          {
+            "request_id": "Q-H01B",
+            "stage_instance": "Q-H01B/S3",
+            "stage": "dispatch",
+            "status": "done",
+            "start_ms": 2.55,
+            "end_ms": 2.72,
+            "note": "1 work item(s)"
+          },
+          {
+            "request_id": "Q-H01B",
+            "stage_instance": "Q-H01B/S4",
+            "stage": "process",
+            "status": "done",
+            "start_ms": 3.05,
+            "end_ms": 77.39,
+            "note": "waited 28 ms for student_db"
+          },
+          {
+            "request_id": "Q-H01B",
+            "stage_instance": "Q-H01B/S5",
+            "stage": "synthesize",
+            "status": "done",
+            "start_ms": 77.54,
+            "end_ms": 77.77,
+            "note": "answered"
+          }
+        ]
+      }
+    ],
+    "actions": [],
+    "invariants": {
+      "resources_released": [
+        true,
+        "in use after the batch: none"
+      ],
+      "capacity_never_exceeded": [
+        true,
+        "max in use {'student_db': 1, 'file_stats_tool': 0, 'samples_store': 0, 'routing_log': 0}"
+      ],
+      "scoreboard_empty": [
+        true,
+        "pending producers: none"
+      ],
+      "every_item_ends_once": [
+        true,
+        "issued 2, finished 2, squashed 0, both none, neither none"
+      ],
+      "one_response_per_request": [
+        true,
+        "2 responses for 2 requests"
+      ],
+      "no_stale_result_in_answer": [
+        true,
+        "stale results used: none"
+      ],
+      "every_hazard_resolved": [
+        true,
+        "unresolved: none"
+      ]
+    },
+    "metrics": {
+      "mode": "overlapped",
+      "requests": 2,
+      "makespan_ms": 77.9,
+      "throughput_rps": 25.67,
+      "latency_ms": {
+        "mean": 69.6,
+        "min": 62.7,
+        "max": 76.6
+      },
+      "stage_avg_ms": {
+        "intake": 0.2,
+        "classify": 0.2,
+        "dispatch": 0.2,
+        "process": 67.4,
+        "synthesize": 0.2
+      },
+      "statuses": {
+        "answered": 2
+      },
+      "resources": {
+        "student_db": {
+          "capacity": 1,
+          "uses": 2,
+          "max_in_use": 1,
+          "conflicts": 1,
+          "total_wait_ms": 28.1
+        },
+        "file_stats_tool": {
+          "capacity": 1,
+          "uses": 0,
+          "max_in_use": 0,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        },
+        "samples_store": {
+          "capacity": 2,
+          "uses": 0,
+          "max_in_use": 0,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        },
+        "routing_log": {
+          "capacity": 1,
+          "uses": 0,
+          "max_in_use": 0,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        }
+      },
+      "stalls": 0,
+      "stall_ms": 0,
+      "output_order": [
+        0,
+        1
+      ],
+      "hazards": {
+        "total": 1,
+        "by_class": {
+          "structural": 1
+        },
+        "by_kind": {
+          "resource_busy": 1
+        },
+        "by_resolution": {
+          "stall": 1
+        },
+        "cost_ms_by_class": {
+          "structural": 28.1
+        },
+        "squashed_items": 0,
+        "decision_retries": 0
+      },
+      "redirects": 0,
+      "invariants_ok": true
+    }
+  },
+  {
+    "id": "H08",
+    "class": "data",
+    "title": "forwarding ON, same write-back delay: the consumer starts before the commit",
+    "passed": true,
+    "checks": [
+      {
+        "check": "detected",
+        "ok": true,
+        "detail": "Q-H08: data/raw_pending_producer -> H-001 stall_then_forward (85 ms) (expected stall_then_forward)"
+      },
+      {
+        "check": "order",
+        "ok": true,
+        "detail": "'granted:Q-H08/S4/w1:student_db' at 91.35 ms before 'committed:Q-H08/S4/w0' at 150.58 ms"
+      },
+      {
+        "check": "correct",
+        "ok": true,
+        "detail": "Q-H08: combined/answered == reference for \"Check whether the courses and emails in \""
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "resources_released: in use after the batch: none"
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "every_item_ends_once: issued 2, finished 2, squashed 0, both none, neither none"
+      },
+      {
+        "check": "recovered",
+        "ok": true,
+        "detail": "all 7 recovery invariants hold"
+      },
+      {
+        "check": "deterministic",
+        "ok": true,
+        "detail": "1 run(s), identical hazard signature: True"
+      }
+    ],
+    "hazards": [
+      {
+        "hazard_id": "H-001",
+        "hazard_class": "data",
+        "kind": "raw_pending_producer",
+        "priority": 2,
+        "request_id": "Q-H08",
+        "stage": "process",
+        "epoch": 0,
+        "work_item": "Q-H08/S4/w1",
+        "resource": null,
+        "other": "Q-H08/S4/w0",
+        "detected_ms": 5.03,
+        "resolved_ms": 90.57,
+        "resolution": "stall_then_forward",
+        "cost_ms": 85.48,
+        "note": "Q-H08/S4/w1 reads course_codes/emails written by Q-H08/S4/w0; operands taken from Q-H08/S4/w0's output latch (bypass)"
+      }
+    ],
+    "responses": [
+      {
+        "request_id": "Q-H08",
+        "status": "answered",
+        "route": "combined",
+        "epoch": 0,
+        "history": [
+          "received",
+          "validated",
+          "classified",
+          "dispatched",
+          "processed",
+          "completed"
+        ],
+        "answer": "samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu, zoe@sdsu.edu || database check: found COMPE475, CS101, alice@sdsu.edu, bob@sdsu.edu; missing EE330, zoe@sdsu.edu",
+        "stages": [
+          {
+            "request_id": "Q-H08",
+            "stage_instance": "Q-H08/S1",
+            "stage": "intake",
+            "status": "done",
+            "start_ms": 1.75,
+            "end_ms": 1.94,
+            "note": "validated"
+          },
+          {
+            "request_id": "Q-H08",
+            "stage_instance": "Q-H08/S2",
+            "stage": "classify",
+            "status": "done",
+            "start_ms": 2.04,
+            "end_ms": 2.8,
+            "note": "combined (C1 combined_dependent)"
+          },
+          {
+            "request_id": "Q-H08",
+            "stage_instance": "Q-H08/S3",
+            "stage": "dispatch",
+            "status": "done",
+            "start_ms": 3.0,
+            "end_ms": 3.3,
+            "note": "2 work item(s)"
+          },
+          {
+            "request_id": "Q-H08",
+            "stage_instance": "Q-H08/S4",
+            "stage": "process",
+            "status": "done",
+            "start_ms": 3.44,
+            "end_ms": 219.48,
+            "note": "Q-H08/S4/w1 stall_then_forward 85 ms"
+          },
+          {
+            "request_id": "Q-H08",
+            "stage_instance": "Q-H08/S5",
+            "stage": "synthesize",
+            "status": "done",
+            "start_ms": 219.81,
+            "end_ms": 220.81,
+            "note": "answered"
+          }
+        ]
+      }
+    ],
+    "actions": [],
+    "invariants": {
+      "resources_released": [
+        true,
+        "in use after the batch: none"
+      ],
+      "capacity_never_exceeded": [
+        true,
+        "max in use {'student_db': 1, 'file_stats_tool': 0, 'samples_store': 1, 'routing_log': 0}"
+      ],
+      "scoreboard_empty": [
+        true,
+        "pending producers: none"
+      ],
+      "every_item_ends_once": [
+        true,
+        "issued 2, finished 2, squashed 0, both none, neither none"
+      ],
+      "one_response_per_request": [
+        true,
+        "1 responses for 1 requests"
+      ],
+      "no_stale_result_in_answer": [
+        true,
+        "stale results used: none"
+      ],
+      "every_hazard_resolved": [
+        true,
+        "unresolved: none"
+      ]
+    },
+    "metrics": {
+      "mode": "overlapped",
+      "requests": 1,
+      "makespan_ms": 221.1,
+      "throughput_rps": 4.52,
+      "latency_ms": {
+        "mean": 219.3,
+        "min": 219.3,
+        "max": 219.3
+      },
+      "stage_avg_ms": {
+        "intake": 0.2,
+        "classify": 0.8,
+        "dispatch": 0.3,
+        "process": 216.0,
+        "synthesize": 1.0
+      },
+      "statuses": {
+        "answered": 1
+      },
+      "resources": {
+        "student_db": {
+          "capacity": 1,
+          "uses": 1,
+          "max_in_use": 1,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        },
+        "file_stats_tool": {
+          "capacity": 1,
+          "uses": 0,
+          "max_in_use": 0,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        },
+        "samples_store": {
+          "capacity": 2,
+          "uses": 1,
+          "max_in_use": 1,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        },
+        "routing_log": {
+          "capacity": 1,
+          "uses": 0,
+          "max_in_use": 0,
+          "conflicts": 0,
+          "total_wait_ms": 0
+        }
+      },
+      "stalls": 0,
+      "stall_ms": 0,
+      "output_order": [
+        0
+      ],
+      "hazards": {
+        "total": 1,
+        "by_class": {
+          "data": 1
+        },
+        "by_kind": {
+          "raw_pending_producer": 1
+        },
+        "by_resolution": {
+          "stall_then_forward": 1
+        },
+        "cost_ms_by_class": {
+          "data": 85.5
+        },
+        "squashed_items": 0,
+        "decision_retries": 0
+      },
+      "redirects": 0,
+      "invariants_ok": true
+    }
+  }
+]

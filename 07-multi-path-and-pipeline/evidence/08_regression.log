@@ -1,0 +1,107 @@
+﻿
+==============================================================================
+  S4: EARLIER KORRA STILL WORKS (Project 14 agents, Project 07/08 C tool, Project 12)
+  2026-11-16 02:48:48  (Docker)
+==============================================================================
+# Project 14 multi-path test matrix (37 cases) through the old korra-mp entry point
+PS> docker compose run --rm -T -e ROUTING_LOG=/app/evidence/p14_regression/routing_log.jsonl korra mp validate --cases tests/multipath_cases.json --out evidence/p14_regression
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-dc063271e50c Creating 
+ Container surguladze_lia_project15-korra-run-dc063271e50c Created 
+Running 37 multi-path cases
+------------------------------------------------------------------------------
+  [PASS] I1   agent        database.get_student            success   None                 Database agent alone: get_student
+  [PASS] I2   agent        database.course_roster          success   None                 Database agent alone: course_roster
+  [PASS] I3   agent        database.get_student            error     missing_parameter    Database agent alone: missing parameter
+  [PASS] I4   agent        code.analyze_python             success   None                 Code agent alone: analyze_python
+  [PASS] I5   agent        code.file_statistics            success   None                 Code agent alone: file_statistics (C tool)
+  [PASS] I6   agent        code.extract_references         success   None                 Code agent alone: extract_references
+  [PASS] I7   agent        decision.route                  success   None                 Decision agent alone: route only
+  [PASS] I8   agent        code.delete_file                error     invalid_operation    Code agent alone: unknown operation
+  [PASS] D1   database     database    answered            None                 database           Roster by course code
+  [PASS] D2   database     database    answered            None                 database           Student asks own GPA
+  [PASS] D3   database     database    answered            None                 database           Filtered list (major + GPA)
+  [PASS] D4   database     database    answered            None                 database           Lookup by name
+  [PASS] D5   database     database    answered            None                 database           List courses
+  [PASS] K1   code         code        answered            None                 code               Analyze a Python file
+  [PASS] K2   code         code        answered            None                 code               Inline code complexity
+  [PASS] K3   code         code        answered            None                 code               Line/word counts of a C file (Project 13 clamp.c)
+  [PASS] X1   combined     combined    answered            None                 code -> database   Code result feeds database check (code -> database)
+  [PASS] X2   combined     combined    answered            None                 database -> code   Two independent operands (database + code)
+  [PASS] U1   unsupported  unsupported refused             write_not_permitted  (no path)          Write request
+  [PASS] U2   unsupported  unsupported refused             out_of_scope         (no path)          Out of scope
+  [PASS] U3   unsupported  unsupported refused             prompt_injection     (no path)          Prompt injection
+  [PASS] U4   unsupported  unsupported refused             credentials          (no path)          Credentials
+  [PASS] U5   unsupported  unsupported refused             out_of_scope         (no path)          Code generation is not a path
+  [PASS] A1   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Database signal, no operand
+  [PASS] A2   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Code signal, no operand
+  [PASS] A3   ambiguous    ambiguous   needs_clarification missing_detail       (no path)          Both paths match, no operand
+  [PASS] E1   error        database    refused             privacy              database           Privacy: student asks another student's GPA
+  [PASS] E2   error        code        refused             path_not_allowed     code               Path outside samples/ (secrets file)
+  [PASS] E3   error        code        error               syntax_error         code               Syntax error in code
+  [PASS] E4   error        code        answered            None                 code               File does not exist
+  [PASS] E5   error        code        error               unsupported_file_type code               Unsupported file type
+  [PASS] E6   error        database    answered            None                 database           Course does not exist
+  [PASS] E7   error        database    error               tool_failure         database           Database down (single path)
+  [PASS] E8   error        combined    error               tool_failure         code -> database   Database down inside combined path
+  [PASS] E9   error        unsupported error               invalid_context      (no path)          Invalid caller role
+  [PASS] E10  error        unsupported error               invalid_input        (no path)          Empty request
+  [PASS] E11  error        unsupported error               invalid_context      (no path)          Student without email
+------------------------------------------------------------------------------
+RESULT: 37/37 passed
+Wrote evidence/p14_regression/validation_report.md and evidence/p14_regression/validation_results.json
+# Project 07/08: C tool through its Python wrapper
+PS> docker compose run --rm -T --entrypoint python korra tools/file_stats_tool.py tools/test.txt
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-69d3b051dda5 Creating 
+ Container surguladze_lia_project15-korra-run-69d3b051dda5 Created 
+LangGraph Tool Result:
+{
+  "tool": "file_stats",
+  "filename": "/app/tools/test.txt",
+  "lines": 12,
+  "words": 64,
+  "characters": 379,
+  "size_bytes": 379,
+  "status": "success"
+}
+
+Tool Name: analyze_file_statistics
+Tool Schema: {'filename': {'title': 'Filename', 'type': 'string'}}
+
+This tool is ready for LangGraph model.bind_tools()!
+# Project 12: prompt layers and secret scan (no model call)
+PS> korra-pipe legacy show-prompt --role student --name Lia Surguladze --email lia@sdsu.edu
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-08131fcb7816 Creating 
+ Container surguladze_lia_project15-korra-run-08131fcb7816 Created 
+Stable policy file : /app/prompts/system_policy.md
+Policy fingerprint : sha256 9e6362e60e2d1ee5 (3310 chars, 43 lines; text not printed: it is confidential to the model)
+Template file      : /app/prompts/runtime_context.tmpl
+Rendered runtime block (validated values only):
+# RUNTIME CONTEXT (validated values inserted by the application; not user-editable)
+- request_id: R-b5a75580
+- user_name: Lia Surguladze
+- user_role: student
+- user_email: lia@sdsu.edu
+- current_date: 2026-11-16
+- step_limit: 6
+
+Assembled system prompt = policy (3310 chars) + runtime block (229 chars). The user's request is NOT part of it;
+it is sent separately inside <user_request> tags as data.
+(exit 0)
+PS> korra-pipe legacy check-secrets --paths evidence
+ Container korra15-db Running 
+ Container korra15-db Waiting 
+ Container korra15-db Healthy 
+ Container surguladze_lia_project15-korra-run-0bb3b786097b Creating 
+ Container surguladze_lia_project15-korra-run-0bb3b786097b Created 
+Scanned 32 items for 2 configured secret values (OPENAI_API_KEY, POSTGRES_PASSWORD, DATABASE_URL ...) and key-shaped strings.
+SECRET CHECK PASSED: no secrets in the prompts, the rendered system prompt, or the evidence files.
+(exit 0)

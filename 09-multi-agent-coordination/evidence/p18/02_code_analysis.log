@@ -1,0 +1,25 @@
+﻿
+==============================================================================
+  WORKFLOW 2: CODE ANALYSIS (ALU path, rule K1, C tool)
+  2026-12-08 01:53:44  (Docker)
+==============================================================================
+PS> korra-coord pipe ask --role instructor --name Prof Analyze samples/grade_calc.py
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-a7044c705dc4 Creating 
+ Container surguladze_lia_project17-korra-run-a7044c705dc4 Created 
+REQUEST ID   : Q-ASK   (seq 0, mode sequential, path epoch 0)
+STATUS PATH  : received -> validated -> classified -> dispatched -> processed -> completed
+STAGES       :
+  Q-ASK/S1                 intake     done          0.0 ->      0.2 ms  validated
+  Q-ASK/S2                 classify   done          0.2 ->      0.4 ms  code (K1 code_only)
+  Q-ASK/S3                 dispatch   done          0.4 ->      0.5 ms  1 work item(s)
+  Q-ASK/S4                 process    done          0.5 ->     60.3 ms  no hazard
+  Q-ASK/S5                 synthesize done         60.4 ->     64.7 ms  answered
+ROUTE        : code (rule K1 code_only)  PLAN 0:code.analyze_file
+  step 0: code     analyze_file       success     58.88 ms
+FINAL        : answered
+ANSWER       : samples/grade_calc.py: 41 lines, 141 words, 984 characters, 984 bytes (counted by the C tool) | samples/grade_calc.py: 41 lines, 3 function(s): letter_grade (complexity 9), gpa (complexity 3), summarize (complexity 2); imports: statistics; module complexity 13
+LATENCY      : 64.76 ms
+RECOVERY     : 7/7 invariants hold

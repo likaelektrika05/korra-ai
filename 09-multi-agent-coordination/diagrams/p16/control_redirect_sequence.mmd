@@ -1,0 +1,21 @@
+%% Project 16: control hazard - the request is amended while its database item runs (scenario H15)
+sequenceDiagram
+    participant U as caller
+    participant SUP as supervisor
+    participant S4 as S4 process
+    participant W0 as w0 (epoch 0)
+    participant DB as student_db
+    participant S5 as S5 synthesize
+    S4->>W0: issue Q-H15/S4/w0 (epoch 0)
+    W0->>DB: claim (granted)
+    U->>SUP: amend "Who is enrolled in CS101?"
+    SUP->>SUP: epoch 0 -> 1, keep new text
+    W0->>DB: query (old path) and release
+    W0->>S4: result ready
+    S4->>S4: control re-check: epoch changed -> STALE<br/>discard result (never committed), squash w0
+    S4->>S4: FLUSH old path, status redirected
+    S4->>S4: replay S2 classify + S3 dispatch for epoch 1
+    S4->>DB: Q-H15/S4/e1.w0 (new path) claims and queries
+    S4->>S5: ProcessRecord (path_epoch 1, results of e1 only)
+    S5->>SUP: begin_commit(epoch 1) ok - amend/cancel now refused
+    S5-->>U: one response: CS101 roster (no COMPE475 data)

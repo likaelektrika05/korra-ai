@@ -1,0 +1,44 @@
+﻿
+==============================================================================
+  WORKFLOW 3: OVERLAPPING REQUESTS + HAZARDS (H01 structural stall, H08 RAW forwarding)
+  2026-12-08 01:54:04  (Docker)
+==============================================================================
+PS> korra-coord pipe hazards --only H01,H08 --repeat 1 --verbose
+ Container korra17-db Running 
+ Container korra17-db Waiting 
+ Container korra17-db Healthy 
+ Container surguladze_lia_project17-korra-run-47d08b498260 Creating 
+ Container surguladze_lia_project17-korra-run-47d08b498260 Created 
+Hazard matrix: 2 scenario(s), each run 1x (determinism: same hazard signature every run)
+------------------------------------------------------------------------------
+[PASS] H01 structural student_db busy: second request stalls until the holder releases
+        ok  detected      Q-H01B: structural/resource_busy -> H-001 stall (28 ms) (expected stall)
+        ok  before        Q-H01B: resource_busy detected at 34.1 ms <= 'granted:Q-H01B/S4/w0:student_db' at 62.4 ms
+        ok  before        Q-H01B: resource_busy detected at 34.1 ms <= 'released:Q-H01A/S4/w0:student_db' at 62.2 ms
+        ok  correct       Q-H01A: database/answered == reference for "Who is enrolled in COMPE475?"
+        ok  correct       Q-H01B: database/answered == reference for "Who is enrolled in CS101?"
+        ok  recovered     resources_released: in use after the batch: none
+        ok  recovered     every_item_ends_once: issued 2, finished 2, squashed 0, both none, neither none
+        ok  recovered     all 7 recovery invariants hold
+        ok  deterministic 1 run(s), identical hazard signature: True
+hazard class      kind                 request/work item           detected  resolved  cost ms  resolution / note
+H-001  structural resource_busy        Q-H01B/S4/w0                    34.1      62.4     28.1  stall: student_db at capacity 1 (1 in use, held by Q-H01A/S4/w0); granted after 28 ms (oldest fir
+        Q-H01A: received -> validated -> classified -> dispatched -> processed -> completed
+           answer: COMPE475 Microprocessors: 3 enrolled: Alice Johnson (alice@sdsu.edu, grade A); Bob Smith (bob@sdsu.edu, grade 
+        Q-H01B: received -> validated -> classified -> dispatched -> processed -> completed
+           answer: CS101 Introduction to Programming: 2 enrolled: Alice Johnson (alice@sdsu.edu, grade A-); David Wilson (david@s
+[PASS] H08 data       forwarding ON, same write-back delay: the consumer starts before the commit
+        ok  detected      Q-H08: data/raw_pending_producer -> H-001 stall_then_forward (85 ms) (expected stall_then_forward)
+        ok  order         'granted:Q-H08/S4/w1:student_db' at 91.35 ms before 'committed:Q-H08/S4/w0' at 150.58 ms
+        ok  correct       Q-H08: combined/answered == reference for "Check whether the courses and emails in "
+        ok  recovered     resources_released: in use after the batch: none
+        ok  recovered     every_item_ends_once: issued 2, finished 2, squashed 0, both none, neither none
+        ok  recovered     all 7 recovery invariants hold
+        ok  deterministic 1 run(s), identical hazard signature: True
+hazard class      kind                 request/work item           detected  resolved  cost ms  resolution / note
+H-001  data       raw_pending_producer Q-H08/S4/w1                      5.0      90.6     85.5  stall_then_forward: Q-H08/S4/w1 reads course_codes/emails written by Q-H08/S4/w0; operands taken from Q-H08/S4
+        Q-H08: received -> validated -> classified -> dispatched -> processed -> completed
+           answer: samples/enrollment_check.py references courses COMPE475, CS101, EE330 and emails alice@sdsu.edu, bob@sdsu.edu,
+------------------------------------------------------------------------------
+RESULT: 2/2 hazard scenarios passed
+Wrote evidence/hazard_report.md, evidence/hazard_results.json, timing PNGs in diagrams/p16

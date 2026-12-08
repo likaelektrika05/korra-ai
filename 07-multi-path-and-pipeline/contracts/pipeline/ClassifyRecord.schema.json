@@ -1,0 +1,295 @@
+{
+  "$defs": {
+    "CallerContext": {
+      "additionalProperties": false,
+      "description": "Who is asking. Validated by Project 12's RuntimeContext before routing.",
+      "properties": {
+        "user_name": {
+          "default": "Guest",
+          "title": "User Name",
+          "type": "string"
+        },
+        "user_role": {
+          "enum": [
+            "student",
+            "instructor"
+          ],
+          "title": "User Role",
+          "type": "string"
+        },
+        "user_email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Email"
+        }
+      },
+      "required": [
+        "user_role"
+      ],
+      "title": "CallerContext",
+      "type": "object"
+    },
+    "PlanStep": {
+      "properties": {
+        "path": {
+          "enum": [
+            "database",
+            "code"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depends On"
+        }
+      },
+      "required": [
+        "path",
+        "operation"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    },
+    "RouteDecision": {
+      "description": "What the Decision/Routing agent selected (the 'control signals').",
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "database",
+            "code",
+            "combined",
+            "unsupported",
+            "ambiguous"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Name of the routing rule that fired",
+          "title": "Rule",
+          "type": "string"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "operands": {
+          "additionalProperties": true,
+          "description": "Values decoded from the request",
+          "title": "Operands",
+          "type": "object"
+        },
+        "plan": {
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          },
+          "title": "Plan",
+          "type": "array"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "invalid_context",
+                "invalid_input",
+                "invalid_operation",
+                "missing_parameter",
+                "tool_failure",
+                "not_found",
+                "privacy",
+                "file_not_found",
+                "path_not_allowed",
+                "unsupported_file_type",
+                "file_too_large",
+                "syntax_error",
+                "tool_unavailable",
+                "write_not_permitted",
+                "out_of_scope",
+                "prompt_injection",
+                "credentials",
+                "missing_detail",
+                "dependency_failed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason Code"
+        },
+        "clarification": {
+          "default": "",
+          "title": "Clarification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "route",
+        "rule"
+      ],
+      "title": "RouteDecision",
+      "type": "object"
+    },
+    "StageFailure": {
+      "properties": {
+        "stage": {
+          "enum": [
+            "intake",
+            "classify",
+            "dispatch",
+            "process",
+            "synthesize"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "invalid_context",
+            "invalid_input",
+            "invalid_operation",
+            "missing_parameter",
+            "tool_failure",
+            "not_found",
+            "privacy",
+            "file_not_found",
+            "path_not_allowed",
+            "unsupported_file_type",
+            "file_too_large",
+            "syntax_error",
+            "tool_unavailable",
+            "write_not_permitted",
+            "out_of_scope",
+            "prompt_injection",
+            "credentials",
+            "missing_detail",
+            "dependency_failed",
+            "stage_failure",
+            "stage_timeout",
+            "invalid_stage_input",
+            "duplicate_dispatch",
+            "duplicate_request",
+            "pipeline_busy"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "code",
+        "message"
+      ],
+      "title": "StageFailure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "S2 -> S3. The Decision/Routing agent's RouteDecision (control signals).",
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "seq": {
+      "description": "admission order (in-order output buffer key)",
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "caller": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CallerContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "failed_stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StageFailure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rejected": {
+      "default": false,
+      "title": "Rejected",
+      "type": "boolean"
+    },
+    "text": {
+      "default": "",
+      "title": "Text",
+      "type": "string"
+    },
+    "request_preview": {
+      "default": "",
+      "title": "Request Preview",
+      "type": "string"
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RouteDecision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "request_id",
+    "seq"
+  ],
+  "title": "ClassifyRecord",
+  "type": "object"
+}
